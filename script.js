@@ -240,6 +240,58 @@ function App() {
         <span className="about-image-accent" aria-hidden="true"></span>
       </div>
     </section>
+    <section id="customer-reviews" className="customer-reviews" aria-labelledby="reviews-title">
+      <div className="reviews-inner">
+        <div className="reviews-heading-row">
+          <h2 id="reviews-title">What our customers say</h2>
+          <div className="google-rating-card" aria-label="Google rating summary">
+            <span className="google-g" aria-hidden="true">G</span>
+            <span className="google-rating-copy"><strong>4.9 <span className="review-stars">★★★★★</span></strong><small>Read our customer reviews on Google</small></span>
+          </div>
+        </div>
+        <div className="reviews-layout">
+          <article className="review-card review-featured review-reveal">
+            <div className="review-quote-mark" aria-hidden="true">❞</div>
+            <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>The staff was extremely professional and polite. They arrived on time for scrap pickup and offered a fair price. The entire process was smooth, transparent and hassle-free.</p>
+            <div className="review-customer"><span className="review-avatar">A</span><strong>Adarsh Sharma</strong></div>
+          </article>
+          <div className="review-small-grid">
+            <article className="review-card review-small review-reveal">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Excellent scrap collection service. The team arrived on time, handled everything professionally and offered a reasonable price.</p>
+              <div className="review-customer"><span className="review-avatar avatar-blue">A</span><strong>Anil Kumar</strong></div>
+            </article>
+            <article className="review-card review-small review-reveal">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Very good experience with Grecycle Scrap Center. Quick response, smooth pickup and cooperative staff.</p>
+              <div className="review-customer"><span className="review-avatar avatar-peach">A</span><strong>Aftab</strong></div>
+            </article>
+            <article className="review-card review-small review-reveal">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Best scrap collection service. Their team is punctual, professional and provides transparent scrap rates.</p>
+              <div className="review-customer"><span className="review-avatar avatar-lilac">S</span><strong>Sachin</strong></div>
+            </article>
+            <article className="review-card review-small review-reveal">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Really impressed with their service. The staff was polite, the pickup was convenient and everything was handled properly.</p>
+              <div className="review-customer"><span className="review-avatar avatar-yellow">R</span><strong>Riya</strong></div>
+            </article>
+            <article className="review-card review-small review-reveal">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Great experience! Fast scrap pickup, honest pricing and excellent customer support. Highly recommended.</p>
+              <div className="review-customer"><span className="review-avatar avatar-mint">N</span><strong>Nikhil</strong></div>
+            </article>
+          </div>
+        </div>
+        <p className="reviews-disclaimer">Sample testimonials for layout preview. These are not represented as verified Google reviews.</p>
+        <div className="reviews-cta-wrap">
+          <a className="reviews-google-button" href="https://www.google.com/searchviewer/10?client=mobilesearchapp&sca_esv=5fcf527d5f7aa293&bih=879&biw=428&channel=iss&cs=0&hl=en_GB&rlz=1MDAPLA_en-GBIN938IN938&udm=local&v=450.3.1031991735&output=search&svid=CCYSESoPCg0vZy8xMWxmZnliY3YxGAo&sa=X&ved=2ahUKEwj0yLufzdWYAxVzcGwGHQoUJ9UQ1t4PegQIHRAg#sv=CAESzQEKuQEStgEKd0FERGJXZVlTRENQbE03N1ZSQW5jay1CeWUyUzJUUGhuajF2ZVFrejAya1MtRVNKLUZjTDUxYld2VkRGcTJ1M1daUDFFT3lCMXJuSFFGWlMxWktrb0pPTW9yYUlOelNrTjBIOFVoQzQyWkN5Zk5NR3lIU2xycnQwEhdsOGdpYV9EZ0hfMlBzZU1QektHSThRZxoiQUhOMEU3RVFPSktPd1hiYTBwUE40ZkRWWENWLS1ZS09hdxIEODA1MRoBMyoAMAA4AUAAGAAg1qep5wVKAhAB" target="_blank" rel="noopener noreferrer">
+            <span className="google-g" aria-hidden="true">G</span><strong>Rate Us on Google</strong><span className="reviews-external" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
     <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
     <section id="faq"><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
     <${Form} />
