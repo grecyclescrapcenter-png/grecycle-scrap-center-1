@@ -38,7 +38,7 @@ function Form() {
 
 function App() {
   return html`<div>
-    <header><b>Grecycle</b>${["buy","rates","about","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{buy:"What We Buy",rates:"Rates",about:"About",areas:"Areas",contact:"Contact"}[id]}</a>`)}</header>
+    <header><b>Grecycle</b>${["about","rates","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{about:"About Us",rates:"Rates",areas:"Areas",contact:"Contact Us"}[id]}</a>`)}</header>
     <div className="hero"><div><h1>Turn Your Scrap Into Value.</h1><p>Your Trusted Scrap Buyer in Pune & Pimpri-Chinchwad.</p>
       <a className="btn lime" href="#contact">GET FREE SCRAP PICKUP</a><a className="btn" href=${wa("Hello Grecycle, I want to sell scrap.")}>WHATSAPP US</a></div>
     </div>
