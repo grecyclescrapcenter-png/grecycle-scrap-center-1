@@ -50,6 +50,8 @@ function Form() {
 function App() {
   useEffect(() => {
     const hero = document.querySelector('.hero');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const about = document.querySelector('.about-section');
     if (about && 'IntersectionObserver' in window && !reduce) {
@@ -86,8 +88,6 @@ function App() {
     const card = document.querySelector('.hero-benefits');
     const copy = document.querySelector('.hero-copy');
     if (!hero) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const targets = hero.querySelectorAll('.hero-copy > *, .hero-benefits');
     if ('IntersectionObserver' in window && !reduce) {
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
