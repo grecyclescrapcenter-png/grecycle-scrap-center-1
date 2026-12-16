@@ -39,9 +39,24 @@ function Form() {
 function App() {
   return html`<div>
     <header><b>Grecycle</b>${["about","rates","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{about:"About Us",rates:"Rates",areas:"Areas",contact:"Contact Us"}[id]}</a>`)}</header>
-    <div className="hero"><div><h1>Turn Your Scrap Into Value.</h1><p>Your Trusted Scrap Buyer in Pune & Pimpri-Chinchwad.</p>
-      <a className="btn lime" href="#contact">GET FREE SCRAP PICKUP</a><a className="btn" href=${wa("Hello Grecycle, I want to sell scrap.")}>WHATSAPP US</a></div>
-    </div>
+    <section className="hero" aria-label="Grecycle Scrap Center introduction">
+      <div className="hero-copy">
+        <div className="hero-eyebrow"><span className="status-dot"></span> FREE DOORSTEP SCRAP PICKUP</div>
+        <h1>Your trusted scrap dealer for all of Pune and PCMC</h1>
+        <p>We buy scrap from homes, offices and businesses — from old ACs and computers to metal, paper and appliances. Tell us what you have, and our team will arrange a convenient pickup.</p>
+        <div className="hero-actions">
+          <a className="hero-call" href=${"tel:" + PHONE}>Call for Free Pickup <span aria-hidden="true">↗</span></a>
+          <a className="hero-whatsapp" href=${wa("Hello Grecycle, I want to sell scrap.")}>WhatsApp Us <span aria-hidden="true">◉</span></a>
+        </div>
+        <div className="hero-trust"><span className="trust-stars" aria-hidden="true">★★★★★</span><span>Local scrap pickup across Pune &amp; Pimpri-Chinchwad</span></div>
+      </div>
+      <aside className="hero-benefits" aria-label="Pickup benefits">
+        <div className="benefit"><span className="check">✓</span><span>Home, office and factory scrap collection</span></div>
+        <div className="benefit"><span className="check">✓</span><span>We help with bulky items like ACs and appliances</span></div>
+        <div className="benefit"><span className="check">✓</span><span>Free doorstep pickup</span></div>
+        <div className="benefit"><span className="check">✓</span><span>Transparent weighing and prompt payment</span></div>
+      </aside>
+    </section>
     <section id="buy"><h2>What We Buy</h2><div className="grid">${items.map(i => html`<div className="card" key=${i}><h3>${i}</h3><a href=${wa("I want to sell " + i + " scrap.")}>WhatsApp enquiry</a></div>`)}</div></section>
     <${Rates} />
     <section><h2>How It Works</h2><div className="grid">${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`<div className="card" key=${s}><p className="price">0${i + 1}</p>${s}</div>`)}</div></section>
