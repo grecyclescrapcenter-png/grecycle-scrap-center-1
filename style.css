@@ -1,0 +1,20 @@
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#1c2321;line-height:1.5;padding-bottom:80px}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:16px;padding:14px 5%;background:rgba(12,59,41,.92);backdrop-filter:blur(10px)}
+header b{color:#c5e86c;font-size:1.4rem;margin-right:auto}header a{color:#fff;text-decoration:none}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px;padding:60px 5%;color:#fff;background:linear-gradient(135deg,#0c3b29,#1c2321)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05}.hero>div:first-child{max-width:640px}
+.spin{font-size:11rem;color:#35d07f;margin:auto;text-shadow:0 0 50px #35d07f;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.btn{display:inline-block;margin:14px 10px 0 0;padding:12px 18px;border:0;border-radius:8px;background:#136f45;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.lime{background:#c5e86c;color:#1c2321}
+section{padding:40px 5%;scroll-margin-top:60px}h2{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{padding:18px;border:1px solid #cfe5d8;border-radius:16px;background:#f3fbf6;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px #136f4540}
+.card a{color:#136f45;font-weight:700}.price{font-size:1.8rem;font-weight:800;color:#136f45}
+input,select,textarea{width:100%;max-width:520px;display:block;margin:6px 0 10px;padding:10px;border:1px solid #66756f;border-radius:6px;font:inherit}
+details{padding:12px 0;border-bottom:1px solid #ddd}summary{font-weight:700;cursor:pointer}
+footer{padding:30px 5%;background:#1c2321;color:#fff}iframe{width:100%;height:260px;border:0;margin-top:14px}
+.float{position:fixed;right:14px;bottom:14px;z-index:3}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
