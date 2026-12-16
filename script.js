@@ -4,6 +4,17 @@ const PHONE = "+918855884582";
 const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
 const rates = [["Tyre",5],["Newspaper",13],["Carton",8],["Mixed Plastic",10],["Books",12],["Iron",26],["Tin",15],["Aluminium",170],["Steel",45],["Brass",500],["Copper",800],["AC 1 Ton",2500,1],["AC 1.5 Ton",3000,1],["AC 2 Ton",4000,1],["Single Door Refrigerator",500,1],["Double Door Refrigerator",800,1]];
 const items = ["Iron","Aluminium","Copper","Brass","Steel","Newspaper","Books","Cardboard","Plastic","E-Waste","Computers","Batteries","AC","Refrigerators","Wire and Cable"];
+const featuredProducts = [
+  {name:"Split or window AC",note:"1, 1.5 or 2 ton",price:"₹2,500 to ₹4,000",unit:"per piece",alt:"Window air conditioner"},
+  {name:"Fridge, single door",note:"",price:"₹400 to ₹700",unit:"per piece",alt:"Single door refrigerator"},
+  {name:"Laptop",note:"",price:"₹550",unit:"per piece",alt:"Laptop computer"},
+  {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer tower"},
+  {name:"Newspaper",note:"",price:"₹15",unit:"per kg",alt:"Stack of old newspapers"},
+  {name:"Iron scrap",note:"Lokhand, MS",price:"₹26 to ₹30",unit:"per kg",alt:"Iron scrap metal pieces"},
+  {name:"Copper scrap",note:"Tamba",price:"₹810 to ₹1,000",unit:"per kg",alt:"Copper pipes and scrap"},
+  {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Inverter battery"},
+  {name:"Cardboard and cartons",note:"Puttha",price:"₹8",unit:"per kg",alt:"Stacked cardboard sheets"}
+];
 const areas = "Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Pimple Gurav, Pimple Nilakh, Bhosari MIDC, Moshi, Chikhali, Ravet, Punawale, Tathawade, Aundh, Baner, Hinjewadi";
 const faqs = [["Is doorstep pickup free?","Yes. Share your area and items so we can confirm the visit."],["How is the price decided?","By material, quality, quantity and the market rate that day."],["Do you collect from factories and offices?","Yes, including bulk lots."]];
 
@@ -57,7 +68,27 @@ function App() {
         <div className="benefit"><span className="check">✓</span><span>Transparent weighing and prompt payment</span></div>
       </aside>
     </section>
-    <section id="buy"><h2>What We Buy</h2><div className="grid">${items.map(i => html`<div className="card" key=${i}><h3>${i}</h3><a href=${wa("I want to sell " + i + " scrap.")}>WhatsApp enquiry</a></div>`)}</div></section>
+    <section id="buy" className="buy-showcase">
+      <div className="buy-heading-row">
+        <h2>Scrap we buy<br/>and what we pay</h2>
+        <a className="buy-rates-link" href="#rates">See all 78 rates <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
+        <article className="buy-product-card" key=${p.name}>
+          <span className=${"buy-product-image product-image-" + (i + 1)} role="img" aria-label=${p.alt}></span>
+          <div className="buy-product-copy"><h3>${p.name}</h3>${p.note ? html`<p>${p.note}</p>` : null}</div>
+          <div className="buy-product-price"><strong>${p.price}</strong><small>${p.unit}</small></div>
+        </article>`)}</div>
+      <div className="buy-bulk-banner">
+        <div className="buy-bulk-icon" aria-hidden="true">▥</div>
+        <div className="buy-bulk-copy">
+          <h3>Have a big lot? Ask us for a bulk rate</h3>
+          <p>Clearing out an office or factory? Send us a rough list or a few photos on WhatsApp. We give you one price for the whole lot, on any day of the week.</p>
+        </div>
+        <a className="buy-bulk-button" href=${wa("Hello Grecycle, I have a bulk scrap lot. Please share your best bulk rate.")}>Ask for a Bulk Rate <span aria-hidden="true">◉</span></a>
+      </div>
+      <p className="buy-categories">Selling one kind of scrap? See our pages for <a href="#rates">metal scrap</a>, <a href="#rates">old ACs and appliances</a>, <a href="#rates">e-waste</a>, <a href="#rates">office scrap</a>, <a href="#rates">raddi</a>, <a href="#rates">old furniture</a> and <a href="#contact">industrial and bulk scrap</a>.</p>
+    </section>
     <${Rates} />
     <section id="how"><h2>How It Works</h2><div className="grid">${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`<div className="card" key=${s}><p className="price">0${i + 1}</p>${s}</div>`)}</div></section>
     <section id="about"><h2>About Grecycle</h2><p>Grecycle Scrap Center buys recyclable material from homes, offices and industry, with free doorstep pickup and weighing you can watch.</p></section>
