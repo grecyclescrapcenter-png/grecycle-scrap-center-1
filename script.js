@@ -38,10 +38,10 @@ function Form() {
 
 function App() {
   return html`<div>
-    <header><b>♻ Grecycle</b>${["buy","rates","about","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{buy:"What We Buy",rates:"Rates",about:"About",areas:"Areas",contact:"Contact"}[id]}</a>`)}</header>
+    <header><b>Grecycle</b>${["buy","rates","about","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{buy:"What We Buy",rates:"Rates",about:"About",areas:"Areas",contact:"Contact"}[id]}</a>`)}</header>
     <div className="hero"><div><h1>Turn Your Scrap Into Value.</h1><p>Your Trusted Scrap Buyer in Pune & Pimpri-Chinchwad.</p>
       <a className="btn lime" href="#contact">GET FREE SCRAP PICKUP</a><a className="btn" href=${wa("Hello Grecycle, I want to sell scrap.")}>WHATSAPP US</a></div>
-      <div className="spin" aria-hidden="true">♻</div></div>
+    </div>
     <section id="buy"><h2>What We Buy</h2><div className="grid">${items.map(i => html`<div className="card" key=${i}><h3>${i}</h3><a href=${wa("I want to sell " + i + " scrap.")}>WhatsApp enquiry</a></div>`)}</div></section>
     <${Rates} />
     <section><h2>How It Works</h2><div className="grid">${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`<div className="card" key=${s}><p className="price">0${i + 1}</p>${s}</div>`)}</div></section>
