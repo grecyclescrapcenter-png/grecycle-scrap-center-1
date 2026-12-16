@@ -118,6 +118,20 @@ function App() {
       aboutImage.dataset.tiltReady = 'true';
     }
 
+    const reviewCards = document.querySelectorAll('.review-reveal');
+    if ('IntersectionObserver' in window && !reduce) {
+      const reviewsObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          reviewsObserver.unobserve(entry.target);
+        }
+      }), { threshold: 0.12 });
+      reviewCards.forEach((el, index) => {
+        el.style.transitionDelay = (index * 75) + 'ms';
+        reviewsObserver.observe(el);
+      });
+    } else reviewCards.forEach(el => el.classList.add('is-visible'));
+
     const card = document.querySelector('.hero-benefits');
     const copy = document.querySelector('.hero-copy');
     if (!hero) return;
