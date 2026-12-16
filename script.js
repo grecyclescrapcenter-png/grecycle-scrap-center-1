@@ -59,7 +59,7 @@ function App() {
     </section>
     <section id="buy"><h2>What We Buy</h2><div className="grid">${items.map(i => html`<div className="card" key=${i}><h3>${i}</h3><a href=${wa("I want to sell " + i + " scrap.")}>WhatsApp enquiry</a></div>`)}</div></section>
     <${Rates} />
-    <section><h2>How It Works</h2><div className="grid">${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`<div className="card" key=${s}><p className="price">0${i + 1}</p>${s}</div>`)}</div></section>
+    <section id="how"><h2>How It Works</h2><div className="grid">${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`<div className="card" key=${s}><p className="price">0${i + 1}</p>${s}</div>`)}</div></section>
     <section id="about"><h2>About Grecycle</h2><p>Grecycle Scrap Center buys recyclable material from homes, offices and industry, with free doorstep pickup and weighing you can watch.</p></section>
     <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
     <section><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
