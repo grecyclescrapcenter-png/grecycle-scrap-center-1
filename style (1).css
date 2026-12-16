@@ -50,3 +50,18 @@ body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
 .check{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#c9f36b;color:#173d30;font-weight:900}
 @media(max-width:900px){.hero{min-height:auto;flex-direction:column;align-items:stretch;background-position:58% center}.hero-copy{max-width:100%}.hero-benefits{max-width:560px;width:100%;align-self:flex-end}}
 @media(max-width:600px){.hero{padding:56px 22px;gap:32px;background-position:62% center}.hero h1{font-size:clamp(2.45rem,12vw,3.6rem);margin-top:22px}.hero-actions{flex-direction:column;align-items:stretch}.hero-call,.hero-whatsapp{width:100%}.hero-trust{align-items:flex-start;font-size:.88rem}.hero-benefits{padding:18px}.benefit{font-size:.98rem}}
+
+
+/* What We Buy section only */
+#buy{padding:clamp(48px,6vw,78px) 5%;background:#f5faf6}
+#buy h2{text-align:center;color:#123f30;font-size:clamp(2rem,3.2vw,2.8rem);font-weight:850;letter-spacing:-.035em;margin:0 0 clamp(28px,4vw,42px)}
+#buy .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:stretch}
+#buy .card{min-width:0;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 20px;border:1px solid #245b43;border-radius:17px;background:linear-gradient(145deg,#e8f3eb,#dcebe1);box-shadow:0 3px 12px rgba(18,63,48,.06);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
+#buy .card:hover{transform:translateY(-6px);border-color:#123f30;background:#d5e9dc;box-shadow:0 14px 28px rgba(18,63,48,.15)}
+#buy .card h3{color:#123f30;font-size:1.12rem;line-height:1.25;font-weight:800}
+#buy .card a{align-self:flex-start;color:#155b3e;font-size:.97rem;font-weight:750;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
+#buy .card a:hover{color:#0b3325;border-color:currentColor}
+@media(max-width:1100px){#buy .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#buy .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#buy .card{min-height:120px;padding:17px 15px}}
+@media(max-width:380px){#buy .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#buy .card,#buy .card a{transition:none}}
