@@ -227,3 +227,36 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
 .hero-ambient{z-index:1}
 .hero-particles{z-index:2}
 .hero-copy,.hero-benefits{position:relative;z-index:3}
+
+
+/* Final hero image sizing fix: stretch the background layer across the full hero box */
+.hero{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:#082d22;
+}
+.hero-backdrop{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  display:block!important;
+  flex:none!important;
+  box-sizing:border-box!important;
+  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:760px){
+  .hero-backdrop{
+    background-size:cover!important;
+    background-position:center center!important;
+  }
+}
