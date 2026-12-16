@@ -101,7 +101,7 @@ function App() {
         </article>`)}
     </div>
     <div className="how-visual">
-      <img src="how-it-works-infographic.webp" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" />
+      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" />
     </div>
   </div>
 </section>
