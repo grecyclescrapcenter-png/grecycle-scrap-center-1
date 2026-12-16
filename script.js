@@ -310,6 +310,63 @@ function App() {
       </div>
     </section>
     <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
+    <section id="industrial-collection" className="industrial-section" aria-labelledby="industrial-title">
+      <div className="industrial-topline">
+        <div className="industrial-heading">
+          <span className="industrial-eyebrow"><i aria-hidden="true"></i> COMMERCIAL & INDUSTRIAL SCRAP COLLECTION</span>
+          <h2 id="industrial-title">Clearing out an<br className="industrial-desktop-break"/> office or factory?</h2>
+          <span className="industrial-heading-leaf" aria-hidden="true"></span>
+        </div>
+        <p className="industrial-intro">Call us with a rough list of what you have. We'll help you clear out unwanted equipment, machinery and scrap with a smooth and hassle-free collection process.</p>
+        <span className="industrial-recycle-mark" aria-hidden="true">♻</span>
+      </div>
+      <div className="industrial-showcase">
+        <div className="industrial-card-column industrial-left">
+          <article className="industrial-card" style=${{ "--card-delay": "0s" }}>
+            <span className="industrial-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="25" rx="3"/><path d="M18 40h12M24 34v6M13 15h22"/></svg></span>
+            <h3>Office Clear-outs</h3>
+            <p>We collect old computers, office furniture, cables, electronics and unwanted equipment in one convenient pickup.</p>
+            <a href=${wa("Hello Grecycle, I need an office scrap clear-out. Please arrange a pickup.")} aria-label="Enquire about office clear-outs">↗</a>
+          </article>
+          <article className="industrial-card" style=${{ "--card-delay": "1.1s" }}>
+            <span className="industrial-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 41V20l11 6V15l12 7V8h13v33z"/><path d="M13 33h4m6 0h4m6 0h4M33 14h4"/></svg></span>
+            <h3>Factories &amp; Workshops</h3>
+            <p>We buy motors, machinery, industrial equipment and leftover metal from factories and workshops.</p>
+            <a href=${wa("Hello Grecycle, I have factory or workshop scrap for collection.")} aria-label="Enquire about factory scrap">↗</a>
+          </article>
+        </div>
+        <div className="industrial-scene" data-industrial-scene>
+          <div className="industrial-scene-glow" aria-hidden="true"></div>
+          <div className="industrial-scene-frame">
+            <img src="Eco%20Scrap%20Yard%20Services%20Banner.png" alt="Industrial scrap yard with a green excavator sorting recyclable metal into collection containers" loading="lazy" decoding="async"/>
+          </div>
+          <span className="industrial-scene-badge"><span>♻</span> RESPONSIBLE RECYCLING</span>
+          <span className="industrial-leaf industrial-leaf-one" aria-hidden="true"></span>
+          <span className="industrial-leaf industrial-leaf-two" aria-hidden="true"></span>
+          <span className="industrial-leaf industrial-leaf-three" aria-hidden="true"></span>
+          <span className="industrial-orbit industrial-orbit-one" aria-hidden="true"></span>
+          <span className="industrial-orbit industrial-orbit-two" aria-hidden="true"></span>
+        </div>
+        <div className="industrial-card-column industrial-right">
+          <article className="industrial-card" style=${{ "--card-delay": ".55s" }}>
+            <span className="industrial-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 25 19 14l8 8-11 11zM24 12l5-5 12 12-5 5M19 33l-5 5m17-18 8-8M7 41l9-9"/></svg></span>
+            <h3>Dismantling Services</h3>
+            <p>Our professional team helps dismantle racks, counters, machinery and large industrial equipment.</p>
+            <a href=${wa("Hello Grecycle, I need help dismantling commercial or industrial equipment.")} aria-label="Enquire about dismantling services">↗</a>
+          </article>
+          <article className="industrial-card" style=${{ "--card-delay": "1.6s" }}>
+            <span className="industrial-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20h36v22H6zM10 20l4-10h20l4 10M13 27h22M18 34h12"/><path d="M10 42v-3m28 3v-3"/></svg></span>
+            <h3>Shops &amp; Restaurants</h3>
+            <p>We collect old shop counters, display racks, commercial kitchen equipment and unwanted fixtures.</p>
+            <a href=${wa("Hello Grecycle, I have shop or restaurant equipment for scrap collection.")} aria-label="Enquire about shop and restaurant collection">↗</a>
+          </article>
+        </div>
+      </div>
+      <div className="industrial-bottom">
+        <span>ONE VISIT. ONE CLEAR PLAN. A CLEANER SPACE.</span>
+        <a href=${wa("Hello Grecycle, I want to arrange a commercial or industrial scrap collection. I can share an item list and photos.")}>Arrange a Bulk Collection <b aria-hidden="true">↗</b></a>
+      </div>
+    </section>
     <section id="faq"><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
     <${Form} />
     <footer><h3>Grecycle Scrap Center</h3><p>Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, Pune, Pimpri-Chinchwad, Maharashtra 411017</p><p>+91 8855884582 · grecyclescrapcenter@gmail.com</p>
