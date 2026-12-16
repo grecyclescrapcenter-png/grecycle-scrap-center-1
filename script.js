@@ -90,7 +90,21 @@ function App() {
       <p className="buy-categories">Selling one kind of scrap? See our pages for <a href="#rates">metal scrap</a>, <a href="#rates">old ACs and appliances</a>, <a href="#rates">e-waste</a>, <a href="#rates">office scrap</a>, <a href="#rates">raddi</a>, <a href="#rates">old furniture</a> and <a href="#contact">industrial and bulk scrap</a>.</p>
     </section>
     <${Rates} />
-    <section id="how"><h2>How It Works</h2><div className="grid">${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`<div className="card" key=${s}><p className="price">0${i + 1}</p>${s}</div>`)}</div></section>
+    <section id="how" className="how-section">
+  <h2>How It Works</h2>
+  <div className="how-layout">
+    <div className="how-steps">
+      ${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`
+        <article className="how-step" key=${s}>
+          <span className="how-step-number">0${i + 1}</span>
+          <h3>${s}</h3>
+        </article>`)}
+    </div>
+    <div className="how-visual">
+      <img src="how-it-works-infographic.webp" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" />
+    </div>
+  </div>
+</section>
     <section id="about"><h2>About Grecycle</h2><p>Grecycle Scrap Center buys recyclable material from homes, offices and industry, with free doorstep pickup and weighing you can watch.</p></section>
     <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
     <section><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
