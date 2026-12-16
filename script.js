@@ -335,7 +335,17 @@ function App() {
             <a href=${wa("Hello Grecycle, I have factory or workshop scrap for collection.")} aria-label="Enquire about factory scrap">↗</a>
           </article>
         </div>
-        <div className="industrial-scene-spacer" aria-hidden="true"></div>
+        <div className="industrial-scene" data-industrial-scene>
+          <div className="industrial-scene-glow" aria-hidden="true"></div>
+          <div className="industrial-scene-frame industrial-scene-frame-contain">
+            <img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Green%20Excavator%20Sorting%20Scrap%20Metal.png" alt="Green excavator sorting scrap metal at an industrial recycling yard" loading="lazy" decoding="async"/>
+          </div>
+          <span className="industrial-leaf industrial-leaf-one" aria-hidden="true"></span>
+          <span className="industrial-leaf industrial-leaf-two" aria-hidden="true"></span>
+          <span className="industrial-leaf industrial-leaf-three" aria-hidden="true"></span>
+          <span className="industrial-orbit industrial-orbit-one" aria-hidden="true"></span>
+          <span className="industrial-orbit industrial-orbit-two" aria-hidden="true"></span>
+        </div>
         <div className="industrial-card-column industrial-right">
           <article className="industrial-card" style=${{ "--card-delay": ".55s" }}>
             <span className="industrial-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 25 19 14l8 8-11 11zM24 12l5-5 12 12-5 5M19 33l-5 5m17-18 8-8M7 41l9-9"/></svg></span>
