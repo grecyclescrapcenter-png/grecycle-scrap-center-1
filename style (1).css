@@ -333,3 +333,35 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
 @media(prefers-reduced-motion:reduce){
   .hero::before{animation:none!important;transform:none!important}
 }
+
+
+/* Premium outer shape and page spacing — existing hero content/layout retained */
+.hero{
+  box-sizing:border-box!important;
+  width:calc(100% - 32px)!important;
+  max-width:none!important;
+  margin:12px auto 16px!important;
+  border-radius:36px!important;
+  overflow:hidden!important;
+  min-height:calc(100svh - 88px)!important;
+  clip-path:inset(0 round 36px);
+}
+.hero::before,
+.hero::after,
+.hero-backdrop,
+.hero-ambient,
+.hero-particles{
+  border-radius:inherit;
+}
+@media(max-width:760px){
+  .hero{
+    width:calc(100% - 24px)!important;
+    margin:10px auto 12px!important;
+    min-height:auto!important;
+    border-radius:20px!important;
+    clip-path:inset(0 round 20px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{scroll-behavior:auto}
+}
