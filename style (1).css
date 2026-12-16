@@ -140,7 +140,7 @@ body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){#buy .buy-product-card,#buy .buy-rates-link,#buy .buy-bulk-button{transition:none}}
 
 /* How It Works split layout — isolated to #how */
-#how.how-section{padding:clamp(42px,5vw,72px) clamp(20px,5%,76px);background:#f5faf6;scroll-margin-top:76px}
+#how.how-section{padding:clamp(42px,5vw,72px) clamp(20px,5%,76px);background:#EAF5E9;scroll-margin-top:76px}
 #how.how-section>h2{text-align:center;color:#123f30;font-size:clamp(2.1rem,3.4vw,3rem);font-weight:850;letter-spacing:-.04em;margin:0 0 clamp(24px,3vw,38px)}
 #how .how-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(22px,3.2vw,48px);align-items:center;max-width:1500px;margin:0 auto}
 #how .how-steps{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
