@@ -50,6 +50,39 @@ function Form() {
 function App() {
   useEffect(() => {
     const hero = document.querySelector('.hero');
+
+    const about = document.querySelector('.about-section');
+    if (about && 'IntersectionObserver' in window && !reduce) {
+      const aboutObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          aboutObserver.unobserve(entry.target);
+        }
+      }), { threshold: 0.14 });
+      about.querySelectorAll('.about-reveal, .about-highlight').forEach((el, index) => {
+        el.style.setProperty('--about-delay', (index * 75) + 'ms');
+        el.classList.add('about-motion');
+        aboutObserver.observe(el);
+      });
+    }
+    const aboutImage = about && about.querySelector('.about-image-wrap');
+    if (aboutImage && fine && !reduce) {
+      let aboutFrame = 0;
+      const tiltAbout = event => {
+        if (aboutFrame) cancelAnimationFrame(aboutFrame);
+        aboutFrame = requestAnimationFrame(() => {
+          const r = aboutImage.getBoundingClientRect();
+          const x = (event.clientX - r.left) / r.width - .5;
+          const y = (event.clientY - r.top) / r.height - .5;
+          aboutImage.style.transform = 'perspective(1100px) rotateX(' + (-y * 3.5).toFixed(2) + 'deg) rotateY(' + (x * 4.5).toFixed(2) + 'deg)';
+        });
+      };
+      const resetAbout = () => { aboutImage.style.transform = ''; };
+      aboutImage.addEventListener('pointermove', tiltAbout, { passive: true });
+      aboutImage.addEventListener('pointerleave', resetAbout);
+      aboutImage.dataset.tiltReady = 'true';
+    }
+
     const card = document.querySelector('.hero-benefits');
     const copy = document.querySelector('.hero-copy');
     if (!hero) return;
@@ -152,7 +185,27 @@ function App() {
     </div>
   </div>
 </section>
-    <section id="about"><h2>About Grecycle</h2><p>Grecycle Scrap Center buys recyclable material from homes, offices and industry, with free doorstep pickup and weighing you can watch.</p></section>
+    <section id="about" className="about-section" aria-labelledby="about-title">
+      <div className="about-copy about-reveal">
+        <span className="about-eyebrow"><i aria-hidden="true"></i> ABOUT GRE CYCLE</span>
+        <h2 id="about-title">Your Trusted Scrap Recycling Partner</h2>
+        <p>At Grecycle, we believe that scrap is not waste — it's an opportunity to create a cleaner and more sustainable future.</p>
+        <p>We are a trusted scrap collection and recycling service helping households, offices, commercial spaces and industries sell their unwanted scrap conveniently.</p>
+        <p>From old ACs, refrigerators and computers to iron, aluminium, copper, paper, cardboard and other recyclable materials, we make scrap selling simple, transparent and rewarding.</p>
+        <p>Our team focuses on convenient doorstep pickup, transparent weighing and fair pricing, ensuring a smooth experience from collection to payment.</p>
+        <div className="about-highlights" aria-label="Grecycle service highlights">
+          <div className="about-highlight" key="0"><span aria-hidden="true">✓</span>78+ Types of Scrap Accepted</div>,<div className="about-highlight" key="1"><span aria-hidden="true">✓</span>Free Doorstep Scrap Pickup</div>,<div className="about-highlight" key="2"><span aria-hidden="true">✓</span>Transparent Weighing</div>,<div className="about-highlight" key="3"><span aria-hidden="true">✓</span>Fair and Competitive Scrap Rates</div>,<div className="about-highlight" key="4"><span aria-hidden="true">✓</span>Fast Cash or UPI Payments</div>,<div className="about-highlight" key="5"><span aria-hidden="true">✓</span>Residential, Commercial and Industrial Collection</div>
+        </div>
+        <div className="about-actions">
+          <a className="about-primary" href="#how">Know More About Us <span aria-hidden="true">↗</span></a>
+          <a className="about-secondary" href="#contact">Contact Our Team</a>
+        </div>
+      </div>
+      <div className="about-image-wrap about-reveal">
+        <img className="about-image" src="Group.png" alt="Scrap recycling team collecting and sorting recyclable metal at the Grecycle scrap center" loading="lazy" />
+        <span className="about-image-accent" aria-hidden="true"></span>
+      </div>
+    </section>
     <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
     <section id="faq"><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
     <${Form} />
