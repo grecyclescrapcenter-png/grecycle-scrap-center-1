@@ -138,3 +138,20 @@ body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
 @media(max-width:1050px){#buy .buy-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#buy .buy-bulk-banner{padding:26px;gap:18px}}
 @media(max-width:680px){#buy.buy-showcase{padding:42px 18px 28px}#buy .buy-heading-row{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:24px}#buy .buy-heading-row h2{font-size:clamp(2.3rem,11vw,3.25rem)}#buy .buy-products-grid{grid-template-columns:1fr;gap:11px}#buy .buy-product-card{min-height:96px;gap:12px;padding:8px;border-radius:17px}#buy .buy-product-image{flex-basis:72px;width:72px;height:72px}#buy .buy-product-copy h3{font-size:.96rem}#buy .buy-product-price{flex-basis:84px}#buy .buy-product-price strong{font-size:.98rem}#buy .buy-bulk-banner{flex-direction:column;align-items:flex-start;padding:24px 20px;border-radius:22px}#buy .buy-bulk-copy h3{font-size:1.3rem}#buy .buy-bulk-button{align-self:stretch;justify-content:space-between}#buy .buy-categories{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){#buy .buy-product-card,#buy .buy-rates-link,#buy .buy-bulk-button{transition:none}}
+
+/* How It Works split layout — isolated to #how */
+#how.how-section{padding:clamp(42px,5vw,72px) clamp(20px,5%,76px);background:#f5faf6;scroll-margin-top:76px}
+#how.how-section>h2{text-align:center;color:#123f30;font-size:clamp(2.1rem,3.4vw,3rem);font-weight:850;letter-spacing:-.04em;margin:0 0 clamp(24px,3vw,38px)}
+#how .how-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(22px,3.2vw,48px);align-items:center;max-width:1500px;margin:0 auto}
+#how .how-steps{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+#how .how-step{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 20px;text-align:center;border:1px solid #286449;border-radius:16px;background:#174d37;color:#fff;box-shadow:0 3px 12px rgba(16,60,44,.08);transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+#how .how-step-number{color:#c9f36b;font-size:1.45rem;font-weight:900;line-height:1.05;transition:color .3s ease}
+#how .how-step h3{margin:0;color:#fff;font-size:1.04rem;font-weight:750;line-height:1.3;transition:color .3s ease}
+#how .how-step:hover{background:#c9f36b;border-color:#a8d94f;color:#173d30;box-shadow:0 12px 25px rgba(16,60,44,.16);transform:translateY(-4px)}
+#how .how-step:hover .how-step-number,#how .how-step:hover h3{color:#173d30}
+#how .how-visual{display:flex;align-items:center;justify-content:center;min-width:0;width:100%}
+#how .how-visual img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;border-radius:18px}
+@media(hover:none){#how .how-step:active{background:#c9f36b;border-color:#a8d94f;transform:translateY(-2px);box-shadow:0 9px 20px rgba(16,60,44,.15)}#how .how-step:active .how-step-number,#how .how-step:active h3{color:#173d30}}
+@media(max-width:900px){#how .how-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}#how .how-step{min-height:70px;padding:11px 14px}#how .how-visual img{max-height:560px}}
+@media(max-width:680px){#how.how-section{padding:42px 18px}#how .how-layout{grid-template-columns:1fr;gap:22px}#how .how-steps{gap:10px}#how .how-step{min-height:70px}#how .how-visual img{width:100%;max-height:none;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){#how .how-step,#how .how-step-number,#how .how-step h3{transition:none}}
