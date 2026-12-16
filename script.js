@@ -1,5 +1,5 @@
 const html = htm.bind(React.createElement);
-const { useState } = React;
+const { useState, useEffect } = React;
 const PHONE = "+918855884582";
 const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
 const rates = [["Tyre",5],["Newspaper",13],["Carton",8],["Mixed Plastic",10],["Books",12],["Iron",26],["Tin",15],["Aluminium",170],["Steel",45],["Brass",500],["Copper",800],["AC 1 Ton",2500,1],["AC 1.5 Ton",3000,1],["AC 2 Ton",4000,1],["Single Door Refrigerator",500,1],["Double Door Refrigerator",800,1]];
@@ -48,12 +48,47 @@ function Form() {
 }
 
 function App() {
+  useEffect(() => {
+    const hero = document.querySelector('.hero');
+    const card = document.querySelector('.hero-benefits');
+    const copy = document.querySelector('.hero-copy');
+    if (!hero) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const targets = hero.querySelectorAll('.hero-copy > *, .hero-benefits');
+    if ('IntersectionObserver' in window && !reduce) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      targets.forEach(el => { el.classList.add('motion-reveal'); observer.observe(el); });
+    } else targets.forEach(el => el.classList.add('is-visible'));
+    if (reduce || !fine) return;
+    let frame = 0;
+    const move = event => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        hero.style.setProperty('--pointer-x', x.toFixed(3));
+        hero.style.setProperty('--pointer-y', y.toFixed(3));
+        if (card) card.style.transform = 'perspective(1100px) rotateX(' + (-y*7).toFixed(2) + 'deg) rotateY(' + (x*9).toFixed(2) + 'deg) translate3d(' + (x*5).toFixed(1) + 'px,' + (y*5).toFixed(1) + 'px,0)';
+        if (copy) copy.style.transform = 'translate3d(' + (x*-5).toFixed(1) + 'px,' + (y*-4).toFixed(1) + 'px,0)';
+      });
+    };
+    const leave = () => { hero.style.setProperty('--pointer-x','0'); hero.style.setProperty('--pointer-y','0'); if(card) card.style.transform=''; if(copy) copy.style.transform=''; };
+    const scroll = () => { const rect=hero.getBoundingClientRect(); hero.style.setProperty('--scroll-shift', Math.max(-24,Math.min(24,-rect.top*.08))+'px'); };
+    hero.addEventListener('pointermove',move,{passive:true}); hero.addEventListener('pointerleave',leave);
+    window.addEventListener('scroll',scroll,{passive:true});
+    return () => { hero.removeEventListener('pointermove',move); hero.removeEventListener('pointerleave',leave); window.removeEventListener('scroll',scroll); if(frame) cancelAnimationFrame(frame); };
+  }, []);
   return html`<div>
     <header><b>Grecycle</b>${["about","rates","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{about:"About Us",rates:"Rates",areas:"Areas",contact:"Contact Us"}[id]}</a>`)}</header>
     <section className="hero" aria-label="Grecycle Scrap Center introduction">
+      <div className="hero-backdrop" aria-hidden="true"></div><div className="hero-ambient" aria-hidden="true"></div><div className="hero-particles" aria-hidden="true"></div>
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="status-dot"></span> FREE DOORSTEP SCRAP PICKUP</div>
-        <h1>Your trusted scrap dealer for all of Pune and PCMC</h1>
+        <h1><span className="hero-word">Your</span> <span className="hero-word">trusted</span> <span className="hero-word">scrap</span> <span className="hero-word">dealer</span> <span className="hero-word">for</span> <span className="hero-word">all</span> <span className="hero-word">of</span> <span className="hero-word">Pune</span> <span className="hero-word">and</span> <span className="hero-word">PCMC</span></h1>
         <p>We buy scrap from homes, offices and businesses — from old ACs and computers to metal, paper and appliances. Tell us what you have, and our team will arrange a convenient pickup.</p>
         <div className="hero-actions">
           <a className="hero-call" href=${"tel:" + PHONE}>Call for Free Pickup <span aria-hidden="true">↗</span></a>
