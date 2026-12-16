@@ -676,3 +676,22 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 72%,#ea4335 72% 88%,#4285f4 88% 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+
+/* Larger Google brand lockup directly below the featured testimonial */
+.review-featured .featured-google-mark{
+  display:flex;align-items:center;justify-content:flex-start;gap:13px;
+  margin:25px 0 auto;padding:0;border:0;
+  color:rgba(255,255,255,.94);font-family:Arial,sans-serif;
+  font-size:1.65rem;font-weight:700;letter-spacing:-.035em;
+}
+.review-featured .featured-google-mark .google-g{
+  display:inline-block;font-size:3.15rem;line-height:1;font-weight:900;
+  background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 72%,#ea4335 72% 88%,#4285f4 88% 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));
+}
+.review-featured .review-customer{margin-top:25px}
+@media(max-width:650px){
+ .review-featured .featured-google-mark{margin-top:23px;font-size:1.5rem;gap:11px}
+ .review-featured .featured-google-mark .google-g{font-size:2.8rem}
+}
