@@ -83,8 +83,20 @@ function App() {
     return () => { hero.removeEventListener('pointermove',move); hero.removeEventListener('pointerleave',leave); window.removeEventListener('scroll',scroll); if(frame) cancelAnimationFrame(frame); };
   }, []);
   return html`<div>
-    <header><b>Grecycle</b>${["about","rates","areas","contact"].map(id => html`<a key=${id} href=${"#" + id}>${{about:"About Us",rates:"Rates",areas:"Areas",contact:"Contact Us"}[id]}</a>`)}</header>
-    <section className="hero" aria-label="Grecycle Scrap Center introduction">
+    <header className="site-header">
+      <a className="site-brand" href="#home" aria-label="Grecycle home">Grecycle</a>
+      <nav className="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#buy">What we buy</a>
+        <a href="#rates">Scrap rates</a>
+        <a href="#about">About</a>
+        <a href="https://www.google.com/search?q=Grecycle+Scrap+Center+reviews" target="_blank" rel="noopener noreferrer">Reviews</a>
+        <a href="#areas">Areas</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a className="nav-call" href={"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
+    </header>
+    <section id="home" className="hero" aria-label="Grecycle Scrap Center introduction">
       <div className="hero-backdrop" aria-hidden="true"></div><div className="hero-ambient" aria-hidden="true"></div><div className="hero-particles" aria-hidden="true"></div>
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="status-dot"></span> FREE DOORSTEP SCRAP PICKUP</div>
@@ -142,7 +154,7 @@ function App() {
 </section>
     <section id="about"><h2>About Grecycle</h2><p>Grecycle Scrap Center buys recyclable material from homes, offices and industry, with free doorstep pickup and weighing you can watch.</p></section>
     <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
-    <section><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
+    <section id="faq"><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
     <${Form} />
     <footer><h3>Grecycle Scrap Center</h3><p>Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, Pune, Pimpri-Chinchwad, Maharashtra 411017</p><p>+91 8855884582 · grecyclescrapcenter@gmail.com</p>
       <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Pawaneshwar+Mandir+Pimpri+Gaon+Pune&output=embed"></iframe></footer>
