@@ -662,3 +662,17 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
 .reviews-google-button{width:100%;max-width:340px}
 }
 @media(prefers-reduced-motion:reduce){.review-card,.review-reveal,.reviews-google-button{transition:none!important}.review-reveal{opacity:1;transform:none}}
+
+/* Google brand mark at the bottom of the featured customer review */
+.review-featured{position:relative}
+.review-featured .featured-google-mark{
+  display:flex;align-items:center;justify-content:flex-end;gap:7px;
+  margin-top:15px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.72);font-family:Arial,sans-serif;font-size:.72rem;font-weight:600;
+  letter-spacing:.01em;
+}
+.review-featured .featured-google-mark .google-g{
+  font-size:1.28rem;font-weight:900;line-height:1;
+  background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 72%,#ea4335 72% 88%,#4285f4 88% 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
