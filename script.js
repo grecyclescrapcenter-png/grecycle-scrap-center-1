@@ -268,10 +268,10 @@ function App() {
             <div className="review-quote-mark" aria-hidden="true">❞</div>
             <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <p>The staff was extremely professional and polite. They arrived on time for scrap pickup and offered a fair price. The entire process was smooth, transparent and hassle-free.</p>
-            <div className="review-customer"><span className="review-avatar">A</span><strong>Adarsh Sharma</strong></div>
             <div className="featured-google-mark" aria-label="Google">
               <span className="google-g">G</span><span>Google</span>
             </div>
+            <div className="review-customer"><span className="review-avatar">A</span><strong>Adarsh Sharma</strong></div>
           </article>
           <div className="review-small-grid">
             <article className="review-card review-small review-reveal">
