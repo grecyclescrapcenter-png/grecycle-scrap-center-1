@@ -260,3 +260,76 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
     background-position:center center!important;
   }
 }
+
+
+/* ROOT-CAUSE FIX: paint the single full-bleed photo on the hero section itself.
+   The former absolutely-positioned .hero-backdrop child caused the image to
+   occupy only part of the flex hero in the deployed layout. */
+.hero{
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  max-width:none!important;
+  overflow:hidden!important;
+  background-color:#082d22!important;
+  background-image:none!important;
+}
+.hero-backdrop{
+  display:none!important;
+}
+.hero::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-4%!important;
+  z-index:0!important;
+  display:block!important;
+  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  transform:translate3d(calc(var(--pointer-x, 0)*-10px),calc(var(--scroll-shift, 0px) + var(--pointer-y, 0)*-7px),0) scale(1.07)!important;
+  transform-origin:center center!important;
+  animation:heroCinematicZoom 24s ease-in-out infinite alternate!important;
+  will-change:transform;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  filter:none!important;
+}
+.hero::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  display:block!important;
+  background:linear-gradient(90deg,
+    rgba(5,35,27,.87) 0%,
+    rgba(5,35,27,.72) 34%,
+    rgba(5,35,27,.49) 62%,
+    rgba(5,35,27,.32) 100%)!important;
+  pointer-events:none!important;
+}
+.hero-ambient{z-index:2!important}
+.hero-particles{z-index:3!important}
+.hero-copy,.hero-benefits{
+  position:relative!important;
+  z-index:4!important;
+}
+@media(max-width:1050px){
+  .hero::before{background-position:56% center!important}
+}
+@media(max-width:760px){
+  .hero::before{
+    inset:-2%!important;
+    background-position:62% center!important;
+    transform:scale(1.06)!important;
+  }
+  .hero::after{
+    background:linear-gradient(90deg,rgba(5,35,27,.82),rgba(5,35,27,.64) 58%,rgba(5,35,27,.48))!important;
+  }
+}
+@media(max-width:480px){
+  .hero::before{background-position:65% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before{animation:none!important;transform:none!important}
+}
