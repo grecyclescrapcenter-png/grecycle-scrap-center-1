@@ -51,6 +51,39 @@ function App() {
   useEffect(() => {
     const hero = document.querySelector('.hero');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const siteHeader = document.querySelector('.site-header');
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.querySelector('.main-nav');
+    const navLinks = mainNav ? Array.from(mainNav.querySelectorAll('a[href^="#"]')) : [];
+    const closeMenu = () => {
+      if (!siteHeader || !navToggle) return;
+      siteHeader.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open navigation menu');
+    };
+    const toggleMenu = () => {
+      if (!siteHeader || !navToggle) return;
+      const open = siteHeader.classList.toggle('menu-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    };
+    if (navToggle) navToggle.addEventListener('click', toggleMenu);
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
+    const updateHeader = () => { if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 24); };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    if (navLinks.length && 'IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const active = navLinks.find(link => link.getAttribute('href') === '#' + entry.target.id);
+        if (active) {
+          navLinks.forEach(link => link.classList.toggle('is-active', link === active));
+          navLinks.forEach(link => link.removeAttribute('aria-current'));
+          active.setAttribute('aria-current', 'location');
+        }
+      }), { rootMargin: '-22% 0px -68% 0px', threshold: 0 });
+      navLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) sectionObserver.observe(section); });
+    }
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const about = document.querySelector('.about-section');
@@ -113,12 +146,13 @@ function App() {
     const scroll = () => { const rect=hero.getBoundingClientRect(); hero.style.setProperty('--scroll-shift', Math.max(-24,Math.min(24,-rect.top*.08))+'px'); };
     hero.addEventListener('pointermove',move,{passive:true}); hero.addEventListener('pointerleave',leave);
     window.addEventListener('scroll',scroll,{passive:true});
-    return () => { hero.removeEventListener('pointermove',move); hero.removeEventListener('pointerleave',leave); window.removeEventListener('scroll',scroll); if(frame) cancelAnimationFrame(frame); };
+    return () => { hero.removeEventListener('pointermove',move); hero.removeEventListener('pointerleave',leave); window.removeEventListener('scroll',scroll); window.removeEventListener('scroll',updateHeader); if (navToggle) navToggle.removeEventListener('click', toggleMenu); navLinks.forEach(link => link.removeEventListener('click', closeMenu)); closeMenu(); if(frame) cancelAnimationFrame(frame); };
   }, []);
   return html`<div>
     <header className="site-header">
       <a className="site-brand" href="#home" aria-label="Grecycle home">Grecycle</a>
-      <nav className="main-nav" aria-label="Main navigation">
+      <button className="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="grecycle-main-nav"><span></span><span></span><span></span></button>
+      <nav id="grecycle-main-nav" className="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#buy">What we buy</a>
         <a href="#rates">Scrap rates</a>
