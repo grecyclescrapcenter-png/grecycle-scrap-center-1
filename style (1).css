@@ -790,3 +790,9 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
  .industrial-card,.industrial-icon,.industrial-icon svg,.industrial-card>a,.industrial-bottom>a,.industrial-scene-frame{transition:none!important}
  .industrial-card:hover,.industrial-scene:hover .industrial-scene-frame{transform:none}
 }
+
+
+/* Central industrial visual intentionally removed; retain its desktop column spacing. */
+.industrial-scene-spacer{display:block;min-width:0;min-height:500px;visibility:hidden;pointer-events:none}
+@media(max-width:1100px){.industrial-scene-spacer{min-height:410px}}
+@media(max-width:760px){.industrial-scene-spacer{display:none}}
