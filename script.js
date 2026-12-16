@@ -338,7 +338,7 @@ function App() {
         <div className="industrial-scene" data-industrial-scene>
           <div className="industrial-scene-glow" aria-hidden="true"></div>
           <div className="industrial-scene-frame">
-            <img src="Eco%20Scrap%20Yard%20Services%20Banner.png" alt="Industrial scrap yard with a green excavator sorting recyclable metal into collection containers" loading="lazy" decoding="async"/>
+            <img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Green%20Excavator%20Sorting%20Scrap%20Metal.png" alt="Green industrial excavator sorting recyclable scrap metal at a collection yard" loading="lazy" decoding="async"/>
           </div>
           <span className="industrial-scene-badge"><span>♻</span> RESPONSIBLE RECYCLING</span>
           <span className="industrial-leaf industrial-leaf-one" aria-hidden="true"></span>
