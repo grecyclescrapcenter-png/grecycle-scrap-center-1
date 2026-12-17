@@ -890,11 +890,12 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   isolation:isolate;
   overflow:hidden;
   padding:clamp(54px,7vw,88px) clamp(18px,5vw,72px);
-  background:#c8f45a;
+  background:#FFFFFF;
   color:#123f30;
   scroll-margin-top:82px;
 }
 #faq:before,#faq:after{
+  display:none;
   content:"";
   position:absolute;
   z-index:-1;
