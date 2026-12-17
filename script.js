@@ -420,26 +420,61 @@ function App() {
     </section>
     <${FAQSection} />
     <section className="grecycle-cta" id="scrap-collection-cta" aria-labelledby="grecycle-cta-title">
-      <div className="grecycle-cta-inner">
-        <div className="grecycle-cta-vehicle" aria-label="Gre Cycle Scrap Center recycling truck">
-          <img
-            className="grecycle-truck-image"
-            src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png"
-            alt="Gre Cycle Scrap Center eco scrap recycling truck"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="grecycle-cta-copy">
-          <span className="grecycle-cta-eyebrow"><i></i> QUICK • RELIABLE • RESPONSIBLE</span>
-          <h2 id="grecycle-cta-title">Have Scrap to Sell?</h2>
-          <p>From household scrap to commercial and industrial waste, we make scrap collection simple, quick and hassle-free.</p>
-          <div className="grecycle-cta-actions">
-            <a className="grecycle-cta-call" href="tel:+918855884582"><span>Call Us</span><b>+91 88558 84582</b><i aria-hidden="true">↗</i></a>
-            <a className="grecycle-cta-whatsapp" href="https://wa.me/918855884582?text=Hello%20Gre%20Cycle%20Scrap%20Center%2C%20I%20would%20like%20to%20arrange%20a%20scrap%20collection." target="_blank" rel="noopener noreferrer"><span className="grecycle-wa-icon" aria-hidden="true">◉</span><span>WhatsApp Us</span><i aria-hidden="true">↗</i></a>
+      <div className="grecycle-cta-shell">
+        <div className="grecycle-cta-main">
+          <div className="grecycle-cta-copy">
+            <span className="grecycle-cta-eyebrow"><i></i> QUICK • RELIABLE • RESPONSIBLE</span>
+            <h2 id="grecycle-cta-title">Have Scrap to Sell? <em>Turn Your Scrap Into Value!</em></h2>
+            <p>From everyday household scrap to large-scale commercial and industrial waste, Gre Cycle makes recycling easier than ever. We offer hassle-free scrap collection, reliable service and responsible recycling solutions to help you keep your surroundings clean while getting value from your unwanted materials.</p>
+            <div className="grecycle-cta-trust">
+              <span><b aria-hidden="true">✓</b> Quick &amp; Convenient Collection</span>
+              <span><b aria-hidden="true">✓</b> Professional Scrap Handling</span>
+              <span><b aria-hidden="true">✓</b> Responsible Recycling</span>
+              <span><b aria-hidden="true">✓</b> Customer-Friendly Service</span>
+            </div>
+            <div className="grecycle-cta-actions">
+              <a className="grecycle-cta-call" href="tel:+918855884582">
+                <span className="grecycle-cta-button-icon" aria-hidden="true">☎</span>
+                <span className="grecycle-cta-button-copy"><strong>Call Us</strong><small>+91 88558 84582</small></span>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <a className="grecycle-cta-whatsapp" href="https://wa.me/918855884582?text=Hello%20Gre%20Cycle%20Scrap%20Center%2C%20I%20would%20like%20to%20arrange%20a%20scrap%20collection" target="_blank" rel="noopener noreferrer">
+                <span className="grecycle-cta-button-icon" aria-hidden="true">◉</span>
+                <span className="grecycle-cta-button-copy"><strong>WhatsApp Us</strong><small>Chat with our team</small></span>
+                <i aria-hidden="true">↗</i>
+              </a>
+            </div>
           </div>
-          <small>Residential · Commercial · Industrial Collection</small>
+          <div className="grecycle-cta-visual" aria-label="Gre Cycle eco scrap recycling truck illustration">
+            <div className="grecycle-cta-orbit grecycle-cta-orbit-one"></div>
+            <div className="grecycle-cta-orbit grecycle-cta-orbit-two"></div>
+            <span className="grecycle-cta-float-icon grecycle-cta-float-one" aria-hidden="true">♻</span>
+            <span className="grecycle-cta-float-icon grecycle-cta-float-two" aria-hidden="true">✦</span>
+            <span className="grecycle-cta-float-icon grecycle-cta-float-three" aria-hidden="true">♻</span>
+            <span className="grecycle-cta-float-icon grecycle-cta-float-four" aria-hidden="true">✧</span>
+            <div className="grecycle-cta-visual-glow"></div>
+            <img className="grecycle-truck-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png" alt="Gre Cycle eco scrap recycling truck" loading="lazy" decoding="async" />
+            <div className="grecycle-cta-visual-caption"><span>♻</span><div><strong>Recycle Today</strong><small>Build a cleaner tomorrow</small></div></div>
+          </div>
         </div>
+        <div className="grecycle-cta-services">
+          <article className="grecycle-cta-service-card">
+            <span className="grecycle-cta-service-icon" aria-hidden="true">⌂</span>
+            <div><small>01 / HOME &amp; COMMUNITY</small><h3>RESIDENTIAL SCRAP</h3><p>Easy collection of household scrap, old appliances, metal and other recyclable materials.</p></div>
+            <span className="grecycle-cta-card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article className="grecycle-cta-service-card">
+            <span className="grecycle-cta-service-icon" aria-hidden="true">▦</span>
+            <div><small>02 / WORKPLACES</small><h3>COMMERCIAL SCRAP</h3><p>Reliable scrap collection solutions for offices, shops, warehouses and commercial spaces.</p></div>
+            <span className="grecycle-cta-card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article className="grecycle-cta-service-card">
+            <span className="grecycle-cta-service-icon" aria-hidden="true">⚙</span>
+            <div><small>03 / INDUSTRY</small><h3>INDUSTRIAL SCRAP</h3><p>Efficient handling and collection of industrial metal scrap and bulk recyclable waste.</p></div>
+            <span className="grecycle-cta-card-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+        <div className="grecycle-cta-bottom-line"><span>LESS WASTE. MORE VALUE.</span><span>♻ RESPONSIBLE RECYCLING STARTS HERE</span></div>
       </div>
     </section>
     <${Form} />
