@@ -1516,8 +1516,8 @@ html,body{max-width:100%;overflow-x:clip}
 .site-brand{display:flex!important;align-items:center;flex:0 0 auto;min-width:0}
 .site-brand img{display:block;width:clamp(132px,15vw,190px);height:58px;max-width:100%;object-fit:contain;object-position:left center}
 .grecycle-footer-logo{display:inline-flex;align-items:center;justify-content:flex-start;margin:0 0 18px;max-width:100%}
-.grecycle-footer-logo img{display:block;width:min(230px,58vw);height:112px;object-fit:contain;object-position:left center}
+.grecycle-footer-logo img{display:block;width:min(290px,68vw);height:140px;object-fit:contain;object-position:left center}
 @media(max-width:760px){
   .site-brand img{width:clamp(116px,39vw,158px);height:48px}
-  .grecycle-footer-logo img{height:92px;width:min(205px,65vw)}
+  .grecycle-footer-logo img{height:112px;width:min(250px,72vw)}
 }
