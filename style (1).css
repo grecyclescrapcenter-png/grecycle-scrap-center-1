@@ -882,3 +882,128 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
 @media(prefers-reduced-motion:reduce){
   .grecycle-cta-vehicle{animation:none!important}
 }
+
+
+/* Grecycle FAQ refresh — isolated styling for the existing FAQ section */
+#faq{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(54px,7vw,88px) clamp(18px,5vw,72px);
+  background:#c8f45a;
+  color:#123f30;
+  scroll-margin-top:82px;
+}
+#faq:before,#faq:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  border:1px solid rgba(18,63,48,.12);
+  border-radius:50%;
+  pointer-events:none;
+}
+#faq:before{width:420px;height:420px;right:-210px;top:-250px}
+#faq:after{width:330px;height:330px;left:-190px;bottom:-220px}
+#faq .faq-inner{width:100%;max-width:1040px;margin:0 auto}
+#faq .faq-heading{text-align:center;margin:0 auto 32px;max-width:720px}
+#faq .faq-eyebrow{display:inline-block;margin-bottom:12px;color:#315b36;font-size:.72rem;font-weight:850;letter-spacing:.16em}
+#faq .faq-heading h2{margin:0;color:#123f30;font-size:clamp(2rem,4.2vw,3.25rem);font-weight:900;line-height:1.08;letter-spacing:-.04em}
+#faq .faq-heading>p{margin:12px 0 0;color:#315b36;font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.6}
+#faq .faq-list{display:grid;gap:13px}
+#faq .faq-item{
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:17px;
+  background:#123f30;
+  box-shadow:0 7px 18px rgba(18,63,48,.10);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#faq .faq-item:hover{
+  transform:translateY(-3px);
+  border-color:rgba(200,244,90,.65);
+  box-shadow:0 13px 26px rgba(18,63,48,.18),0 0 0 2px rgba(200,244,90,.12);
+}
+#faq .faq-question-heading{margin:0}
+#faq .faq-question{
+  width:100%;
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:17px 22px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#fff;
+  text-align:left;
+  font:inherit;
+  font-size:clamp(.98rem,1.6vw,1.12rem);
+  font-weight:800;
+  line-height:1.45;
+  cursor:pointer;
+}
+#faq .faq-question:focus-visible{outline:3px solid #c8f45a;outline-offset:-5px}
+#faq .faq-toggle-icon{
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border:1.5px solid rgba(255,255,255,.65);
+  border-radius:50%;
+  color:#fff;
+  font-size:1.45rem;
+  font-weight:500;
+  line-height:1;
+  transition:transform .3s ease,background .3s ease,color .3s ease,border-color .3s ease;
+}
+#faq .faq-question[aria-expanded="true"] .faq-toggle-icon{
+  transform:rotate(180deg);
+  border-color:#c8f45a;
+  background:#c8f45a;
+  color:#123f30;
+}
+#faq .faq-answer-wrap{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .36s cubic-bezier(.2,.75,.25,1);
+}
+#faq .faq-answer-clip{min-height:0;overflow:hidden}
+#faq .faq-answer-clip p{
+  margin:0;
+  padding:0 22px 0;
+  color:rgba(255,255,255,.88);
+  font-size:clamp(.92rem,1.4vw,1rem);
+  line-height:1.75;
+  opacity:0;
+  transform:translateY(-5px);
+  transition:opacity .25s ease,transform .3s ease,padding .3s ease;
+}
+#faq .faq-answer-wrap[aria-hidden="false"] .faq-answer-clip p{
+  padding:0 22px 21px;
+  opacity:1;
+  transform:translateY(0);
+}
+#faq .faq-service-note{
+  max-width:850px;
+  margin:25px auto 0;
+  color:#315b36;
+  text-align:center;
+  font-size:.84rem;
+  line-height:1.7;
+}
+@media(max-width:680px){
+  #faq{padding:46px 16px}
+  #faq .faq-heading{margin-bottom:24px}
+  #faq .faq-list{gap:10px}
+  #faq .faq-item{border-radius:14px}
+  #faq .faq-question{min-height:64px;padding:15px 16px;gap:13px}
+  #faq .faq-toggle-icon{flex-basis:29px;width:29px;height:29px;font-size:1.3rem}
+  #faq .faq-answer-wrap[aria-hidden="false"] .faq-answer-clip p{padding:0 16px 18px}
+  #faq .faq-service-note{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #faq .faq-item,#faq .faq-toggle-icon,#faq .faq-answer-wrap,#faq .faq-answer-clip p{transition:none!important}
+  #faq .faq-item:hover{transform:none}
+}
