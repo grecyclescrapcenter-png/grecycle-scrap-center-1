@@ -1292,3 +1292,90 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   #scrap-collection-cta .grecycle-plant,#scrap-collection-cta .plant-leaf,#scrap-collection-cta .grecycle-falling-leaf{animation:none!important}
   #scrap-collection-cta .grecycle-falling-leaf{display:none}
 }
+
+
+/* Premium Get Free Pickup section — scoped only to #contact */
+#contact{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min( calc(100% - 40px), 1180px);margin:clamp(42px,6vw,76px) auto;
+  padding:clamp(30px,5vw,64px);
+  border:1px solid rgba(210,255,175,.14);border-radius:34px;
+  color:#fff;background:
+    radial-gradient(ellipse at 12% 0%,rgba(91,157,91,.22),transparent 42%),
+    linear-gradient(135deg,#103e2d 0%,#09291f 58%,#174b34 100%);
+  box-shadow:0 24px 60px rgba(8,39,27,.22),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:grecyclePickupEntrance .8s cubic-bezier(.2,.75,.25,1) both;
+}
+#contact:before,#contact:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+}
+#contact:before{
+  width:340px;height:340px;right:-150px;top:-190px;
+  border:1px solid rgba(202,245,112,.13);
+  box-shadow:0 0 0 28px rgba(202,245,112,.025),0 0 0 58px rgba(202,245,112,.018);
+}
+#contact:after{
+  width:230px;height:230px;left:-135px;bottom:-155px;
+  background:radial-gradient(circle,rgba(190,239,94,.13),transparent 70%);
+}
+#contact>h2{
+  position:relative;margin:0 0 24px;color:#f7ffe9;
+  font-size:clamp(2rem,4vw,3.25rem);font-weight:900;line-height:1.08;letter-spacing:-.035em;
+  text-align:center;text-wrap:balance;
+}
+#contact>form{
+  position:relative;z-index:1;width:min(100%,820px);margin:0 auto;
+  padding:clamp(20px,3.4vw,38px);
+  border:1px solid rgba(255,255,255,.58);border-radius:26px;
+  background:linear-gradient(145deg,#d5fa73 0%,#b9ed4e 58%,#d0f66d 100%);
+  color:#123f2c;box-shadow:0 22px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.72);
+  transform:perspective(1100px) rotateX(.5deg);
+  transition:box-shadow .3s ease,transform .3s ease;
+}
+#contact>form:hover{box-shadow:0 27px 50px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.8);transform:perspective(1100px) translateY(-2px)}
+#contact>form input,#contact>form select,#contact>form textarea{
+  box-sizing:border-box;width:100%;max-width:none;display:block;margin:0 0 14px;padding:14px 16px;
+  border:1.5px solid rgba(17,67,44,.28);border-radius:13px;
+  background:rgba(255,255,255,.96);color:#183d2b;
+  font:inherit;font-size:1rem;line-height:1.45;
+  box-shadow:0 3px 8px rgba(20,65,40,.06),inset 0 1px 2px rgba(14,52,34,.04);
+  outline:none;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease,background .22s ease;
+}
+#contact>form input::placeholder,#contact>form textarea::placeholder{color:#718276;opacity:1}
+#contact>form input:focus,#contact>form select:focus,#contact>form textarea:focus{
+  border-color:#145a37;background:#fff;box-shadow:0 0 0 4px rgba(20,90,55,.13),0 7px 16px rgba(20,65,40,.09);
+  transform:translateY(-1px);
+}
+#contact>form textarea{min-height:104px;resize:vertical}
+#contact>form button.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:13px 25px;border:1px solid rgba(255,255,255,.16);border-radius:14px;
+  background:linear-gradient(145deg,#174f35,#092e21);color:#fff;
+  font:inherit;font-weight:850;letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 9px 18px rgba(9,46,33,.22),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+#contact>form button.btn:hover{
+  transform:translateY(-4px) scale(1.02);filter:brightness(1.1);
+  box-shadow:0 15px 26px rgba(9,46,33,.3),0 0 0 4px rgba(22,79,53,.1);
+}
+#contact>form button.btn:active{transform:translateY(-1px) scale(.99)}
+#contact>form [role="alert"]{min-height:1.2em;margin:10px 0 0;color:#8b1e19;font-weight:700}
+@keyframes grecyclePickupEntrance{
+  from{opacity:0;transform:translateY(28px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@supports (animation-timeline:view()){
+  #contact{animation:grecyclePickupEntrance .8s cubic-bezier(.2,.75,.25,1) both;animation-timeline:view();animation-range:entry 0% entry 30%}
+}
+@media(max-width:640px){
+  #contact{width:calc(100% - 24px);margin:34px auto;padding:25px 15px;border-radius:25px}
+  #contact>h2{margin-bottom:18px;font-size:clamp(1.8rem,8vw,2.5rem)}
+  #contact>form{padding:19px 15px;border-radius:20px;transform:none}
+  #contact>form input,#contact>form select,#contact>form textarea{padding:13px 14px;margin-bottom:12px;font-size:16px}
+  #contact>form button.btn{width:100%;min-height:52px}
+}
+@media(prefers-reduced-motion:reduce){
+  #contact,#contact>form,#contact>form *{animation:none!important;transition:none!important}
+  #contact>form:hover{transform:none}
+}
