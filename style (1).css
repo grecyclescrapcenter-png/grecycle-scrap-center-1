@@ -1191,3 +1191,104 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   #scrap-collection-cta *,#scrap-collection-cta *:before,#scrap-collection-cta *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   #scrap-collection-cta .grecycle-cta-service-card:hover,#scrap-collection-cta .grecycle-cta-call:hover,#scrap-collection-cta .grecycle-cta-whatsapp:hover{transform:none}
 }
+
+
+/* Living greenery and gentle falling leaves — CTA only */
+#scrap-collection-cta.grecycle-cta{position:relative;isolation:isolate}
+#scrap-collection-cta .grecycle-nature-layer{
+  position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none;
+  perspective:900px;contain:layout paint;
+}
+#scrap-collection-cta .grecycle-cta-shell{position:relative;z-index:2}
+#scrap-collection-cta .grecycle-plant{
+  position:absolute;bottom:-22px;width:clamp(110px,14vw,205px);height:clamp(310px,37vw,490px);
+  transform-style:preserve-3d;transform-origin:50% 100%;
+  filter:drop-shadow(8px 14px 12px rgba(13,67,34,.15));
+  animation:grecyclePlantSway 7s ease-in-out infinite;
+}
+#scrap-collection-cta .grecycle-plant-left{left:-18px}
+#scrap-collection-cta .grecycle-plant-right{right:-18px;transform:scaleX(-1);animation-delay:-3.5s}
+#scrap-collection-cta .grecycle-plant-stem{
+  position:absolute;bottom:0;left:48%;width:5px;height:85%;border-radius:100%;
+  background:linear-gradient(90deg,#28633a,#72a94a 55%,#17482d);
+  transform-origin:bottom center;box-shadow:1px 0 2px rgba(255,255,255,.25);
+}
+#scrap-collection-cta .stem-a{transform:rotate(-19deg);height:78%}
+#scrap-collection-cta .stem-b{transform:rotate(13deg);height:94%;left:53%;width:4px}
+#scrap-collection-cta .stem-c{transform:rotate(-3deg);height:67%;left:41%;width:3px}
+#scrap-collection-cta .plant-leaf{
+  position:absolute;display:block;width:clamp(35px,4.7vw,68px);height:clamp(67px,8.5vw,118px);
+  border-radius:100% 0 100% 0;
+  background:linear-gradient(135deg,#b7e878 0%,#5aab4b 26%,#237542 67%,#124b31 100%);
+  box-shadow:inset 5px 3px 8px rgba(255,255,255,.26),inset -5px -7px 10px rgba(4,47,25,.24),3px 8px 13px rgba(8,62,31,.18);
+  transform-origin:10% 90%;transform-style:preserve-3d;
+}
+#scrap-collection-cta .plant-leaf:before{
+  content:"";position:absolute;left:49%;top:8%;width:1.5px;height:83%;
+  background:linear-gradient(transparent,rgba(224,255,190,.72),rgba(226,255,201,.18),transparent);
+  transform:rotate(-18deg);
+}
+#scrap-collection-cta .plant-leaf:after{
+  content:"";position:absolute;left:52%;top:23%;width:1px;height:48%;
+  background:rgba(226,255,201,.32);transform:rotate(34deg);box-shadow:5px 13px 0 rgba(226,255,201,.2),-6px 25px 0 rgba(8,55,29,.12);
+}
+#scrap-collection-cta .leaf-a{left:7%;bottom:58%;transform:rotate(-58deg);animation:grecycleLeafSway 5.1s ease-in-out infinite}
+#scrap-collection-cta .leaf-b{left:42%;bottom:73%;transform:rotate(37deg) scale(.86);animation:grecycleLeafSway 6.2s ease-in-out -1s infinite}
+#scrap-collection-cta .leaf-c{left:0;bottom:36%;transform:rotate(-72deg) scale(.8);animation:grecycleLeafSway 5.8s ease-in-out -2s infinite}
+#scrap-collection-cta .leaf-d{left:53%;bottom:47%;transform:rotate(47deg) scale(.94);animation:grecycleLeafSway 6.4s ease-in-out -1.8s infinite}
+#scrap-collection-cta .leaf-e{left:21%;bottom:83%;transform:rotate(-28deg) scale(.7);animation:grecycleLeafSway 5.5s ease-in-out -2.5s infinite}
+#scrap-collection-cta .leaf-f{left:65%;bottom:25%;transform:rotate(64deg) scale(.78);animation:grecycleLeafSway 5.9s ease-in-out -.8s infinite}
+#scrap-collection-cta .leaf-g{left:4%;bottom:13%;transform:rotate(-44deg) scale(.72);animation:grecycleLeafSway 6.5s ease-in-out -3s infinite}
+#scrap-collection-cta .leaf-h{left:35%;bottom:28%;transform:rotate(27deg) scale(.68);animation:grecycleLeafSway 5.6s ease-in-out -1.3s infinite}
+#scrap-collection-cta .leaf-i{left:70%;bottom:65%;transform:rotate(53deg) scale(.65);animation:grecycleLeafSway 6.1s ease-in-out -2.2s infinite}
+#scrap-collection-cta .grecycle-falling-leaf{
+  position:absolute;top:-12%;left:var(--leaf-x);width:var(--leaf-w);height:calc(var(--leaf-w)*1.65);
+  display:block;border-radius:100% 0 100% 0;
+  background:linear-gradient(145deg,#c8ed7a 0%,#66b64f 35%,#27834b 72%,#155637 100%);
+  box-shadow:inset 2px 2px 4px rgba(255,255,255,.38),inset -3px -4px 5px rgba(7,57,28,.25),2px 5px 9px rgba(10,65,33,.2);
+  transform-style:preserve-3d;opacity:0;
+  animation:grecycleLeafFall var(--leaf-duration) linear var(--leaf-delay) infinite;
+}
+#scrap-collection-cta .grecycle-falling-leaf:after{
+  content:"";position:absolute;left:49%;top:8%;width:1px;height:85%;
+  background:rgba(239,255,211,.72);transform:rotate(-16deg);
+}
+#scrap-collection-cta .fall-1{--leaf-x:8%;--leaf-w:15px;--leaf-duration:12s;--leaf-delay:-7s}
+#scrap-collection-cta .fall-2{--leaf-x:18%;--leaf-w:20px;--leaf-duration:16s;--leaf-delay:-12s}
+#scrap-collection-cta .fall-3{--leaf-x:31%;--leaf-w:13px;--leaf-duration:13s;--leaf-delay:-4s}
+#scrap-collection-cta .fall-4{--leaf-x:43%;--leaf-w:18px;--leaf-duration:17s;--leaf-delay:-10s}
+#scrap-collection-cta .fall-5{--leaf-x:55%;--leaf-w:14px;--leaf-duration:14s;--leaf-delay:-2s}
+#scrap-collection-cta .fall-6{--leaf-x:68%;--leaf-w:19px;--leaf-duration:18s;--leaf-delay:-14s}
+#scrap-collection-cta .fall-7{--leaf-x:79%;--leaf-w:12px;--leaf-duration:12.5s;--leaf-delay:-8s}
+#scrap-collection-cta .fall-8{--leaf-x:91%;--leaf-w:17px;--leaf-duration:15.5s;--leaf-delay:-11s}
+#scrap-collection-cta .fall-9{--leaf-x:24%;--leaf-w:11px;--leaf-duration:19s;--leaf-delay:-16s}
+#scrap-collection-cta .fall-10{--leaf-x:74%;--leaf-w:14px;--leaf-duration:16.5s;--leaf-delay:-5s}
+#scrap-collection-cta .fall-11{--leaf-x:48%;--leaf-w:10px;--leaf-duration:13.5s;--leaf-delay:-9s}
+#scrap-collection-cta .fall-12{--leaf-x:96%;--leaf-w:12px;--leaf-duration:18.5s;--leaf-delay:-3s}
+@keyframes grecyclePlantSway{0%,100%{rotate:0deg}50%{rotate:2.1deg}}
+@keyframes grecycleLeafSway{0%,100%{translate:0 0;rotate:0deg}50%{translate:5px -4px;rotate:8deg}}
+@keyframes grecycleLeafFall{
+  0%{translate:0 -5vh;rotate:0deg;transform:rotateY(0deg) rotateX(0deg) scale(.8);opacity:0}
+  8%{opacity:.92}
+  30%{translate:32px 30vh;rotate:115deg;transform:rotateY(100deg) rotateX(35deg) scale(1)}
+  55%{translate:-24px 58vh;rotate:245deg;transform:rotateY(205deg) rotateX(-30deg) scale(.9)}
+  78%{translate:35px 86vh;rotate:335deg;transform:rotateY(290deg) rotateX(25deg) scale(.85);opacity:.86}
+  100%{translate:-10px 112vh;rotate:470deg;transform:rotateY(360deg) rotateX(0deg) scale(.72);opacity:0}
+}
+@media(max-width:900px){
+  #scrap-collection-cta .grecycle-plant{width:100px;height:310px;opacity:.82}
+  #scrap-collection-cta .grecycle-plant-left{left:-42px}
+  #scrap-collection-cta .grecycle-plant-right{right:-42px}
+  #scrap-collection-cta .grecycle-falling-leaf:nth-of-type(n+8){display:none}
+}
+@media(max-width:640px){
+  #scrap-collection-cta .grecycle-plant{width:66px;height:230px;opacity:.68}
+  #scrap-collection-cta .grecycle-plant-left{left:-42px}
+  #scrap-collection-cta .grecycle-plant-right{right:-42px}
+  #scrap-collection-cta .grecycle-falling-leaf:nth-of-type(n+5){display:none}
+  #scrap-collection-cta .grecycle-falling-leaf{opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+  #scrap-collection-cta .grecycle-plant,#scrap-collection-cta .plant-leaf,#scrap-collection-cta .grecycle-falling-leaf{animation:none!important}
+  #scrap-collection-cta .grecycle-falling-leaf{display:none}
+}
