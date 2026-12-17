@@ -514,7 +514,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
       }
       renderer.render(scene,camera);
     }
-    animate();
+    if(reduced){renderer.render(scene,camera);}else{animate();}
     document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);}else if(!reduced){animate();}});
     host.dataset.renderer='ready';
   };
