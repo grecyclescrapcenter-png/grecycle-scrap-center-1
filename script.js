@@ -16,6 +16,84 @@ const featuredProducts = [
   {name:"Cardboard and cartons",note:"Puttha",price:"₹8",unit:"per kg",alt:"Stacked cardboard sheets"}
 ];
 const areas = "Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Pimple Gurav, Pimple Nilakh, Bhosari MIDC, Moshi, Chikhali, Ravet, Punawale, Tathawade, Aundh, Baner, Hinjewadi";
+
+const AREA_LOCATIONS = [{"name":"Pimpri Gaon","slug":"pimpri-gaon","region":"PCMC"},{"name":"Pimpri Colony","slug":"pimpri-colony","region":"PCMC"},{"name":"Chinchwad","slug":"chinchwad","region":"PCMC"},{"name":"Bhosari","slug":"bhosari","region":"PCMC"},{"name":"Akurdi","slug":"akurdi","region":"PCMC"},{"name":"Nigdi","slug":"nigdi","region":"PCMC"},{"name":"Rahatani","slug":"rahatani","region":"PCMC"},{"name":"Pimple Saudagar","slug":"pimple-saudagar","region":"PCMC"},{"name":"Wakad","slug":"wakad","region":"PCMC"},{"name":"Thergaon","slug":"thergaon","region":"PCMC"},{"name":"Kalewadi","slug":"kalewadi","region":"PCMC"},{"name":"Pimple Gurav","slug":"pimple-gurav","region":"PCMC"},{"name":"Pimple Nilakh","slug":"pimple-nilakh","region":"PCMC"},{"name":"Bhosari MIDC","slug":"bhosari-midc","region":"PCMC"},{"name":"Moshi","slug":"moshi","region":"PCMC"},{"name":"Chikhali","slug":"chikhali","region":"PCMC"},{"name":"Ravet","slug":"ravet","region":"PCMC"},{"name":"Punawale","slug":"punawale","region":"PCMC"},{"name":"Tathawade","slug":"tathawade","region":"PCMC"},{"name":"Aundh","slug":"aundh","region":"Pune"},{"name":"Baner","slug":"baner","region":"Pune"},{"name":"Hinjewadi","slug":"hinjewadi","region":"Pune"}];
+const SITE_BASE = new URL(".", document.querySelector('script[src$="script.js"]').src).pathname;
+const AREA_SHOP_ADDRESS = "Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, Pimpri-Chinchwad, Maharashtra 411017";
+const AREA_SERVICES = ["Household scrap collection","Office scrap clearance","Commercial scrap collection","Industrial and bulk scrap collection","Iron and metal scrap","Aluminium scrap","Copper scrap","E-waste collection","Old computers and laptops","ACs and electronic appliances","Furniture and bulky scrap","Shop and restaurant scrap"];
+const AREA_MATERIALS = ["Iron and steel","Aluminium","Copper","Brass","Newspapers and books","Cardboard","Plastic","E-waste","Computers and laptops","Batteries","Wires and cables","ACs and refrigerators"];
+const areaUrl = slug => SITE_BASE + "areas/" + slug + "/";
+const areaWa = name => wa("Hello Gre Cycle Scrap Center, I would like to arrange a scrap pickup in " + name + ". Please confirm pickup availability and timing.");
+function AreaMap({location}) {
+  useEffect(() => {
+    let map, cancelled = false;
+    const box = document.getElementById("grecycle-areas-map");
+    if (!box || !window.L) return;
+    const geocode = async query => {
+      const response = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(query), {headers:{"Accept":"application/json"}});
+      if (!response.ok) throw new Error("Map lookup unavailable");
+      const rows = await response.json();
+      return rows[0] ? [Number(rows[0].lat),Number(rows[0].lon)] : null;
+    };
+    (async () => {
+      try {
+        const hub = await geocode(AREA_SHOP_ADDRESS + ", Pune, India");
+        const selected = location ? await geocode(location.name + ", Pimpri-Chinchwad, Maharashtra, India") : null;
+        if (cancelled) return;
+        const fallback = [18.6298,73.7997];
+        map = window.L.map(box,{scrollWheelZoom:false}).setView(hub || selected || fallback,12);
+        window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+        const markers = window.L.featureGroup().addTo(map);
+        if (hub) window.L.marker(hub).addTo(markers).bindPopup("<strong>Gre Cycle Scrap Center</strong><br>Shop / pickup hub");
+        if (selected && location) window.L.marker(selected).addTo(markers).bindPopup("<strong>" + location.name + "</strong><br><a href='" + areaUrl(location.slug) + "'>View pickup details ↗</a>").openPopup();
+        if (hub && selected) map.fitBounds(markers.getBounds().pad(.25)); else if (hub || selected) map.setView(hub || selected,13);
+        setTimeout(()=>{if(map)map.invalidateSize()},150);
+      } catch (e) {
+        if (!cancelled) box.innerHTML='<div class="area-map-fallback">The interactive map is temporarily unavailable. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((location?location.name+", ":"")+AREA_SHOP_ADDRESS)+'">Open in Google Maps ↗</a></div>';
+      }
+    })();
+    return ()=>{cancelled=true;if(map)map.remove()};
+  },[location && location.slug]);
+  return html`<div className="area-map-frame"><div id="grecycle-areas-map" className="area-map-canvas" role="img" aria-label=${location ? "Map showing shop and " + location.name : "Map showing Gre Cycle Scrap Center shop"}></div><div className="area-map-caption"><span className="area-map-dot"></span>${location ? "Shop hub and " + location.name : "Gre Cycle Scrap Center pickup hub"}</div></div>`;
+}
+function AreasSection() {
+  const [selected,setSelected]=useState(null);
+  const pcmc=AREA_LOCATIONS.filter(x=>x.region==="PCMC"), pune=AREA_LOCATIONS.filter(x=>x.region==="Pune");
+  const groupLinks=items=>items.map(item=>html`<a key=${item.slug} href=${areaUrl(item.slug)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></a>`);
+  return html`<section id="areas" className="areas-section" aria-labelledby="areas-title"><div className="areas-shell">
+    <div className="areas-kicker"><span></span> LOCAL SCRAP COLLECTION • PUNE &amp; PCMC</div>
+    <div className="areas-heading-row"><div><h2 id="areas-title">Areas We Cover</h2><p>We provide reliable scrap collection services for homes, offices, shops and industries across our service areas.</p></div><span className="areas-heading-mark" aria-hidden="true">⌖</span></div>
+    <div className="areas-feature-grid"><div className="areas-map-column"><${AreaMap} location=${selected}/><p className="areas-map-help">Select a locality to preview its map location, or open its dedicated pickup page.</p></div>
+    <div className="areas-info-column">
+      <article className="areas-info-card"><span className="areas-info-icon">⌂</span><div><h3>Visit Our Shop</h3><p>${AREA_SHOP_ADDRESS}</p><small>Operating hours: Please call to confirm today's hours.</small><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Near+Pawaneshwar+Mandir+Pimpri+Gaon+Pimpri+Colony+Pune">Get Google Maps directions ↗</a></div></article>
+      <article className="areas-info-card areas-outside-card"><span className="areas-info-icon">＋</span><div><h3>Outside Our Regular Pickup Area?</h3><p>Have a large quantity of scrap or a commercial / industrial lot? Share your location and item details. Our team will confirm whether collection can be arranged.</p><a href=${wa("Hello Gre Cycle Scrap Center, I am outside your regular pickup areas and have bulk scrap. Can you check collection availability?")}>Ask about bulk pickup ↗</a></div></article>
+      <div className="areas-quick-contact"><a href="tel:+918855884582">☎ Call +91 88558 84582</a><a target="_blank" rel="noopener noreferrer" href=${wa("Hello Gre Cycle Scrap Center, I want to check scrap pickup availability.")}>WhatsApp Us ↗</a></div>
+    </div></div>
+    <div className="areas-directory"><div className="areas-directory-heading"><div><span>FIND YOUR LOCALITY</span><h3>Choose your area</h3></div><p>Tap any location to view collection details, accepted materials and contact options.</p></div>
+      <div className="areas-groups"><section className="areas-group"><h4><span>01</span> Pimpri-Chinchwad (PCMC)</h4><div className="areas-location-links">${groupLinks(pcmc)}</div></section><section className="areas-group"><h4><span>02</span> Pune</h4><div className="areas-location-links">${groupLinks(pune)}</div></section></div>
+    </div></div></section>`;
+}
+function AreaDetail({area}) {
+  const nearby=AREA_LOCATIONS.filter(x=>x.slug!==area.slug&&x.region===area.region).slice(0,6);
+  useEffect(()=>{
+    document.title="Scrap Pickup in "+area.name+" | Gre Cycle Scrap Center";
+    const meta=document.querySelector('meta[name="description"]'); if(meta)meta.content="Arrange household, office, commercial and bulk scrap pickup in "+area.name+", Pune and PCMC with Gre Cycle Scrap Center. Contact us to confirm collection availability.";
+    const canonical=document.querySelector('link[rel="canonical"]'); if(canonical)canonical.href=window.location.href;
+    window.scrollTo(0,0);
+  },[area.slug]);
+  return html`<main className="area-detail-page">
+    <div className="area-detail-top"><a href=${SITE_BASE+"#areas"}>← Back to Areas We Cover</a><a href=${SITE_BASE}>Gre Cycle Scrap Center</a></div>
+    <section className="area-detail-hero"><div className="areas-kicker"><span></span> GRE CYCLE SCRAP CENTER • ${area.region}</div><h1>Scrap Pickup in ${area.name}</h1><p>Looking to sell scrap in ${area.name}? Gre Cycle Scrap Center helps households, offices, shops and businesses arrange convenient scrap collection. Share your items, approximate quantity and exact address so our team can confirm pickup availability and timing.</p><div className="area-detail-actions"><a className="area-call-button" href="tel:+918855884582">☎ Call Now</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp Pickup ↗</a></div><small>Pickup is confirmed individually based on your exact address, scrap type and quantity.</small></section>
+    <div className="area-detail-grid"><section className="area-detail-content">
+      <article className="area-detail-card"><span className="areas-kicker">COLLECTION SERVICES</span><h2>Scrap collection services in ${area.name}</h2><p>We handle pickup enquiries for residential, workplace and bulk scrap in ${area.name}. Contact us with photos or an item list to help our team understand the collection.</p><div className="area-service-list">${AREA_SERVICES.map(s=>html`<span key=${s}><b>✓</b>${s}</span>`)}</div></article>
+      <article className="area-detail-card"><span className="areas-kicker">MATERIALS WE COLLECT</span><h2>Accepted scrap materials</h2><div className="area-material-tags">${AREA_MATERIALS.map(s=>html`<span key=${s}>${s}</span>`)}</div><p className="area-detail-note">Final acceptance depends on material, condition, quantity and pickup assessment. Please confirm unusual or specialised items with our team.</p></article>
+      <article className="area-detail-card"><span className="areas-kicker">PICKUP INFORMATION</span><h2>Home, office and bulk pickup</h2><div className="area-pickup-types"><div><b>⌂ Home pickup</b><p>Household metal, paper, appliances and other recyclable scrap.</p></div><div><b>▦ Office &amp; commercial</b><p>Office clear-outs, shop fixtures, computers, cables and business scrap.</p></div><div><b>⚙ Industrial &amp; bulk</b><p>Factories, workshops, warehouses and larger scrap lots. Contact us for an availability check.</p></div></div></article>
+      <article className="area-detail-card"><span className="areas-kicker">LOCATION MAP</span><h2>Find ${area.name}</h2><${AreaMap} location=${area}/><a className="area-directions-link" target="_blank" rel="noopener noreferrer" href=${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(area.name+", Pimpri-Chinchwad, Maharashtra")}>Open ${area.name} in Google Maps ↗</a></article>
+    </section><aside className="area-detail-sidebar"><article className="area-detail-card area-sidebar-contact"><h2>Book a scrap pickup</h2><p>Tell us what you want to sell and where the scrap is located.</p><a className="area-call-button" href="tel:+918855884582">Call +91 88558 84582</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp about ${area.name}</a><hr/><b>Shop address</b><p>${AREA_SHOP_ADDRESS}</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Near+Pawaneshwar+Mandir+Pimpri+Gaon+Pimpri+Colony+Pune">Shop directions ↗</a></article>
+      <article className="area-detail-card"><h3>Questions about pickup in ${area.name}</h3><details><summary>Do you collect scrap from homes in ${area.name}?</summary><p>We accept home pickup enquiries in ${area.name}. Share your exact address and scrap details so the team can confirm availability.</p></details><details><summary>Do you collect office and commercial scrap?</summary><p>Contact us with the type and approximate quantity of scrap. We will check collection requirements and confirm.</p></details><details><summary>Can you collect industrial or bulk scrap?</summary><p>For larger lots, send an item list or photos on WhatsApp. Collection outside regular routes is assessed individually.</p></details><details><summary>How do I book a pickup?</summary><p>Call or WhatsApp +91 88558 84582 with your name, location and scrap details.</p></details></article></aside></div>
+    <section className="area-nearby"><div><span className="areas-kicker">EXPLORE MORE</span><h2>Other areas we cover</h2></div><div>${nearby.map(x=>html`<a key=${x.slug} href=${areaUrl(x.slug)}>${x.name} ↗</a>`)}</div><a href=${SITE_BASE+"#areas"}>Back to all service areas</a></section>
+  </main>`;
+}
 const faqs = [
   ["What types of scrap do you collect?","We collect a wide range of recyclable scrap, including iron and other metals, copper, aluminium, brass, steel, newspapers, books, cardboard, plastic, e-waste, computers, batteries, wires and cables, air conditioners and refrigerators. If you have an item that is not listed, contact our team to check whether we can collect it."],
   ["How do you make payments?","After our team checks and weighs your scrap, payment is made promptly. You can receive payment through UPI or cash, whichever is convenient. The value is calculated according to the material, quality, quantity and applicable market rate."],
@@ -213,6 +291,9 @@ function App() {
     window.addEventListener('scroll',scroll,{passive:true});
     return () => { hero.removeEventListener('pointermove',move); hero.removeEventListener('pointerleave',leave); window.removeEventListener('scroll',scroll); window.removeEventListener('scroll',updateHeader); if (navToggle) navToggle.removeEventListener('click', toggleMenu); navLinks.forEach(link => link.removeEventListener('click', closeMenu)); closeMenu(); if(frame) cancelAnimationFrame(frame); };
   }, []);
+  const areaMatch=window.location.pathname.match(/\/areas\/([^/]+)\/?$/);
+  const currentArea=areaMatch&&AREA_LOCATIONS.find(item=>item.slug===areaMatch[1]);
+  if(currentArea)return html`<${AreaDetail} area=${currentArea} />`;
   return html`<div>
     <header className="site-header">
       <a className="site-brand" href="#home" aria-label="Grecycle home">Grecycle</a>
@@ -360,6 +441,7 @@ function App() {
         </div>
       </div>
     </section>
+    <${AreasSection} />
     <section id="industrial-collection" className="industrial-section" aria-labelledby="industrial-title">
       <div className="industrial-topline">
         <div className="industrial-heading">
