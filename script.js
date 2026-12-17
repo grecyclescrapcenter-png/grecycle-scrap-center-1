@@ -312,7 +312,7 @@ function App() {
   if(currentArea)return html`<${AreaDetail} area=${currentArea} />`;
   return html`<div>
     <header className="site-header">
-      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Emblem.png" alt="Grecycle Scrap Center" /></a>
+      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo.png" alt="Grecycle Scrap Center" /></a>
       <button className="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="grecycle-main-nav"><span></span><span></span><span></span></button>
       <nav id="grecycle-main-nav" className="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
@@ -589,7 +589,7 @@ function App() {
       <div className="grecycle-contact-shell">
         <div className="grecycle-contact-info">
           <span className="grecycle-footer-eyebrow"><i></i> GET IN TOUCH</span>
-          <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Emblem.png" alt="Grecycle Scrap Center official logo" /></a><h2>GRE CYCLE <em>SCRAP CENTER</em></h2>
+          <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo.png" alt="Grecycle Scrap Center official logo" /></a><h2>GRE CYCLE <em>SCRAP CENTER</em></h2>
           <p className="grecycle-footer-description">Your trusted scrap collection and recycling partner in Pimpri-Chinchwad and Pune. We provide convenient scrap pickup services for homes, offices, shops and industries.</p>
           <div className="grecycle-footer-detail"><span aria-hidden="true">☎</span><div><small>CALL US</small><a href="tel:+918855884582">+91 88558 84582</a></div></div>
           <div className="grecycle-footer-detail"><span aria-hidden="true">✉</span><div><small>EMAIL US</small><a href="mailto:grecyclescrapcenter@gmail.com">grecyclescrapcenter@gmail.com</a></div></div>
