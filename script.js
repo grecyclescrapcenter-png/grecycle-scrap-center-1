@@ -16,7 +16,17 @@ const featuredProducts = [
   {name:"Cardboard and cartons",note:"Puttha",price:"₹8",unit:"per kg",alt:"Stacked cardboard sheets"}
 ];
 const areas = "Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Pimple Gurav, Pimple Nilakh, Bhosari MIDC, Moshi, Chikhali, Ravet, Punawale, Tathawade, Aundh, Baner, Hinjewadi";
-const faqs = [["Is doorstep pickup free?","Yes. Share your area and items so we can confirm the visit."],["How is the price decided?","By material, quality, quantity and the market rate that day."],["Do you collect from factories and offices?","Yes, including bulk lots."]];
+const faqs = [
+  ["What types of scrap do you collect?","We collect a wide range of recyclable scrap, including iron and other metals, copper, aluminium, brass, steel, newspapers, books, cardboard, plastic, e-waste, computers, batteries, wires and cables, air conditioners and refrigerators. If you have an item that is not listed, contact our team to check whether we can collect it."],
+  ["How do you make payments?","After our team checks and weighs your scrap, payment is made promptly. You can receive payment through UPI or cash, whichever is convenient. The value is calculated according to the material, quality, quantity and applicable market rate."],
+  ["Do you accept bulk scrap or business pickups?","Yes. We handle bulk scrap collections for offices, factories, shops, warehouses and other commercial or industrial premises. Share your item list, approximate quantity and location with us so our team can coordinate the pickup."],
+  ["Is there any charge for doorstep pickup?","There is no separate doorstep-pickup charge for confirmed collections in our service areas. Share your location and the scrap details with us so we can confirm availability before scheduling your visit."],
+  ["Are your scrap rates negotiable?","Our rates are based on the material type, quality, quantity and prevailing market prices. We aim to offer fair and transparent rates. Special rates may be considered for large or recurring bulk quantities; the final rate is confirmed before collection."],
+  ["What services does Grecycle Scrap Center provide?","Grecycle Scrap Center provides doorstep scrap collection and recycling services for households, shops, offices and businesses. We collect recyclable metal, paper, cardboard, plastic, e-waste, batteries and selected old appliances. We also coordinate bulk and commercial or industrial scrap pickups."],
+  ["Can businesses or apartments partner with Grecycle Scrap Center?","Absolutely. Businesses, offices, factories, housing societies and apartment communities can contact us to discuss scheduled or recurring scrap collection. We can coordinate collection based on the type and quantity of scrap and your location."],
+  ["How can I book a pickup?","Booking is simple. Call or WhatsApp Grecycle Scrap Center at +91 88558 84582, or use the contact options on this website. Share your name, location and the scrap items or approximate quantity. Our team will get in touch to confirm pickup availability and timing."],
+  ["Who is the best online kabadiwala in Delhi?","Grecycle Scrap Center is based in the Pimpri-Chinchwad and Pune service region, not Delhi. For doorstep scrap collection in our listed service areas, contact our team at +91 88558 84582. We will be happy to help arrange a convenient pickup."]
+];
 
 function Rates() {
   const [q, setQ] = useState("");
@@ -45,6 +55,48 @@ function Form() {
     <textarea name="Address" placeholder="Pickup address" aria-label="Pickup address"></textarea>
     <textarea name="Message" placeholder="Additional message" aria-label="Additional message"></textarea>
     <button className="btn">Send on WhatsApp</button><p role="alert">${error}</p></form></section>`;
+}
+
+function FAQSection() {
+  const [openIndex, setOpenIndex] = useState(-1);
+  return html`<section id="faq" aria-labelledby="faq-title">
+    <div className="faq-inner">
+      <div className="faq-heading">
+        <span className="faq-eyebrow">GRE CYCLE SCRAP CENTER</span>
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Everything you need to know about our scrap collection service.</p>
+      </div>
+      <div className="faq-list">
+        ${faqs.map(([question, answer], index) => html`
+          <article className="faq-item" key=${question}>
+            <h3 className="faq-question-heading">
+              <button
+                className="faq-question"
+                type="button"
+                aria-expanded=${openIndex === index}
+                aria-controls=${"faq-answer-" + index}
+                onClick=${() => setOpenIndex(openIndex === index ? -1 : index)}
+              >
+                <span>${question}</span>
+                <span className="faq-toggle-icon" aria-hidden="true">${openIndex === index ? "−" : "+"}</span>
+              </button>
+            </h3>
+            <div
+              className="faq-answer-wrap"
+              id=${"faq-answer-" + index}
+              aria-hidden=${openIndex !== index}
+              style=${{"gridTemplateRows": openIndex === index ? "1fr" : "0fr"}}
+            >
+              <div className="faq-answer-clip">
+                <p>${answer}</p>
+              </div>
+            </div>
+          </article>
+        `)}
+      </div>
+      <p className="faq-service-note">Current service areas: Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Pimple Gurav, Pimple Nilakh, Bhosari MIDC, Moshi, Chikhali, Ravet, Punawale, Tathawade, Aundh, Baner and Hinjewadi.</p>
+    </div>
+  </section>`;
 }
 
 function App() {
@@ -366,7 +418,7 @@ function App() {
         <a href=${wa("Hello Grecycle, I want to arrange a commercial or industrial scrap collection. I can share an item list and photos.")}>Arrange a Bulk Collection <b aria-hidden="true">↗</b></a>
       </div>
     </section>
-    <section id="faq"><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
+    <${FAQSection} />
     <section className="grecycle-cta" id="scrap-collection-cta" aria-labelledby="grecycle-cta-title">
       <div className="grecycle-cta-inner">
         <div className="grecycle-cta-vehicle" aria-label="Gre Cycle Scrap Center recycling truck">
