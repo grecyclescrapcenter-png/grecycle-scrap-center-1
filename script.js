@@ -367,6 +367,77 @@ function App() {
       </div>
     </section>
     <section id="faq"><h2>FAQ</h2>${faqs.map(([q, a]) => html`<details key=${q}><summary>${q}</summary><p>${a}</p></details>`)}</section>
+    <section className="grecycle-cta" id="scrap-collection-cta" aria-labelledby="grecycle-cta-title">
+      <div className="grecycle-cta-inner">
+        <div className="grecycle-cta-vehicle" aria-label="Gre Cycle Scrap Center branded scrap collection truck illustration">
+          <svg className="grecycle-truck-svg" viewBox="0 0 760 390" role="img" aria-labelledby="grecycle-truck-title">
+            <title id="grecycle-truck-title">Gre Cycle Scrap Center collection truck carrying recyclable scrap</title>
+            <defs>
+              <linearGradient id="truckWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dce5dc"/></linearGradient>
+              <linearGradient id="truckGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e6b4a"/><stop offset="1" stop-color="#123f30"/></linearGradient>
+              <linearGradient id="truckGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8f4ec"/><stop offset="1" stop-color="#6d9d8a"/></linearGradient>
+              <filter id="truckShadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
+            </defs>
+            <ellipse cx="379" cy="344" rx="315" ry="22" fill="#315c37" opacity=".23" filter="url(#truckShadow)"/>
+            <!-- scrap load -->
+            <g stroke="#53665d" stroke-width="4" stroke-linejoin="round">
+              <path d="M100 132l33-58 26 40 33-66 27 63 33-48 26 69 38-39 25 53H96z" fill="#9aa9a0"/>
+              <path d="M130 129l21-53 17 53M192 126l20-48 17 50M250 130l24-51 18 54" fill="none"/>
+              <path d="M108 110l-15-17 39-17 15 17zM217 91l33-22 23 20-31 25z" fill="#bd8b54"/>
+              <path d="M88 140q18-30 39-2t42-4t42 4t42-6t43 7" fill="none" stroke="#c27a43" stroke-width="8"/>
+              <path d="M106 145l20-18 16 18 18-22 20 22 18-17 21 18" fill="none" stroke="#526b60" stroke-width="7"/>
+            </g>
+            <!-- cargo bed -->
+            <path d="M76 139h330v150H76z" fill="url(#truckGreen)" stroke="#123f30" stroke-width="5"/>
+            <path d="M88 151h307v126H88z" fill="#f8fbf2" stroke="#d6e2d3" stroke-width="3"/>
+            <path d="M88 230h307v47H88z" fill="#c8f45a"/>
+            <path d="M88 230h307v8H88z" fill="#8acb36"/>
+            <g fill="#123f30" font-family="Arial,sans-serif" font-weight="800">
+              <text x="108" y="184" font-size="23" letter-spacing="1">GRE CYCLE</text>
+              <text x="108" y="207" font-size="17" letter-spacing="2">SCRAP CENTER</text>
+              <text x="108" y="260" font-size="12" letter-spacing="1.5">WE COLLECT • WE RECYCLE • WE REUSE</text>
+            </g>
+            <g transform="translate(335 170)" fill="none" stroke="#2c8a4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2l19 1-8 16M35 21l-10 16-14-9M2 39L-7 22 12 21"/>
+              <path d="M8 2l-8 9M35 21l-12-1M2 39l12-3"/>
+            </g>
+            <!-- chassis and cab -->
+            <path d="M406 179h85l65 38 28 72H404z" fill="url(#truckWhite)" stroke="#52665b" stroke-width="5"/>
+            <path d="M492 190l52 32 18 51h-70z" fill="url(#truckGlass)" stroke="#64796f" stroke-width="4"/>
+            <path d="M411 191h71v81h-71z" fill="#f7faf4" stroke="#cbd7ce" stroke-width="3"/>
+            <path d="M413 274h163v17H413z" fill="#123f30"/>
+            <path d="M571 271l24 5-3 18h-22z" fill="#c8f45a" stroke="#6e8f54" stroke-width="3"/>
+            <path d="M598 280l13 4-4 12h-14z" fill="#f4f6e9" stroke="#6b7b70" stroke-width="2"/>
+            <path d="M480 205v70" stroke="#64796f" stroke-width="4"/>
+            <path d="M500 237h45" stroke="#ffffff" stroke-width="3" opacity=".7"/>
+            <text x="418" y="252" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#123f30">GRE CYCLE</text>
+            <text x="418" y="265" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing=".7" fill="#123f30">SCRAP CENTER</text>
+            <path d="M65 291h543v17H65z" fill="#294d3a"/>
+            <path d="M64 304h545" stroke="#91a89a" stroke-width="5"/>
+            <!-- wheels -->
+            <g>
+              <circle cx="180" cy="305" r="48" fill="#1b2924"/><circle cx="180" cy="305" r="29" fill="#9eaaa3"/><circle cx="180" cy="305" r="17" fill="#e9eee8"/><circle cx="180" cy="305" r="7" fill="#62746a"/>
+              <circle cx="516" cy="305" r="48" fill="#1b2924"/><circle cx="516" cy="305" r="29" fill="#9eaaa3"/><circle cx="516" cy="305" r="17" fill="#e9eee8"/><circle cx="516" cy="305" r="7" fill="#62746a"/>
+              <g fill="#dce5dc"><circle cx="180" cy="286" r="3"/><circle cx="180" cy="324" r="3"/><circle cx="161" cy="305" r="3"/><circle cx="199" cy="305" r="3"/><circle cx="516" cy="286" r="3"/><circle cx="516" cy="324" r="3"/><circle cx="497" cy="305" r="3"/><circle cx="535" cy="305" r="3"/></g>
+            </g>
+            <path d="M90 330h490" stroke="#123f30" stroke-width="4" opacity=".18"/>
+            <g fill="#123f30" opacity=".8"><circle cx="640" cy="269" r="5"/><circle cx="654" cy="269" r="5"/></g>
+          </svg>
+          <span className="grecycle-cta-leaf grecycle-cta-leaf-one" aria-hidden="true">✦</span>
+          <span className="grecycle-cta-leaf grecycle-cta-leaf-two" aria-hidden="true">✦</span>
+        </div>
+        <div className="grecycle-cta-copy">
+          <span className="grecycle-cta-eyebrow"><i></i> QUICK • RELIABLE • RESPONSIBLE</span>
+          <h2 id="grecycle-cta-title">Have Scrap to Sell?</h2>
+          <p>From household scrap to commercial and industrial waste, we make scrap collection simple, quick and hassle-free.</p>
+          <div className="grecycle-cta-actions">
+            <a className="grecycle-cta-call" href="tel:+918446639347"><span>Call Us</span><b>+91 84466 39347</b><i aria-hidden="true">↗</i></a>
+            <a className="grecycle-cta-whatsapp" href="https://wa.me/918446639347?text=Hello%20Gre%20Cycle%20Scrap%20Center%2C%20I%20would%20like%20to%20arrange%20a%20scrap%20collection." target="_blank" rel="noopener noreferrer"><span className="grecycle-wa-icon" aria-hidden="true">◉</span><span>WhatsApp Us</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <small>Residential · Commercial · Industrial Collection</small>
+        </div>
+      </div>
+    </section>
     <${Form} />
     <footer><h3>Grecycle Scrap Center</h3><p>Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, Pune, Pimpri-Chinchwad, Maharashtra 411017</p><p>+91 8855884582 · grecyclescrapcenter@gmail.com</p>
       <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Pawaneshwar+Mandir+Pimpri+Gaon+Pune&output=embed"></iframe></footer>
