@@ -58,8 +58,21 @@ function AreaMap({location}) {
 }
 function AreasSection() {
   const [selected,setSelected]=useState(null);
+  const [enquiryArea,setEnquiryArea]=useState("");
+  const [formValues,setFormValues]=useState({});
   const pcmc=AREA_LOCATIONS.filter(x=>x.region==="PCMC"), pune=AREA_LOCATIONS.filter(x=>x.region==="Pune");
-  const groupLinks=items=>items.map(item=>html`<a key=${item.slug} href=${areaUrl(item.slug)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></a>`);
+  const openEnquiry=item=>{setEnquiryArea(item.name);setFormValues({});};
+  const closeEnquiry=()=>setEnquiryArea("");
+  const submitEnquiry=e=>{
+    e.preventDefault();
+    const data=new FormData(e.currentTarget);
+    const fields=["Full Name","Phone Number","Selected City / Area","Scrap Material","Approximate Quantity","Pickup Address","Additional Message"];
+    const keys=["name","phone","city","material","quantity","address","message"];
+    const lines=fields.map((label,i)=>label+": "+(data.get(keys[i])||"Not provided"));
+    const message="Hello Gre Cycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\\n");
+    window.open(wa(message),"_blank","noopener,noreferrer");
+  };
+  const groupLinks=items=>items.map(item=>html`<button type="button" className="areas-location-button" key=${item.slug} onClick=${()=>openEnquiry(item)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></button>`);
   return html`<section id="areas" className="areas-section" aria-labelledby="areas-title"><div className="areas-shell">
     <div className="areas-kicker"><span></span> LOCAL SCRAP COLLECTION • PUNE &amp; PCMC</div>
     <div className="areas-heading-row"><div><h2 id="areas-title">Areas We Cover</h2><p>We provide reliable scrap collection services for homes, offices, shops and industries across our service areas.</p></div><span className="areas-heading-mark" aria-hidden="true">⌖</span></div>
@@ -71,7 +84,9 @@ function AreasSection() {
     </div></div>
     <div className="areas-directory"><div className="areas-directory-heading"><div><span>FIND YOUR LOCALITY</span><h3>Choose your area</h3></div><p>Tap any location to view collection details, accepted materials and contact options.</p></div>
       <div className="areas-groups"><section className="areas-group"><h4><span>01</span> Pimpri-Chinchwad (PCMC)</h4><div className="areas-location-links">${groupLinks(pcmc)}</div></section><section className="areas-group"><h4><span>02</span> Pune</h4><div className="areas-location-links">${groupLinks(pune)}</div></section></div>
-    </div></div></section>`;
+    </div>
+    ${enquiryArea?html`<div className="pickup-modal-backdrop" role="presentation" onClick=${closeEnquiry}><section className="pickup-modal" role="dialog" aria-modal="true" aria-labelledby="pickup-modal-title" onClick=${e=>e.stopPropagation()}><button type="button" className="pickup-modal-close" aria-label="Close pickup enquiry form" onClick=${closeEnquiry}>×</button><div className="pickup-modal-kicker">GRE CYCLE SCRAP CENTER • PICKUP REQUEST</div><h3 id="pickup-modal-title">Book Your Scrap Pickup</h3><p className="pickup-modal-intro">Share your details and we’ll receive your enquiry directly on WhatsApp.</p><form className="pickup-enquiry-form" onSubmit=${submitEnquiry}><label>Full Name<input name="name" type="text" placeholder="Enter your full name" required/></label><label>Phone Number<input name="phone" type="tel" inputMode="tel" pattern="[0-9+() -]{7,18}" placeholder="Enter your phone number" required/></label><label>Selected City / Area<input name="city" type="text" value=${enquiryArea} readOnly required/></label><label>Scrap Material<select name="material" required defaultValue=""><option value="" disabled>Select scrap material</option><option>Iron / Metal</option><option>Aluminium</option><option>Copper</option><option>Newspaper / Paper</option><option>Cardboard</option><option>Old Computers / Laptops</option><option>E-waste</option><option>AC / Appliances</option><option>Furniture</option><option>Mixed / Industrial Scrap</option><option>Other</option></select></label><label>Approximate Quantity<input name="quantity" type="text" placeholder="e.g. 50 kg, 2 bags, bulk lot" required/></label><label className="pickup-form-full">Pickup Address<textarea name="address" rows="2" placeholder="Enter complete pickup address" required></textarea></label><label className="pickup-form-full">Additional Message<textarea name="message" rows="2" placeholder="Any additional details (optional)"></textarea></label><button className="pickup-submit-whatsapp" type="submit">Submit on WhatsApp <span>↗</span></button></form></section></div>`:null}
+    </div></section>`;
 }
 function AreaDetail({area}) {
   const nearby=AREA_LOCATIONS.filter(x=>x.slug!==area.slug&&x.region===area.region).slice(0,6);
