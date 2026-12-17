@@ -370,59 +370,10 @@ function App() {
     <section className="grecycle-cta" id="scrap-collection-cta" aria-labelledby="grecycle-cta-title">
       <div className="grecycle-cta-inner">
         <div className="grecycle-cta-vehicle" aria-label="Gre Cycle Scrap Center branded scrap collection truck illustration">
-          <svg className="grecycle-truck-svg" viewBox="0 0 760 390" role="img" aria-labelledby="grecycle-truck-title">
-            <title id="grecycle-truck-title">Gre Cycle Scrap Center collection truck carrying recyclable scrap</title>
-            <defs>
-              <linearGradient id="truckWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dce5dc"/></linearGradient>
-              <linearGradient id="truckGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e6b4a"/><stop offset="1" stop-color="#123f30"/></linearGradient>
-              <linearGradient id="truckGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8f4ec"/><stop offset="1" stop-color="#6d9d8a"/></linearGradient>
-              <filter id="truckShadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
-            </defs>
-            <ellipse cx="379" cy="344" rx="315" ry="22" fill="#315c37" opacity=".23" filter="url(#truckShadow)"/>
-            <!-- scrap load -->
-            <g stroke="#53665d" stroke-width="4" stroke-linejoin="round">
-              <path d="M100 132l33-58 26 40 33-66 27 63 33-48 26 69 38-39 25 53H96z" fill="#9aa9a0"/>
-              <path d="M130 129l21-53 17 53M192 126l20-48 17 50M250 130l24-51 18 54" fill="none"/>
-              <path d="M108 110l-15-17 39-17 15 17zM217 91l33-22 23 20-31 25z" fill="#bd8b54"/>
-              <path d="M88 140q18-30 39-2t42-4t42 4t42-6t43 7" fill="none" stroke="#c27a43" stroke-width="8"/>
-              <path d="M106 145l20-18 16 18 18-22 20 22 18-17 21 18" fill="none" stroke="#526b60" stroke-width="7"/>
-            </g>
-            <!-- cargo bed -->
-            <path d="M76 139h330v150H76z" fill="url(#truckGreen)" stroke="#123f30" stroke-width="5"/>
-            <path d="M88 151h307v126H88z" fill="#f8fbf2" stroke="#d6e2d3" stroke-width="3"/>
-            <path d="M88 230h307v47H88z" fill="#c8f45a"/>
-            <path d="M88 230h307v8H88z" fill="#8acb36"/>
-            <g fill="#123f30" font-family="Arial,sans-serif" font-weight="800">
-              <text x="108" y="184" font-size="23" letter-spacing="1">GRE CYCLE</text>
-              <text x="108" y="207" font-size="17" letter-spacing="2">SCRAP CENTER</text>
-              <text x="108" y="260" font-size="12" letter-spacing="1.5">WE COLLECT • WE RECYCLE • WE REUSE</text>
-            </g>
-            <g transform="translate(335 170)" fill="none" stroke="#2c8a4e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 2l19 1-8 16M35 21l-10 16-14-9M2 39L-7 22 12 21"/>
-              <path d="M8 2l-8 9M35 21l-12-1M2 39l12-3"/>
-            </g>
-            <!-- chassis and cab -->
-            <path d="M406 179h85l65 38 28 72H404z" fill="url(#truckWhite)" stroke="#52665b" stroke-width="5"/>
-            <path d="M492 190l52 32 18 51h-70z" fill="url(#truckGlass)" stroke="#64796f" stroke-width="4"/>
-            <path d="M411 191h71v81h-71z" fill="#f7faf4" stroke="#cbd7ce" stroke-width="3"/>
-            <path d="M413 274h163v17H413z" fill="#123f30"/>
-            <path d="M571 271l24 5-3 18h-22z" fill="#c8f45a" stroke="#6e8f54" stroke-width="3"/>
-            <path d="M598 280l13 4-4 12h-14z" fill="#f4f6e9" stroke="#6b7b70" stroke-width="2"/>
-            <path d="M480 205v70" stroke="#64796f" stroke-width="4"/>
-            <path d="M500 237h45" stroke="#ffffff" stroke-width="3" opacity=".7"/>
-            <text x="418" y="252" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#123f30">GRE CYCLE</text>
-            <text x="418" y="265" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing=".7" fill="#123f30">SCRAP CENTER</text>
-            <path d="M65 291h543v17H65z" fill="#294d3a"/>
-            <path d="M64 304h545" stroke="#91a89a" stroke-width="5"/>
-            <!-- wheels -->
-            <g>
-              <circle cx="180" cy="305" r="48" fill="#1b2924"/><circle cx="180" cy="305" r="29" fill="#9eaaa3"/><circle cx="180" cy="305" r="17" fill="#e9eee8"/><circle cx="180" cy="305" r="7" fill="#62746a"/>
-              <circle cx="516" cy="305" r="48" fill="#1b2924"/><circle cx="516" cy="305" r="29" fill="#9eaaa3"/><circle cx="516" cy="305" r="17" fill="#e9eee8"/><circle cx="516" cy="305" r="7" fill="#62746a"/>
-              <g fill="#dce5dc"><circle cx="180" cy="286" r="3"/><circle cx="180" cy="324" r="3"/><circle cx="161" cy="305" r="3"/><circle cx="199" cy="305" r="3"/><circle cx="516" cy="286" r="3"/><circle cx="516" cy="324" r="3"/><circle cx="497" cy="305" r="3"/><circle cx="535" cy="305" r="3"/></g>
-            </g>
-            <path d="M90 330h490" stroke="#123f30" stroke-width="4" opacity=".18"/>
-            <g fill="#123f30" opacity=".8"><circle cx="640" cy="269" r="5"/><circle cx="654" cy="269" r="5"/></g>
-          </svg>
+          <div className="grecycle-truck-3d" data-grecycle-truck aria-label="Animated three-dimensional Gre Cycle Scrap Center collection truck">
+            <div className="grecycle-truck-3d-loading" aria-hidden="true">GRE CYCLE · SCRAP COLLECTION</div>
+            <noscript>Gre Cycle Scrap Center collection vehicle.</noscript>
+          </div>
           <span className="grecycle-cta-leaf grecycle-cta-leaf-one" aria-hidden="true">✦</span>
           <span className="grecycle-cta-leaf grecycle-cta-leaf-two" aria-hidden="true">✦</span>
         </div>
@@ -444,3 +395,136 @@ function App() {
     <div className="float"><a className="btn lime" href=${"tel:" + PHONE}>Call</a><a className="btn" href=${wa("Hello Grecycle")}>WhatsApp</a></div></div>`;
 }
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+
+
+/* Lightweight procedural Three.js truck: real 3D geometry, rotating wheels and loaded scrap. */
+(function initGrecycleTruck3D(){
+  const mount=()=>document.querySelector('[data-grecycle-truck]');
+  const start=()=>{
+    const host=mount();
+    if(!host||host.dataset.ready==='1'||!window.THREE)return;
+    host.dataset.ready='1';
+    const T=window.THREE;
+    const scene=new T.Scene();
+    const camera=new T.PerspectiveCamera(33,1,.1,100);
+    camera.position.set(5.8,4.0,10.8);
+    camera.lookAt(0,.95,0);
+    const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=T.PCFSoftShadowMap;
+    renderer.outputEncoding=T.sRGBEncoding;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
+    renderer.setClearColor(0x000000,0);
+    renderer.domElement.setAttribute('aria-hidden','true');
+    host.appendChild(renderer.domElement);
+    const hemi=new T.HemisphereLight(0xf5fff1,0x496052,2.0);scene.add(hemi);
+    const key=new T.DirectionalLight(0xffffff,3.0);key.position.set(-4,8,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=7;key.shadow.camera.bottom=-5;scene.add(key);
+    const rim=new T.DirectionalLight(0xc8f45a,1.5);rim.position.set(3,4,-6);scene.add(rim);
+    const fill=new T.PointLight(0xffffff,.7,20);fill.position.set(5,2,5);scene.add(fill);
+    const mat=(color,rough=.55,metal=0)=>new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+    const white=mat(0xf3f6f1,.28,.16),darkGreen=mat(0x123f30,.34,.24),green=mat(0x26734c,.34,.2),lime=mat(0xc8f45a,.38,.08),rubber=mat(0x141a18,.88,.02),glass= new T.MeshPhysicalMaterial({color:0x8bb9b1,roughness:.12,metalness:.18,transparent:true,opacity:.82,clearcoat:1,clearcoatRoughness:.08}),steel=mat(0x89958f,.27,.82),aluminium=mat(0xb9c2bd,.24,.86),copper=mat(0xa96a3e,.3,.72),cardboard=mat(0x9c8057,.85,0);
+    const truck=new T.Group();scene.add(truck);
+    const box=(parent,w,h,d,x,y,z,m,bevel=0)=>{let g;if(bevel){g=new T.BoxGeometry(w,h,d,1,1,1);}else g=new T.BoxGeometry(w,h,d);const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
+    const cyl=(parent,r1,r2,len,x,y,z,m,segments=32)=>{const o=new T.Mesh(new T.CylinderGeometry(r1,r2,len,segments),m);o.position.set(x,y,z);o.rotation.x=Math.PI/2;o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
+    // chassis and reinforced underbody
+    box(truck,6.5,.28,1.65,0,.75,0,darkGreen);
+    box(truck,6.2,.12,1.82,0,.58,0,mat(0x34453d,.8,.3));
+    for(let x=-2.5;x<2.8;x+=.75)box(truck,.12,.28,1.7,x,.53,0,steel);
+    // cargo bed, tail gate and ribbed sides
+    box(truck,3.75,1.42,1.9,-1.32,1.62,0,green);
+    box(truck,3.55,.06,1.72,-1.32,.91,0,steel);
+    box(truck,3.82,.12,1.98,-1.32,2.35,0,darkGreen);
+    for(let x=-3.12;x<.55;x+=.28){box(truck,.045,1.15,.035,x,1.62,.974,mat(0x5d9873,.5,.2));box(truck,.045,1.15,.035,x,1.62,-.974,mat(0x5d9873,.5,.2));}
+    for(let z of [-.98,.98]){box(truck,3.8,.08,.06,-1.32,1.06,z,steel);box(truck,3.8,.08,.06,-1.32,2.18,z,steel);}
+    // cabin: sculpted commercial cab and nose
+    box(truck,1.9,1.65,1.88,2.12,1.78,0,white);
+    const bonnet=box(truck,.72,.65,1.84,3.35,1.34,0,white);bonnet.rotation.z=-.06;
+    // windshield + side windows
+    const windshield=box(truck,.035,.92,1.54,2.96,2.08,.02,glass);windshield.rotation.z=-.18;
+    box(truck,1.15,.84,.035,2.05,2.12,.955,glass);
+    box(truck,1.15,.84,.035,2.05,2.12,-.955,glass);
+    box(truck,.06,.9,.05,2.62,2.08,.98,darkGreen);
+    box(truck,.06,.9,.05,2.62,2.08,-.98,darkGreen);
+    // door panels, steps, bumpers and mirrors
+    box(truck,1.22,.08,.045,2.08,1.42,.974,green);
+    box(truck,.7,.12,.16,2.35,.86,1.02,darkGreen);
+    box(truck,.12,.12,.12,2.65,2.4,1.12,darkGreen);
+    const mirror=box(truck,.12,.32,.13,2.8,2.0,1.18,darkGreen);mirror.rotation.z=-.22;
+    box(truck,.23,.12,.13,2.82,1.84,1.18,white);
+    box(truck,.18,.12,.14,2.82,1.84,-1.18,white);
+    box(truck,.18,.2,.12,3.82,1.2,.72,lime);
+    box(truck,.18,.2,.12,3.82,1.2,-.72,lime);
+    box(truck,.28,.14,.12,3.84,1.02,.72,mat(0xfff2cf,.2,.1));
+    box(truck,.28,.14,.12,3.84,1.02,-.72,mat(0xfff2cf,.2,.1));
+    box(truck,.2,.18,1.95,3.95,.86,0,steel);
+    // branding plate and recycling mark using crisp canvas texture
+    const brandCanvas=document.createElement('canvas');brandCanvas.width=1024;brandCanvas.height=300;
+    const ctx=brandCanvas.getContext('2d');ctx.fillStyle='#f4f8ef';ctx.fillRect(0,0,1024,300);ctx.fillStyle='#123f30';ctx.font='900 92px Arial';ctx.fillText('GRE CYCLE',35,125);ctx.font='800 60px Arial';ctx.fillText('SCRAP CENTER',38,205);ctx.fillStyle='#c8f45a';ctx.fillRect(0,235,1024,65);ctx.fillStyle='#123f30';ctx.font='700 35px Arial';ctx.fillText('WE COLLECT  •  WE RECYCLE  •  WE REUSE',38,280);
+    const brandTex=new T.CanvasTexture(brandCanvas);brandTex.encoding=T.sRGBEncoding;
+    const brandMat=new T.MeshBasicMaterial({map:brandTex});
+    const brand=new T.Mesh(new T.PlaneGeometry(1.52,.46),brandMat);brand.position.set(-1.28,1.67,.991);truck.add(brand);
+    const doorBrand=new T.Mesh(new T.PlaneGeometry(.88,.28),brandMat);doorBrand.position.set(2.05,1.72,.978);truck.add(doorBrand);
+    // physically varied, irregular industrial scrap heap, safely within cargo walls
+    const scrapGroup=new T.Group();scrapGroup.position.set(-1.35,2.4,0);truck.add(scrapGroup);
+    for(let i=0;i<30;i++){
+      const x=(Math.random()-.5)*3.25,y=(Math.random()-.5)*.52,z=(Math.random()-.5)*1.42;
+      const m=[steel,aluminium,copper,cardboard][i%4];
+      const length=.28+Math.random()*.72,thick=.045+Math.random()*.11;
+      const piece=box(scrapGroup,length,thick,.12+Math.random()*.22,x,y,z,m);
+      piece.rotation.set(Math.random()*.7,Math.random()*Math.PI,Math.random()*1.1);
+    }
+    for(let i=0;i<7;i++){const pipe=cyl(scrapGroup,.07,.07,.95+Math.random()*.65,-1.2+Math.random()*2,.12+Math.random()*.2,-.5+Math.random(),steel,20);pipe.rotation.y=Math.PI/2+(Math.random()-.5)*.28;pipe.rotation.z=(Math.random()-.5)*.18;}
+    for(let i=0;i<4;i++){const rod=cyl(scrapGroup,.035,.035,1.15,-1.2+Math.random()*2,.25+Math.random()*.2,-.5+Math.random(),copper,16);rod.rotation.z=Math.PI/2+(Math.random()-.5)*.15;}
+    // tyres with sidewalls, metallic rims, hub caps, lug nuts and individual tread blocks
+    const wheels=[];
+    function makeWheel(x,z){
+      const wheel=new T.Group();wheel.position.set(x,.63,z);truck.add(wheel);
+      const tyre=new T.Mesh(new T.TorusGeometry(.47,.16,16,48),rubber);tyre.castShadow=true;tyre.receiveShadow=true;wheel.add(tyre);
+      const inner=new T.Mesh(new T.TorusGeometry(.315,.045,10,40),steel);inner.position.z=.105;wheel.add(inner);
+      const hub=new T.Mesh(new T.CylinderGeometry(.27,.27,.14,32),mat(0x68766e,.24,.8));hub.rotation.x=Math.PI/2;hub.position.z=.12;wheel.add(hub);
+      const cap=new T.Mesh(new T.CylinderGeometry(.11,.11,.16,24),aluminium);cap.rotation.x=Math.PI/2;cap.position.z=.205;wheel.add(cap);
+      for(let n=0;n<10;n++){const a=n*Math.PI/5;const spoke=box(wheel,.045,.38,.045,Math.cos(a)*.17,Math.sin(a)*.17,.21,aluminium);spoke.rotation.z=a;}
+      for(let n=0;n<8;n++){const a=n*Math.PI/4;const lug=new T.Mesh(new T.SphereGeometry(.025,8,8),darkGreen);lug.position.set(Math.cos(a)*.235,Math.sin(a)*.235,.22);wheel.add(lug);}
+      for(let n=0;n<28;n++){const a=n*Math.PI*2/28;const tread=box(wheel,.105,.12,.29,Math.cos(a)*.57,Math.sin(a)*.57,0,rubber);tread.rotation.z=a;}
+      wheels.push(wheel);
+    }
+    makeWheel(-2.35,.94);makeWheel(2.48,.96);makeWheel(-2.35,-.94);makeWheel(2.48,-.96);
+    // ground shadow plane
+    const ground=new T.Mesh(new T.PlaneGeometry(12,5),new T.ShadowMaterial({opacity:.19}));ground.rotation.x=-Math.PI/2;ground.position.y=.03;ground.receiveShadow=true;scene.add(ground);
+    // subtle floating green motes
+    const motes=[];
+    for(let i=0;i<9;i++){const mote=new T.Mesh(new T.SphereGeometry(.025+Math.random()*.025,8,8),lime);mote.position.set(-3.7+Math.random()*7,1+Math.random()*2.4,-.8+Math.random()*1.6);scene.add(mote);motes.push(mote);}
+    const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+    const ro=new ResizeObserver(resize);ro.observe(host);resize();
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clock=new T.Clock();let raf=0;
+    function animate(){
+      raf=requestAnimationFrame(animate);
+      const t=clock.getElapsedTime();
+      if(!reduced){
+        truck.position.x=Math.sin(t*.42)*.10;
+        truck.position.y=.035+Math.sin(t*2.2)*.025;
+        truck.rotation.z=Math.sin(t*1.1)*.006;
+        wheels.forEach(w=>w.rotation.z-=.018);
+        scrapGroup.rotation.z=Math.sin(t*2.1)*.012;
+        scrapGroup.position.y=2.4+Math.sin(t*2.1)*.018;
+        motes.forEach((m,i)=>{m.position.y+=Math.sin(t*.9+i)*.0008;m.position.x+=Math.sin(t*.7+i)*.0005;});
+      }
+      renderer.render(scene,camera);
+    }
+    animate();
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);}else if(!reduced){animate();}});
+    host.dataset.renderer='ready';
+  };
+  const load=()=>{
+    if(window.THREE){start();return;}
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
+    script.async=true;script.onload=start;script.onerror=()=>{const host=mount();if(host)host.dataset.renderer='unavailable';};
+    document.head.appendChild(script);
+  };
+  const wait=()=>{if(mount()){load();}else requestAnimationFrame(wait);};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(wait));else requestAnimationFrame(wait);
+})();
