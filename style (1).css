@@ -1442,3 +1442,27 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
 #faq .faq-answer-wrap[aria-hidden="false"] .faq-answer-clip p{padding:0 22px 20px;opacity:1;transform:translateY(0)}
 @media(max-width:600px){#faq{padding:44px 15px}#faq .faq-heading{margin-bottom:24px}#faq .faq-list{gap:10px}#faq .faq-item{border-radius:14px!important}#faq .faq-question{min-height:62px;padding:14px 15px;gap:12px;font-size:.91rem}#faq .faq-toggle-icon{flex-basis:30px;width:30px;height:30px;font-size:1.3rem}#faq .faq-answer-wrap[aria-hidden="false"] .faq-answer-clip p{padding:0 15px 17px;font-size:.88rem;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){#faq .faq-item,#faq .faq-toggle-icon,#faq .faq-answer-wrap,#faq .faq-answer-clip p{transition:none!important}#faq .faq-item:hover{transform:none}}
+
+/* Full-bleed footer background: extend beyond any centred parent container */
+.grecycle-contact-footer{
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  border-radius:0!important;
+  background-color:#063d2e!important;
+  overflow-x:clip!important;
+}
+.grecycle-contact-footer .grecycle-contact-shell{
+  width:100%!important;
+  max-width:1440px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+.grecycle-contact-footer .grecycle-footer-bottom{width:100%;box-sizing:border-box}
+@supports not (overflow:clip){
+  .grecycle-contact-footer{overflow-x:hidden!important}
+}
