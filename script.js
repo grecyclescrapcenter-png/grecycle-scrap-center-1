@@ -94,7 +94,6 @@ function FAQSection() {
           </article>
         `)}
       </div>
-      <p className="faq-service-note">Current service areas: Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Pimple Gurav, Pimple Nilakh, Bhosari MIDC, Moshi, Chikhali, Ravet, Punawale, Tathawade, Aundh, Baner and Hinjewadi.</p>
     </div>
   </section>`;
 }
@@ -361,7 +360,6 @@ function App() {
         </div>
       </div>
     </section>
-    <section id="areas"><h2>Service Areas</h2><p>${areas}</p></section>
     <section id="industrial-collection" className="industrial-section" aria-labelledby="industrial-title">
       <div className="industrial-topline">
         <div className="industrial-heading">
