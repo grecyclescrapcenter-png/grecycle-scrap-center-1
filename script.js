@@ -584,8 +584,28 @@ function App() {
       </div>
     </section>
     <${Form} />
-    <footer><h3>Grecycle Scrap Center</h3><p>Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, Pune, Pimpri-Chinchwad, Maharashtra 411017</p><p>+91 8855884582 · grecyclescrapcenter@gmail.com</p>
-      <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Pawaneshwar+Mandir+Pimpri+Gaon+Pune&output=embed"></iframe></footer>
+    <footer className="grecycle-contact-footer" id="contact">
+      <div className="grecycle-contact-shell">
+        <div className="grecycle-contact-info">
+          <span className="grecycle-footer-eyebrow"><i></i> GET IN TOUCH</span>
+          <h2>GRE CYCLE <em>SCRAP CENTER</em></h2>
+          <p className="grecycle-footer-description">Your trusted scrap collection and recycling partner in Pimpri-Chinchwad and Pune. We provide convenient scrap pickup services for homes, offices, shops and industries.</p>
+          <div className="grecycle-footer-detail"><span aria-hidden="true">☎</span><div><small>CALL US</small><a href="tel:+918855884582">+91 88558 84582</a></div></div>
+          <div className="grecycle-footer-detail"><span aria-hidden="true">✉</span><div><small>EMAIL US</small><a href="mailto:grecyclescrapcenter@gmail.com">grecyclescrapcenter@gmail.com</a></div></div>
+          <div className="grecycle-footer-detail"><span aria-hidden="true">⌖</span><div><small>BUSINESS ADDRESS</small><p>Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, Pimpri-Chinchwad, Pune, Maharashtra 411017.</p></div></div>
+          <div className="grecycle-footer-actions">
+            <a className="grecycle-footer-whatsapp" href="https://wa.me/918855884582" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> WhatsApp Us <b aria-hidden="true">↗</b></a>
+            <a className="grecycle-footer-profile" href="https://share.google/NzBskHmkRhqEyQV64" target="_blank" rel="noopener noreferrer">View Our Google Business Profile <b aria-hidden="true">↗</b></a>
+          </div>
+        </div>
+        <div className="grecycle-footer-map-column">
+          <div className="grecycle-footer-map-heading"><div><span>FIND OUR LOCATION</span><h3>Visit Our Scrap Center</h3></div><span className="grecycle-footer-map-pin" aria-hidden="true">⌖</span></div>
+          <div className="grecycle-footer-map-frame"><iframe title="GRE CYCLE SCRAP CENTER business location near Pawaneshwar Mandir, Pimpri Gaon" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Near+Pawaneshwar+Mandir,+Pimpri+Gaon,+Pimpri+Colony,+Pimpri-Chinchwad,+Pune,+Maharashtra+411017&output=embed" allowFullScreen></iframe></div>
+          <a className="grecycle-footer-directions" href="https://www.google.com/maps/dir/?api=1&destination=Near+Pawaneshwar+Mandir,+Pimpri+Gaon,+Pimpri+Colony,+Pimpri-Chinchwad,+Pune,+Maharashtra+411017" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Get Directions</a>
+        </div>
+      </div>
+      <div className="grecycle-footer-bottom"><span>GRE CYCLE SCRAP CENTER © 2026. All Rights Reserved.</span><span>LESS WASTE. MORE VALUE. <b>♻</b></span></div>
+    </footer>
     <div className="float"><a className="btn lime" href=${"tel:" + PHONE}>Call</a><a className="btn" href=${wa("Hello Grecycle")}>WhatsApp</a></div></div>`;
 }
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
