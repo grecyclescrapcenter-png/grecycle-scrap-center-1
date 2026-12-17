@@ -800,3 +800,36 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
  .industrial-scene-frame-contain{aspect-ratio:1.05}
  .industrial-scene-frame-contain img{object-fit:contain}
 }
+
+
+/* Gre Cycle premium scrap collection CTA */
+.grecycle-cta{position:relative;isolation:isolate;overflow:hidden;width:calc(100% - 18px);margin:24px auto 28px;padding:clamp(34px,5vw,68px) clamp(22px,5vw,72px);border-radius:24px;background:linear-gradient(115deg,#d6fa79 0%,#c8f45a 54%,#bce94c 100%);color:#123f30;box-shadow:0 16px 42px rgba(60,100,35,.12)}
+.grecycle-cta:before,.grecycle-cta:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.32);border-radius:50%;pointer-events:none}
+.grecycle-cta:before{width:480px;height:480px;left:-210px;top:-300px}
+.grecycle-cta:after{width:360px;height:360px;right:-150px;bottom:-260px}
+.grecycle-cta-inner{max-width:1440px;min-height:290px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);align-items:center;gap:clamp(28px,5vw,82px)}
+.grecycle-cta-vehicle{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;animation:grecycleTruckFloat 6s ease-in-out infinite}
+.grecycle-truck-svg{display:block;width:100%;max-width:720px;height:auto;overflow:visible;filter:drop-shadow(0 18px 14px rgba(18,63,48,.16))}
+.grecycle-cta-leaf{position:absolute;color:rgba(255,255,255,.72);font-size:26px;animation:grecycleLeafDrift 5s ease-in-out infinite}
+.grecycle-cta-leaf-one{top:4%;left:10%}.grecycle-cta-leaf-two{right:9%;bottom:7%;font-size:18px;animation-delay:-2.4s}
+.grecycle-cta-copy{max-width:610px;padding:8px 0}
+.grecycle-cta-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.78);color:#426044;font-size:.68rem;font-weight:850;letter-spacing:.14em}
+.grecycle-cta-eyebrow i{width:7px;height:7px;border-radius:50%;background:#82bd2d;box-shadow:0 0 0 4px rgba(130,189,45,.15)}
+.grecycle-cta-copy h2{margin:20px 0 13px;color:#123f30;font-size:clamp(2.5rem,4.5vw,4.35rem);line-height:.98;letter-spacing:-.055em;font-weight:900}
+.grecycle-cta-copy p{max-width:540px;margin:0;color:#365844;font-size:clamp(.98rem,1.25vw,1.12rem);line-height:1.75}
+.grecycle-cta-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:27px}
+.grecycle-cta-actions a{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:9px 11px 9px 21px;border-radius:40px;text-decoration:none;font-weight:800;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.grecycle-cta-actions a:hover{transform:translateY(-4px);box-shadow:0 13px 25px rgba(18,63,48,.2)}
+.grecycle-cta-call{background:#123f30;color:#fff;box-shadow:0 8px 20px rgba(18,63,48,.13)}
+.grecycle-cta-call b{font-size:.92rem;letter-spacing:.01em}
+.grecycle-cta-actions a>i{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#c8f45a;color:#123f30;font-style:normal;font-size:1rem}
+.grecycle-cta-whatsapp{border:1.5px solid rgba(18,63,48,.5);color:#123f30;background:rgba(255,255,255,.12)}
+.grecycle-wa-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#123f30;color:#c8f45a;font-size:1rem}
+.grecycle-cta-whatsapp>i{background:#123f30;color:#fff}
+.grecycle-cta-copy small{display:block;margin-top:22px;color:#49654d;font-size:.73rem;font-weight:750;letter-spacing:.08em}
+@keyframes grecycleTruckFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes grecycleLeafDrift{0%,100%{transform:translate3d(0,0,0) rotate(-9deg)}50%{transform:translate3d(5px,-10px,0) rotate(11deg)}}
+@media(max-width:900px){.grecycle-cta-inner{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:22px}.grecycle-cta-copy h2{font-size:clamp(2.4rem,5vw,3.6rem)}.grecycle-cta-actions{gap:9px}.grecycle-cta-actions a{padding-left:15px}}
+@media(max-width:680px){.grecycle-cta{width:calc(100% - 20px);margin:18px auto 22px;padding:30px 20px 34px;border-radius:21px}.grecycle-cta-inner{grid-template-columns:1fr;gap:8px;min-height:0}.grecycle-cta-vehicle{order:0;width:100%;max-width:560px;margin:0 auto}.grecycle-truck-svg{width:100%;max-height:270px}.grecycle-cta-copy{order:1;text-align:center;margin:0 auto}.grecycle-cta-copy h2{font-size:clamp(2.5rem,10vw,3.6rem);margin:14px 0 10px}.grecycle-cta-copy p{font-size:.96rem;line-height:1.65}.grecycle-cta-actions{justify-content:center;margin-top:22px}.grecycle-cta-copy small{margin-top:17px}.grecycle-cta-eyebrow{font-size:.61rem}}
+@media(max-width:390px){.grecycle-cta-actions{flex-direction:column;align-items:stretch}.grecycle-cta-actions a{width:100%;box-sizing:border-box}.grecycle-cta-call{justify-content:space-between}.grecycle-cta-whatsapp{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.grecycle-cta-vehicle,.grecycle-cta-leaf{animation:none!important}.grecycle-cta-actions a{transition:none!important}.grecycle-cta-actions a:hover{transform:none}}
