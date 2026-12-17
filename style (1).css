@@ -833,3 +833,16 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
 @media(max-width:680px){.grecycle-cta{width:calc(100% - 20px);margin:18px auto 22px;padding:30px 20px 34px;border-radius:21px}.grecycle-cta-inner{grid-template-columns:1fr;gap:8px;min-height:0}.grecycle-cta-vehicle{order:0;width:100%;max-width:560px;margin:0 auto}.grecycle-truck-svg{width:100%;max-height:270px}.grecycle-cta-copy{order:1;text-align:center;margin:0 auto}.grecycle-cta-copy h2{font-size:clamp(2.5rem,10vw,3.6rem);margin:14px 0 10px}.grecycle-cta-copy p{font-size:.96rem;line-height:1.65}.grecycle-cta-actions{justify-content:center;margin-top:22px}.grecycle-cta-copy small{margin-top:17px}.grecycle-cta-eyebrow{font-size:.61rem}}
 @media(max-width:390px){.grecycle-cta-actions{flex-direction:column;align-items:stretch}.grecycle-cta-actions a{width:100%;box-sizing:border-box}.grecycle-cta-call{justify-content:space-between}.grecycle-cta-whatsapp{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.grecycle-cta-vehicle,.grecycle-cta-leaf{animation:none!important}.grecycle-cta-actions a{transition:none!important}.grecycle-cta-actions a:hover{transform:none}}
+
+
+/* Three.js commercial scrap truck: responsive canvas and premium vehicle stage */
+.grecycle-cta-vehicle{min-height:285px;perspective:1100px;transform-style:preserve-3d}
+.grecycle-truck-3d{position:relative;width:100%;height:clamp(260px,27vw,365px);min-width:0;overflow:hidden;isolation:isolate}
+.grecycle-truck-3d canvas{display:block;width:100%!important;height:100%!important;outline:0}
+.grecycle-truck-3d-loading{position:absolute;inset:auto 0 8px;text-align:center;color:rgba(18,63,48,.45);font-size:.62rem;font-weight:850;letter-spacing:.18em;pointer-events:none}
+.grecycle-truck-3d[data-renderer="ready"] .grecycle-truck-3d-loading{opacity:0}
+.grecycle-truck-3d[data-renderer="unavailable"] .grecycle-truck-3d-loading{opacity:1}
+@media(max-width:900px){.grecycle-cta-vehicle{min-height:245px}.grecycle-truck-3d{height:clamp(230px,31vw,300px)}}
+@media(max-width:680px){.grecycle-cta-vehicle{min-height:0}.grecycle-truck-3d{height:245px;max-width:560px;margin:0 auto}}
+@media(max-width:390px){.grecycle-truck-3d{height:205px}}
+@media(prefers-reduced-motion:reduce){.grecycle-cta-vehicle{animation:none!important}}
