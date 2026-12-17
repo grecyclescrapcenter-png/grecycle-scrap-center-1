@@ -1482,3 +1482,31 @@ html,body{max-width:100%;overflow-x:clip}
 }
 .grecycle-contact-footer .grecycle-footer-bottom{width:100%;box-sizing:border-box}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
+
+
+/* Full-viewport forest-green background for the existing Get Free Pickup section.
+   The lime form card and all form markup/behaviour remain unchanged. */
+html,body{max-width:100%;overflow-x:clip}
+#contact{
+  position:relative!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#063d2e!important;
+  color:#fff!important;
+  overflow:hidden!important;
+}
+#contact:before,#contact:after{pointer-events:none}
+#contact>h2{color:#c8f45a!important}
+#contact>form{
+  width:min(100%,820px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
