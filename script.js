@@ -420,6 +420,17 @@ function App() {
     </section>
     <${FAQSection} />
     <section className="grecycle-cta" id="scrap-collection-cta" aria-labelledby="grecycle-cta-title">
+      <div className="grecycle-nature-layer" aria-hidden="true">
+        <div className="grecycle-plant grecycle-plant-left">
+          <i className="grecycle-plant-stem stem-a"></i><i className="grecycle-plant-stem stem-b"></i><i className="grecycle-plant-stem stem-c"></i>
+          <b className="plant-leaf leaf-a"></b><b className="plant-leaf leaf-b"></b><b className="plant-leaf leaf-c"></b><b className="plant-leaf leaf-d"></b><b className="plant-leaf leaf-e"></b><b className="plant-leaf leaf-f"></b><b className="plant-leaf leaf-g"></b><b className="plant-leaf leaf-h"></b><b className="plant-leaf leaf-i"></b>
+        </div>
+        <div className="grecycle-plant grecycle-plant-right">
+          <i className="grecycle-plant-stem stem-a"></i><i className="grecycle-plant-stem stem-b"></i><i className="grecycle-plant-stem stem-c"></i>
+          <b className="plant-leaf leaf-a"></b><b className="plant-leaf leaf-b"></b><b className="plant-leaf leaf-c"></b><b className="plant-leaf leaf-d"></b><b className="plant-leaf leaf-e"></b><b className="plant-leaf leaf-f"></b><b className="plant-leaf leaf-g"></b><b className="plant-leaf leaf-h"></b><b className="plant-leaf leaf-i"></b>
+        </div>
+        <span className="grecycle-falling-leaf fall-1"></span><span className="grecycle-falling-leaf fall-2"></span><span className="grecycle-falling-leaf fall-3"></span><span className="grecycle-falling-leaf fall-4"></span><span className="grecycle-falling-leaf fall-5"></span><span className="grecycle-falling-leaf fall-6"></span><span className="grecycle-falling-leaf fall-7"></span><span className="grecycle-falling-leaf fall-8"></span><span className="grecycle-falling-leaf fall-9"></span><span className="grecycle-falling-leaf fall-10"></span><span className="grecycle-falling-leaf fall-11"></span><span className="grecycle-falling-leaf fall-12"></span>
+      </div>
       <div className="grecycle-cta-shell">
         <div className="grecycle-cta-main">
           <div className="grecycle-cta-copy">
