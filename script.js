@@ -382,8 +382,8 @@ function App() {
           <h2 id="grecycle-cta-title">Have Scrap to Sell?</h2>
           <p>From household scrap to commercial and industrial waste, we make scrap collection simple, quick and hassle-free.</p>
           <div className="grecycle-cta-actions">
-            <a className="grecycle-cta-call" href="tel:+918446639347"><span>Call Us</span><b>+91 84466 39347</b><i aria-hidden="true">↗</i></a>
-            <a className="grecycle-cta-whatsapp" href="https://wa.me/918446639347?text=Hello%20Gre%20Cycle%20Scrap%20Center%2C%20I%20would%20like%20to%20arrange%20a%20scrap%20collection." target="_blank" rel="noopener noreferrer"><span className="grecycle-wa-icon" aria-hidden="true">◉</span><span>WhatsApp Us</span><i aria-hidden="true">↗</i></a>
+            <a className="grecycle-cta-call" href="tel:+918855884582"><span>Call Us</span><b>+91 88558 84582</b><i aria-hidden="true">↗</i></a>
+            <a className="grecycle-cta-whatsapp" href="https://wa.me/918855884582?text=Hello%20Gre%20Cycle%20Scrap%20Center%2C%20I%20would%20like%20to%20arrange%20a%20scrap%20collection." target="_blank" rel="noopener noreferrer"><span className="grecycle-wa-icon" aria-hidden="true">◉</span><span>WhatsApp Us</span><i aria-hidden="true">↗</i></a>
           </div>
           <small>Residential · Commercial · Industrial Collection</small>
         </div>
