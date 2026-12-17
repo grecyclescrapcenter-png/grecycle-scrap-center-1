@@ -588,7 +588,7 @@ function App() {
     <footer className="grecycle-contact-footer" id="contact">
       <div className="grecycle-contact-shell">
         <div className="grecycle-contact-info">
-          <span className="grecycle-footer-eyebrow"><i></i> GET IN TOUCH</span>
+          
           <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo.png" alt="Grecycle Scrap Center official logo" /></a><h2>GRE CYCLE <em>SCRAP CENTER</em></h2>
           <p className="grecycle-footer-description">Your trusted scrap collection and recycling partner in Pimpri-Chinchwad and Pune. We provide convenient scrap pickup services for homes, offices, shops and industries.</p>
           <div className="grecycle-footer-detail"><span aria-hidden="true">☎</span><div><small>CALL US</small><a href="tel:+918855884582">+91 88558 84582</a></div></div>
