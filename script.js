@@ -110,15 +110,16 @@ function AreaDetail({area}) {
   </main>`;
 }
 const faqs = [
-  ["What types of scrap do you collect?","We collect a wide range of recyclable scrap, including iron and other metals, copper, aluminium, brass, steel, newspapers, books, cardboard, plastic, e-waste, computers, batteries, wires and cables, air conditioners and refrigerators. If you have an item that is not listed, contact our team to check whether we can collect it."],
-  ["How do you make payments?","After our team checks and weighs your scrap, payment is made promptly. You can receive payment through UPI or cash, whichever is convenient. The value is calculated according to the material, quality, quantity and applicable market rate."],
-  ["Do you accept bulk scrap or business pickups?","Yes. We handle bulk scrap collections for offices, factories, shops, warehouses and other commercial or industrial premises. Share your item list, approximate quantity and location with us so our team can coordinate the pickup."],
-  ["Is there any charge for doorstep pickup?","There is no separate doorstep-pickup charge for confirmed collections in our service areas. Share your location and the scrap details with us so we can confirm availability before scheduling your visit."],
-  ["Are your scrap rates negotiable?","Our rates are based on the material type, quality, quantity and prevailing market prices. We aim to offer fair and transparent rates. Special rates may be considered for large or recurring bulk quantities; the final rate is confirmed before collection."],
-  ["What services does Grecycle Scrap Center provide?","Grecycle Scrap Center provides doorstep scrap collection and recycling services for households, shops, offices and businesses. We collect recyclable metal, paper, cardboard, plastic, e-waste, batteries and selected old appliances. We also coordinate bulk and commercial or industrial scrap pickups."],
-  ["Can businesses or apartments partner with Grecycle Scrap Center?","Absolutely. Businesses, offices, factories, housing societies and apartment communities can contact us to discuss scheduled or recurring scrap collection. We can coordinate collection based on the type and quantity of scrap and your location."],
-  ["How can I book a pickup?","Booking is simple. Call or WhatsApp Grecycle Scrap Center at +91 88558 84582, or use the contact options on this website. Share your name, location and the scrap items or approximate quantity. Our team will get in touch to confirm pickup availability and timing."],
-  ["Who is the best online kabadiwala in Delhi?","Grecycle Scrap Center is based in the Pimpri-Chinchwad and Pune service region, not Delhi. For doorstep scrap collection in our listed service areas, contact our team at +91 88558 84582. We will be happy to help arrange a convenient pickup."]
+  ["Which areas in Pune and Pimpri-Chinchwad do you cover?","We provide scrap collection services across Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Ravet, Punawale, Tathawade, Hinjewadi, Baner, Aundh and nearby areas. Pickup availability can be confirmed for your address."],
+  ["What types of scrap do you collect?","We collect iron, aluminium, copper, brass, newspaper, cardboard, old computers, laptops, electronic waste, batteries, AC units, appliances, office furniture and industrial scrap."],
+  ["Do you provide free scrap pickup in Pune?","Contact our team with your scrap details and pickup address. We will confirm collection availability and any applicable pickup conditions."],
+  ["Do you collect scrap from offices, factories and commercial establishments?","Yes, we handle office clearances, factory scrap, industrial metal, machinery parts, shop fixtures and bulk commercial scrap enquiries."],
+  ["How is the scrap price calculated?","Scrap valuation depends on the material type, quality, weight and prevailing market rates. Contact us for a quotation."],
+  ["How can I schedule a scrap pickup?","You can call us or contact us on WhatsApp. Share your scrap details, approximate quantity and pickup location to arrange a collection enquiry."],
+  ["Do you collect old computers, laptops and electronic waste?","Yes, we accept enquiries for old computers, laptops and various electronic scrap materials. Contact us to confirm the items accepted."],
+  ["Do you offer bulk scrap collection in Bhosari MIDC and industrial areas?","We accept industrial and bulk scrap collection enquiries in Bhosari MIDC and nearby industrial areas. Contact our team to discuss your requirements."],
+  ["How can I sell scrap from my home or apartment in Pune?","Simply contact us through WhatsApp or phone and share your scrap details and address. Our team will help you check pickup availability."],
+  ["How can I contact Gre Cycle Scrap Center?","Call us at +91 88558 84582 or contact us through WhatsApp to enquire about scrap collection services in Pune and Pimpri-Chinchwad."]
 ];
 
 function Rates() {
@@ -157,7 +158,7 @@ function FAQSection() {
       <div className="faq-heading">
         <span className="faq-eyebrow">GRE CYCLE SCRAP CENTER</span>
         <h2 id="faq-title">Frequently Asked Questions</h2>
-        <p>Everything you need to know about our scrap collection service.</p>
+        <p>Everything you need to know about scrap collection in Pune and Pimpri-Chinchwad.</p>
       </div>
       <div className="faq-list">
         ${faqs.map(([question, answer], index) => html`
