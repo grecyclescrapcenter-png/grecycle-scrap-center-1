@@ -255,7 +255,7 @@ const rates = [
     "unit": "per kg",
     "icon": "circuit"
   },
-  {
+  {\n    "name": "Mixed Plastic",\n    "price": "₹10",\n    "unit": "per kg",\n    "icon": "plastic"\n  },\n  {
     "name": "Tin",
     "price": "₹15",
     "unit": "per kg",
@@ -328,7 +328,7 @@ function AreasSection() {
     const fields=["Full Name","Phone Number","Selected City / Area","Scrap Material","Approximate Quantity","Pickup Address","Additional Message"];
     const keys=["name","phone","city","material","quantity","address","message"];
     const lines=fields.map((label,i)=>label+": "+(data.get(keys[i])||"Not provided"));
-    const message="Hello Gre Cycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\\n");
+    const message="Hello Gre Cycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\n");
     window.open(wa(message),"_blank","noopener,noreferrer");
   };
   const groupLinks=items=>items.map(item=>html`<button type="button" className="areas-location-button" key=${item.slug} onClick=${()=>openEnquiry(item)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></button>`);
@@ -441,7 +441,7 @@ function Rates() {
   const submit=e=>{
     e.preventDefault();
     const d=Object.fromEntries(new FormData(e.currentTarget));
-    const digits=(d.mobile||"").replace(/\\D/g,"");
+    const digits=(d.mobile||"").replace(/\D/g,"");
     if(!d.name.trim()||digits.length<7||digits.length>15||!d.quantity.trim()||!d.address.trim()){
       setError("Please enter your name, a valid mobile number, quantity and pickup address.");
       return;
