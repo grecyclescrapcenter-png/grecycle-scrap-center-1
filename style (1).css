@@ -1697,3 +1697,13 @@ body.rate-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#rates .rates-product-card-reveal{animation:none}#rates .rates-view-more-button{transition:none}}
 
 #rates .rates-product-card:nth-child(n+11){animation:ratesProductReveal .45s ease both}
+
+/* Full-bleed premium brand marquee at the cream-to-rates transition */
+.grecycle-marquee{position:relative;left:50%;width:100vw;max-width:100vw;height:36px;margin:0;transform:translateX(-50%);overflow:hidden;display:flex;align-items:center;background:#C5F45A;color:#063F2E;isolation:isolate}
+.grecycle-marquee-track{display:flex;width:max-content;min-width:max-content;align-items:center;animation:grecycleMarqueeScroll 42s linear infinite;will-change:transform}
+.grecycle-marquee-group{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap}
+.grecycle-marquee-group span{display:inline-flex;align-items:center;gap:18px;padding:0 22px;color:#063F2E;font-size:13px;line-height:1;font-weight:850;letter-spacing:.045em;white-space:nowrap}
+.grecycle-marquee-group b{font-size:12px;color:#063F2E}
+@keyframes grecycleMarqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:680px){.grecycle-marquee{height:32px}.grecycle-marquee-group span{padding:0 15px;font-size:12px;gap:13px}.grecycle-marquee-track{animation-duration:34s}}
+@media(prefers-reduced-motion:reduce){.grecycle-marquee-track{animation:none;transform:none}.grecycle-marquee{overflow:hidden}.grecycle-marquee-group[aria-hidden="true"]{display:none}}
