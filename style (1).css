@@ -1820,3 +1820,26 @@ body.rate-modal-open{overflow:hidden}
 #about .about-primary{background:#c8f45a!important;color:#063f2e!important}
 #about .about-secondary{border-color:rgba(200,244,90,.65)!important;color:#fff!important;background:rgba(255,255,255,.05)!important}
 #about .about-secondary:hover{background:rgba(200,244,90,.14)!important}
+
+/* About section: switch the full section to the site's dark-green brand theme */
+#about.about-section{
+  background:#063f2e;
+  color:#ffffff;
+}
+#about .about-eyebrow{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.2);
+  color:#d2f76b;
+}
+#about .about-eyebrow i{background:#c5f45a}
+#about h2{color:#ffffff}
+#about .about-copy p{color:rgba(255,255,255,.78)}
+#about .about-highlight{color:#f3f8f2}
+#about .about-highlight span{background:#c5f45a;color:#063f2e}
+#about .about-secondary{
+  border-color:rgba(255,255,255,.5);
+  color:#ffffff;
+  background:rgba(255,255,255,.04);
+}
+#about .about-secondary:hover{background:rgba(255,255,255,.12)}
+#about .about-primary{background:#c5f45a;color:#063f2e}
