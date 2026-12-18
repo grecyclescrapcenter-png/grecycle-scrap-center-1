@@ -747,8 +747,12 @@ function App() {
     </section>
     <div className="grecycle-marquee" role="region" aria-label="Gre Cycle Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
-        <div className="grecycle-marquee-group">{Array.from({length:5},(_,i)=>html`<span key=${i}>GRE Cycle Center <b>•</b></span>`)}</div>
-        <div className="grecycle-marquee-group" aria-hidden="true">{Array.from({length:5},(_,i)=>html`<span key=${i}>GRE Cycle Center <b>•</b></span>`)}</div>
+        <div className="grecycle-marquee-group">
+          <span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span>
+        </div>
+        <div className="grecycle-marquee-group" aria-hidden="true">
+          <span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span>
+        </div>
       </div>
     </div>
     <${Rates} />
