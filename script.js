@@ -717,7 +717,7 @@ function App() {
     <section id="buy" className="buy-showcase">
       <div className="buy-heading-row">
         <h2>Scrap we buy<br/>and what we pay</h2>
-        <a className="buy-rates-link" href="#rates">See all 78 rates <span aria-hidden="true">↗</span></a>
+        <a className="buy-rates-link" href="#rates">See all 48 rates <span aria-hidden="true">↗</span></a>
       </div>
       <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
         <article className="buy-product-card" key=${p.name}>
