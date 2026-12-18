@@ -920,6 +920,16 @@ function App() {
       </div>
     </section>
     <${FAQSection} />
+    <div className="grecycle-marquee" role="region" aria-label="Gre Cycle Center">
+      <div className="grecycle-marquee-track" aria-hidden="true">
+        <div className="grecycle-marquee-group">
+          <span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span>
+        </div>
+        <div className="grecycle-marquee-group" aria-hidden="true">
+          <span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span>
+        </div>
+      </div>
+    </div>
     <section className="grecycle-cta" id="scrap-collection-cta" aria-labelledby="grecycle-cta-title">
       <div className="grecycle-nature-layer" aria-hidden="true">
         <div className="grecycle-plant grecycle-plant-left">
@@ -989,6 +999,16 @@ function App() {
         <div className="grecycle-cta-bottom-line"><span>LESS WASTE. MORE VALUE.</span><span>♻ RESPONSIBLE RECYCLING STARTS HERE</span></div>
       </div>
     </section>
+    <div className="grecycle-marquee" role="region" aria-label="Gre Cycle Center">
+      <div className="grecycle-marquee-track" aria-hidden="true">
+        <div className="grecycle-marquee-group">
+          <span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span>
+        </div>
+        <div className="grecycle-marquee-group" aria-hidden="true">
+          <span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span><span>GRE Cycle Center <b>•</b></span>
+        </div>
+      </div>
+    </div>
     <${Form} />
     <footer className="grecycle-contact-footer" id="contact">
       <div className="grecycle-contact-shell">
