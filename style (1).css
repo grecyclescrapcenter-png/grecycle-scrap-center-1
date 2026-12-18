@@ -1935,3 +1935,28 @@ body.rate-modal-open{overflow:hidden}
 .areas-directory .areas-location-button:focus-visible span{
   color:#063F2E!important;
 }
+
+
+/* Smooth, accessible anchor navigation and stable initial viewport */
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:92px;
+}
+section[id]{
+  scroll-margin-top:92px;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  section[id]{scroll-behavior:auto!important}
+}
+/* Reserve the header logo's exact space and prioritize its first paint */
+.site-brand img{
+  display:block;
+  width:clamp(132px,15vw,190px);
+  height:58px;
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:760px){
+  .site-brand img{width:clamp(116px,39vw,158px);height:48px}
+}
