@@ -255,7 +255,13 @@ const rates = [
     "unit": "per kg",
     "icon": "circuit"
   },
-  {\n    "name": "Mixed Plastic",\n    "price": "₹10",\n    "unit": "per kg",\n    "icon": "plastic"\n  },\n  {
+  {
+    "name": "Mixed Plastic",
+    "price": "₹10",
+    "unit": "per kg",
+    "icon": "plastic"
+  },
+  {
     "name": "Tin",
     "price": "₹15",
     "unit": "per kg",
@@ -451,7 +457,7 @@ function Rates() {
       "Product: "+selected.name,"Rate: "+selected.price+"/"+selected.unit.replace("per ",""),
       "Quantity: "+d.quantity,"Name: "+d.name,"Mobile: "+d.mobile,"Pickup Address: "+d.address,
       "Additional Message: "+(d.message||"Not provided"),"",
-      "Please contact me regarding pickup and final pricing."].join("\\n");
+      "Please contact me regarding pickup and final pricing."].join("\n");
     window.open(wa(message),"_blank","noopener,noreferrer");
     close();
   };
@@ -491,8 +497,8 @@ function Rates() {
           React.createElement("label",{className:"rate-form-full"},"Additional Message",React.createElement("textarea",{name:"message",rows:2,placeholder:"Any extra details (optional)"})),
           error?React.createElement("p",{className:"rate-form-error","role":"alert"},error):null,
           React.createElement("button",{type:"submit",className:"rate-submit-button"},"Submit Inquiry on WhatsApp",React.createElement("span",{"aria-hidden":"true"},"↗"))))
-      )):null
-  );
+      ):null
+   );
 }
 
 function Form() {
