@@ -1721,3 +1721,34 @@ body.rate-modal-open{overflow:hidden}
   background-image:url("https://hashipake.com/images/paper-images/image02.jpg");
   background-position:center;background-size:cover;background-repeat:no-repeat;
 }
+
+/* Hero headline: clean, readable bold typography with a refined entrance */
+.hero h1{
+  font-family:"Arial","Helvetica Neue",system-ui,sans-serif;
+  font-size:clamp(2.65rem,5.05vw,5.15rem);
+  font-weight:850;
+  letter-spacing:-.025em;
+  word-spacing:.035em;
+  line-height:1.08;
+  text-wrap:balance;
+  -webkit-font-smoothing:antialiased;
+  text-shadow:0 3px 18px rgba(0,0,0,.24);
+}
+.hero-word{
+  display:inline-block;
+  white-space:nowrap;
+  letter-spacing:inherit;
+  transform:translate3d(0,18px,0) scale(.985);
+  transform-origin:50% 100%;
+  backface-visibility:hidden;
+}
+@keyframes heroWordIn{
+  0%{opacity:0;transform:translate3d(0,18px,0) scale(.985);filter:blur(3px)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(2.35rem,8.4vw,3.8rem);letter-spacing:-.022em;line-height:1.1;word-spacing:.025em}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-word{opacity:1;transform:none;filter:none;animation:none!important}
+}
