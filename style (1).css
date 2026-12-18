@@ -1758,3 +1758,28 @@ body.rate-modal-open{overflow:hidden}
 .hero-actions .hero-action-icon svg{display:block;width:21px;height:21px;fill:currentColor}
 .hero-whatsapp .hero-action-icon{flex-basis:34px;width:34px;height:34px}
 .hero-whatsapp .hero-action-icon svg{width:20px;height:20px}
+
+/* About section: switch cream background to the website's dark-green brand */
+#about.about-section{
+  background:#063f2e;
+  color:#fff;
+}
+#about .about-eyebrow{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(201,243,107,.35);
+  color:#d5f58a;
+}
+#about .about-eyebrow i{background:#c9f36b}
+#about h2{color:#fff}
+#about .about-copy p{color:rgba(255,255,255,.82)}
+#about .about-highlight{color:#f4f8f2}
+#about .about-highlight span{background:#c9f36b;color:#063f2e}
+#about .about-primary{background:#c9f36b;color:#063f2e}
+#about .about-secondary{
+  border-color:rgba(255,255,255,.48);
+  color:#fff;
+  background:rgba(255,255,255,.04);
+}
+#about .about-secondary:hover{background:rgba(255,255,255,.12)}
+#about .about-image-wrap{box-shadow:0 22px 55px rgba(0,0,0,.24)}
+#about .about-image-wrap:hover{box-shadow:0 28px 65px rgba(0,0,0,.32)}
