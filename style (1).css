@@ -1783,3 +1783,6 @@ body.rate-modal-open{overflow:hidden}
 #about .about-secondary:hover{background:rgba(255,255,255,.12)}
 #about .about-image-wrap{box-shadow:0 22px 55px rgba(0,0,0,.24)}
 #about .about-image-wrap:hover{box-shadow:0 28px 65px rgba(0,0,0,.32)}
+
+/* Highlight only the word “trusted” in the hero headline */
+.hero h1 .hero-word-trusted{color:#c9f36b}
