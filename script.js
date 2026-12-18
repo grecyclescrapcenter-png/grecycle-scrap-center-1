@@ -2,7 +2,266 @@ const html = htm.bind(React.createElement);
 const { useState, useEffect } = React;
 const PHONE = "+918855884582";
 const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
-const rates = [["Tyre",5],["Newspaper",13],["Carton",8],["Mixed Plastic",10],["Books",12],["Iron",26],["Tin",15],["Aluminium",170],["Steel",45],["Brass",500],["Copper",800],["AC 1 Ton",2500,1],["AC 1.5 Ton",3000,1],["AC 2 Ton",4000,1],["Single Door Refrigerator",500,1],["Double Door Refrigerator",800,1]];
+const rates = [
+  {
+    "name": "Cloth",
+    "price": "₹3",
+    "unit": "per kg",
+    "icon": "cloth"
+  },
+  {
+    "name": "Newspaper",
+    "price": "₹14",
+    "unit": "per kg",
+    "icon": "newspaper"
+  },
+  {
+    "name": "Office Paper",
+    "price": "₹12",
+    "unit": "per kg",
+    "icon": "paper"
+  },
+  {
+    "name": "Books",
+    "price": "₹12",
+    "unit": "per kg",
+    "icon": "book"
+  },
+  {
+    "name": "Cardboard",
+    "price": "₹10",
+    "unit": "per kg",
+    "icon": "cardboard"
+  },
+  {
+    "name": "Iron",
+    "price": "₹26–30",
+    "unit": "per kg",
+    "icon": "iron"
+  },
+  {
+    "name": "Plastic",
+    "price": "₹10",
+    "unit": "per kg",
+    "icon": "plastic"
+  },
+  {
+    "name": "Glass",
+    "price": "₹0",
+    "unit": "per kg",
+    "icon": "glass"
+  },
+  {
+    "name": "Steel",
+    "price": "₹45",
+    "unit": "per kg",
+    "icon": "steel"
+  },
+  {
+    "name": "Aluminium",
+    "price": "₹140",
+    "unit": "per kg",
+    "icon": "aluminium"
+  },
+  {
+    "name": "Brass",
+    "price": "₹500",
+    "unit": "per kg",
+    "icon": "brass"
+  },
+  {
+    "name": "Copper",
+    "price": "₹800–1,000",
+    "unit": "per kg",
+    "icon": "copper"
+  },
+  {
+    "name": "Window / Split AC (2 Ton)",
+    "price": "₹7,000",
+    "unit": "per piece",
+    "icon": "ac"
+  },
+  {
+    "name": "Window / Split AC (1.5 Ton)",
+    "price": "₹5,000",
+    "unit": "per piece",
+    "icon": "ac"
+  },
+  {
+    "name": "Inverter Window / Split AC (1.5 Ton)",
+    "price": "₹4,000",
+    "unit": "per piece",
+    "icon": "ac"
+  },
+  {
+    "name": "Window / Split AC Indoor + Outdoor (1 Ton)",
+    "price": "₹3,000",
+    "unit": "per piece",
+    "icon": "ac"
+  },
+  {
+    "name": "Inverter Window / Split AC (1 Ton)",
+    "price": "₹2,800",
+    "unit": "per piece",
+    "icon": "ac"
+  },
+  {
+    "name": "Side-by-Side Fridge",
+    "price": "₹2,000",
+    "unit": "per piece",
+    "icon": "fridge"
+  },
+  {
+    "name": "Single Door Fridge",
+    "price": "₹500–700",
+    "unit": "per piece",
+    "icon": "fridge"
+  },
+  {
+    "name": "Double Door Fridge",
+    "price": "₹800–1,000",
+    "unit": "per piece",
+    "icon": "fridge"
+  },
+  {
+    "name": "Fully Automatic Washing Machine (Top Load)",
+    "price": "₹500",
+    "unit": "per piece",
+    "icon": "washer"
+  },
+  {
+    "name": "Fully Automatic Washing Machine (Front Load)",
+    "price": "₹600",
+    "unit": "per piece",
+    "icon": "washer"
+  },
+  {
+    "name": "Microwave",
+    "price": "₹150–250",
+    "unit": "per piece",
+    "icon": "microwave"
+  },
+  {
+    "name": "Metal Appliances Medium (Motor / Ceiling Fan)",
+    "price": "₹35",
+    "unit": "per kg",
+    "icon": "fan"
+  },
+  {
+    "name": "Plastic Appliances (Plastic Cooler, Vacuum Cleaner, Mixer, Induction Cooktop)",
+    "price": "₹15",
+    "unit": "per kg",
+    "icon": "appliance"
+  },
+  {
+    "name": "Iron Cooler with Motor",
+    "price": "₹30",
+    "unit": "per kg",
+    "icon": "cooler"
+  },
+  {
+    "name": "Metal Appliances Heavy (Stabiliser / Inverter)",
+    "price": "₹50",
+    "unit": "per kg",
+    "icon": "inverter"
+  },
+  {
+    "name": "Geyser",
+    "price": "₹200",
+    "unit": "per piece",
+    "icon": "geyser"
+  },
+  {
+    "name": "Gym Equipment",
+    "price": "₹25",
+    "unit": "per kg",
+    "icon": "gym"
+  },
+  {
+    "name": "UPS",
+    "price": "₹180",
+    "unit": "per piece",
+    "icon": "ups"
+  },
+  {
+    "name": "Battery (Used with Inverters)",
+    "price": "₹90",
+    "unit": "per kg",
+    "icon": "battery"
+  },
+  {
+    "name": "Laptop",
+    "price": "₹550",
+    "unit": "per piece",
+    "icon": "laptop"
+  },
+  {
+    "name": "Computer CPU",
+    "price": "₹400",
+    "unit": "per piece",
+    "icon": "cpu"
+  },
+  {
+    "name": "Printer / Scanner / Fax Machine / LCD TV / LED TV",
+    "price": "₹20",
+    "unit": "per kg",
+    "icon": "electronics"
+  },
+  {
+    "name": "CRT Monitor",
+    "price": "₹150",
+    "unit": "per piece",
+    "icon": "monitor"
+  },
+  {
+    "name": "CRT TV",
+    "price": "₹100",
+    "unit": "per piece",
+    "icon": "crt"
+  },
+  {
+    "name": "Tablet",
+    "price": "₹40",
+    "unit": "per piece",
+    "icon": "tablet"
+  },
+  {
+    "name": "Mobile",
+    "price": "₹150–200",
+    "unit": "per piece",
+    "icon": "mobile"
+  },
+  {
+    "name": "Tyre",
+    "price": "₹5",
+    "unit": "per kg",
+    "icon": "tyre"
+  },
+  {
+    "name": "E-Waste",
+    "price": "₹20",
+    "unit": "per kg",
+    "icon": "ewaste"
+  },
+  {
+    "name": "Wire & Cable Scrap",
+    "price": "₹40",
+    "unit": "per kg",
+    "icon": "wire"
+  },
+  {
+    "name": "Circuit Boards",
+    "price": "₹35–100",
+    "unit": "per kg",
+    "icon": "circuit"
+  },
+  {
+    "name": "Tin",
+    "price": "₹15",
+    "unit": "per kg",
+    "icon": "tin"
+  }
+];
 const items = ["Iron","Aluminium","Copper","Brass","Steel","Newspaper","Books","Cardboard","Plastic","E-Waste","Computers","Batteries","AC","Refrigerators","Wire and Cable"];
 const featuredProducts = [
   {name:"Split or window AC",note:"1, 1.5 or 2 ton",price:"₹2,500 to ₹4,000",unit:"per piece",alt:"Window air conditioner"},
@@ -122,13 +381,118 @@ const faqs = [
   ["How can I contact Gre Cycle Scrap Center?","Call us at +91 88558 84582 or contact us through WhatsApp to enquire about scrap collection services in Pune and Pimpri-Chinchwad."]
 ];
 
+
+const RATE_ICON_PATHS = {
+cloth:["M13 12l7-5 4 4 4-4 7 5-4 8v17H17V20z","M20 7l4 4 4-4","M17 20h18"],
+newspaper:["M13 9h26v31H13z","M8 14v27h26","M18 16h16M18 22h16M18 28h11M18 34h16"],
+paper:["M15 7h19l7 7v27H15z","M34 7v8h7","M20 22h16M20 28h16M20 34h12"],
+book:["M8 11q9-5 16 1q7-6 16-1v27q-9-5-16 1q-7-6-16-1z","M24 12v27","M12 17q6-2 9 1M28 18q5-3 9-1"],
+cardboard:["M8 16l16-9 16 9-16 9z","M8 16v19l16 9 16-9V16","M24 25v19","M16 12l16 9"],
+iron:["M8 29l7-15 8 5 7-11 11 8-8 17-18 5z","M15 30l6-5 6 3 7-8"],
+plastic:["M17 9h14l3 6-2 25H16l-2-25z","M14 15h20M20 9V5h8v4","M19 23h10"],
+glass:["M16 7h16l-2 30H18z","M16 15h16","M21 37v5h6v-5"],
+steel:["M8 15l8-7h18l8 7-8 7H16z","M8 15v18l8 7h18l8-7V15","M16 22v18M34 22v18"],
+aluminium:["M12 8h24v34H12z","M17 14h14M17 20h14M17 26h14","M8 12l4-4M36 8l4 4"],
+brass:["M12 14h24v22H12z","M17 14V9h14v5","M17 23h14M17 29h14"],
+copper:["M8 15q8-10 16 0t16 0","M8 22q8-10 16 0t16 0","M8 29q8-10 16 0t16 0","M8 36q8-10 16 0t16 0"],
+ac:["M7 12h34v23H7z","M12 18h24M12 29h24","M15 35v5M33 35v5","M18 24l-2 3m10-3-2 3m10-3-2 3"],
+fridge:["M13 5h22v38H13z","M13 22h22","M30 12v5M30 28v8"],
+washer:["M9 7h30v36H9z","M9 15h30","M24 29a9 9 0 1 0 0 .1","M15 11h2m4 0h2"],
+microwave:["M7 12h34v25H7z","M11 17h22v15H11z","M36 18v2m0 4v2m0 4v2"],
+fan:["M24 22c-8-15-17-6-9 1-15 5-8 16 2 9 5 15 16 8 9-2 15-5 8-16-2-9z","M24 22v20","M19 42h10"],
+appliance:["M10 10h28v31H10z","M16 16h16v12H16z","M18 35h2m8 0h2"],
+cooler:["M8 12h32v29H8z","M13 18h22v16H13z","M17 22l14 8m0-8-14 8","M15 41v3m18-3v3"],
+inverter:["M9 10h30v32H9z","M15 17h18v13H15z","M20 35h8","M24 19l-3 6h5l-2 4"],
+geyser:["M13 7h22v35H13z","M17 12h14M17 17h14","M20 42v3m8-3v3","M24 23c-5 6 5 7 0 12"],
+gym:["M8 18h6v16H8z","M34 18h6v16h-6z","M14 22h20v8H14z","M5 22v8m38-8v8"],
+ups:["M10 9h28v34H10z","M17 15h14v9H17z","M19 32h10","M24 28v8"],
+battery:["M12 12h24v29H12z","M19 7h10v5","M24 19v12m-6-6h12"],
+laptop:["M11 9h26v23H11z","M6 36h36l-4 5H10z","M19 14h10v12H19z"],
+cpu:["M13 13h22v22H13z","M18 18h12v12H18z","M8 18h5m-5 7h5m22-7h5m-5 7h5M18 8v5m7-5v5m7-5v5M18 35v5m7-5v5m7-5v5"],
+electronics:["M8 12h32v24H8z","M12 16h24v15H12z","M18 40h12","M24 36v4"],
+monitor:["M8 9h32v25H8z","M21 34v7m-8 0h22","M13 14h22v15H13z"],
+crt:["M7 12l5-5h24l5 5v22l-5 5H12l-5-5z","M13 15h22v16H13z","M18 39v4m12-4v4"],
+tablet:["M12 6h24v36H12z","M16 11h16v25H16z","M22 38h4"],
+mobile:["M15 5h18v38H15z","M18 10h12v26H18z","M22 39h4"],
+tyre:["M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36","M24 13a11 11 0 1 0 0 22a11 11 0 1 0 0-22","M24 18v12m-6-6h12"],
+ewaste:["M14 12h20l-2 29H16z","M12 12h24M20 7h8","M19 19v16m10-16v16"],
+wire:["M8 12c0 20 32 4 32 24","M8 20c0 15 24 3 24 17","M8 28c0 10 16 2 16 9","M36 8l4 4-4 4"],
+circuit:["M8 8h32v32H8z","M17 17h14v14H17z","M8 17h9m14 0h9M8 31h9m14 0h9M17 8v9m14-9v9M17 31v9m14-9v9"],
+tin:["M12 8h24v34H12z","M12 15h24M17 22h14M17 29h14","M16 8V5h16v3"]
+};
+function RateIllustration({type}) {
+  const paths=RATE_ICON_PATHS[type]||RATE_ICON_PATHS.ewaste;
+  return React.createElement("svg",{viewBox:"0 0 48 48",className:"rate-illustration",role:"img","aria-hidden":"true"},
+    paths.map((d,i)=>React.createElement("path",{key:i,d,fill:"none",stroke:"currentColor",strokeWidth:"1.7",strokeLinecap:"round",strokeLinejoin:"round"})));
+}
 function Rates() {
-  const [q, setQ] = useState("");
-  return html`<section id="rates"><h2>Scrap Rates</h2>
-    <input aria-label="Search scrap item" placeholder="Search scrap item" value=${q} onChange=${e => setQ(e.target.value)} />
-    <div className="grid">${rates.filter(r => r[0].toLowerCase().includes(q.toLowerCase())).map(([n, p, piece]) => html`
-      <div className="card" key=${n}><h3>${n}</h3><p className="price">₹${p.toLocaleString("en-IN")}/${piece ? "piece" : "kg"}</p><a href=${wa("What is today's price for " + n + "?")}>WhatsApp enquiry</a></div>`)}</div>
-    <p>Prices may change depending on quality, quantity and current market rates. Contact us for today's price.</p></section>`;
+  const [q,setQ]=useState("");
+  const [selected,setSelected]=useState(null);
+  const [error,setError]=useState("");
+  const visible=rates.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const close=()=>{setSelected(null);setError("");};
+  useEffect(()=>{
+    if(!selected)return undefined;
+    const onKey=e=>{if(e.key==="Escape")close();};
+    document.addEventListener("keydown",onKey);
+    document.body.classList.add("rate-modal-open");
+    return ()=>{document.removeEventListener("keydown",onKey);document.body.classList.remove("rate-modal-open");};
+  },[selected]);
+  const submit=e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.currentTarget));
+    const digits=(d.mobile||"").replace(/\\D/g,"");
+    if(!d.name.trim()||digits.length<7||digits.length>15||!d.quantity.trim()||!d.address.trim()){
+      setError("Please enter your name, a valid mobile number, quantity and pickup address.");
+      return;
+    }
+    setError("");
+    const message=["Hello GRE CYCLE SCRAP CENTER,","","I want to sell the following scrap:","",
+      "Product: "+selected.name,"Rate: "+selected.price+"/"+selected.unit.replace("per ",""),
+      "Quantity: "+d.quantity,"Name: "+d.name,"Mobile: "+d.mobile,"Pickup Address: "+d.address,
+      "Additional Message: "+(d.message||"Not provided"),"",
+      "Please contact me regarding pickup and final pricing."].join("\\n");
+    window.open(wa(message),"_blank","noopener,noreferrer");
+    close();
+  };
+  return React.createElement("section",{id:"rates",className:"rates-catalogue"},
+    React.createElement("div",{className:"rates-catalogue-heading"},
+      React.createElement("span",{className:"rates-eyebrow"},"GRE CYCLE SCRAP CENTER • LIVE BUYING CATALOGUE"),
+      React.createElement("h2",null,"Scrap Rates & Products"),
+      React.createElement("p",null,"Explore our scrap buying rates and request your best pickup price directly on WhatsApp.")),
+    React.createElement("label",{className:"rates-search-wrap"},
+      React.createElement("span",{"aria-hidden":"true"},"⌕"),
+      React.createElement("input",{type:"search","aria-label":"Search scrap products",placeholder:"Search scrap products...",value:q,onChange:e=>setQ(e.target.value)})),
+    React.createElement("div",{className:"rates-results-count","aria-live":"polite"},visible.length+" products"),
+    React.createElement("div",{className:"rates-product-grid"},visible.map(p=>React.createElement("article",{className:"rates-product-card",key:p.name},
+      React.createElement("div",{className:"rates-product-art"},React.createElement(RateIllustration,{type:p.icon})),
+      React.createElement("div",{className:"rates-product-info"},React.createElement("h3",null,p.name),
+        React.createElement("div",{className:"rates-product-price"},p.price),
+        React.createElement("span",{className:"rates-product-unit"},p.unit)),
+      React.createElement("button",{type:"button",className:"rates-inquiry-button","aria-label":"Get best price for "+p.name,onClick:()=>setSelected(p)},
+        "Get Best Price",React.createElement("span",{"aria-hidden":"true"},"↗"))))),
+    visible.length===0?React.createElement("p",{className:"rates-empty"},"No products match your search. Try another item name."):null,
+    React.createElement("p",{className:"rates-disclaimer"},"Displayed rates are indicative buying rates and may vary with material quality, condition, quantity and market movement. Final pricing is confirmed after assessment."),
+    selected?React.createElement("div",{className:"rate-modal-backdrop",onMouseDown:e=>{if(e.target===e.currentTarget)close();}},
+      React.createElement("section",{className:"rate-inquiry-modal",role:"dialog","aria-modal":"true","aria-labelledby":"rate-modal-title"},
+        React.createElement("button",{type:"button",className:"rate-modal-close","aria-label":"Close inquiry form",onClick:close},"×"),
+        React.createElement("span",{className:"rates-eyebrow"},"GRE CYCLE SCRAP CENTER • PRODUCT ENQUIRY"),
+        React.createElement("h3",{id:"rate-modal-title"},"Get Your Best Scrap Price"),
+        React.createElement("div",{className:"rate-selected-product"},
+          React.createElement("div",{className:"rate-modal-art"},React.createElement(RateIllustration,{type:selected.icon})),
+          React.createElement("div",null,React.createElement("strong",null,selected.name),
+            React.createElement("span",null,"Current listed rate: "+selected.price+"/"+selected.unit.replace("per ","")))),
+        React.createElement("form",{className:"rate-inquiry-form",onSubmit:submit},
+          React.createElement("label",null,"Customer Name",React.createElement("input",{name:"name",type:"text",placeholder:"Enter your full name",autoComplete:"name",required:true})),
+          React.createElement("label",null,"Mobile Number",React.createElement("input",{name:"mobile",type:"tel",inputMode:"tel",placeholder:"Enter your mobile number",autoComplete:"tel",required:true})),
+          React.createElement("label",null,"Selected Product",React.createElement("input",{name:"product",type:"text",value:selected.name,readOnly:true})),
+          React.createElement("label",null,"Approximate Quantity",React.createElement("input",{name:"quantity",type:"text",placeholder:selected.unit==="per kg"?"e.g. 50 kg":"e.g. 2 pieces",required:true})),
+          React.createElement("label",{className:"rate-form-full"},"Pickup Address",React.createElement("textarea",{name:"address",rows:2,placeholder:"Enter your complete pickup address",autoComplete:"street-address",required:true})),
+          React.createElement("label",{className:"rate-form-full"},"Additional Message",React.createElement("textarea",{name:"message",rows:2,placeholder:"Any extra details (optional)"})),
+          error?React.createElement("p",{className:"rate-form-error","role":"alert"},error):null,
+          React.createElement("button",{type:"submit",className:"rate-submit-button"},"Submit Inquiry on WhatsApp",React.createElement("span",{"aria-hidden":"true"},"↗"))))
+      )):null
+  );
 }
 
 function Form() {
