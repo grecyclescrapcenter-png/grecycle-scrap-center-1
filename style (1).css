@@ -1521,3 +1521,55 @@ html,body{max-width:100%;overflow-x:clip}
   .site-brand img{width:clamp(116px,39vw,158px);height:48px}
   .grecycle-footer-logo img{height:112px;width:min(250px,72vw)}
 }
+
+
+/* Premium scrap-rate catalogue — isolated to #rates */
+#rates.rates-catalogue{padding:clamp(48px,6vw,82px) clamp(18px,4.5vw,72px);background:#063F2E;color:#fff;scroll-margin-top:82px}
+#rates .rates-catalogue-heading{text-align:center;max-width:760px;margin:0 auto 28px}
+#rates .rates-eyebrow{display:inline-block;color:#C5F45A;font-size:.75rem;font-weight:850;letter-spacing:.14em;line-height:1.5}
+#rates .rates-catalogue-heading h2{margin:12px 0;color:#fff;font-size:clamp(2rem,3.8vw,3.25rem);font-weight:850;letter-spacing:-.045em}
+#rates .rates-catalogue-heading p{max-width:620px;margin:0 auto;color:rgba(255,255,255,.76);font-size:1rem}
+#rates .rates-search-wrap{width:min(100%,560px);max-width:none;display:flex;align-items:center;gap:12px;margin:0 auto 15px;padding:0 17px;border:1px solid rgba(197,244,90,.48);border-radius:14px;background:#fff;color:#063F2E}
+#rates .rates-search-wrap>span{font-size:1.55rem}
+#rates .rates-search-wrap input{width:100%;max-width:none;margin:0;padding:15px 0;border:0;outline:0;box-shadow:none;background:transparent;color:#063F2E}
+#rates .rates-search-wrap input:focus{box-shadow:none}
+#rates .rates-results-count{max-width:1600px;margin:0 auto 16px;color:#d9edc4;font-size:.86rem;font-weight:700}
+#rates .rates-product-grid{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;align-items:stretch}
+#rates .rates-product-card{min-width:0;min-height:245px;display:flex;flex-direction:column;align-items:stretch;padding:15px 13px 13px;border:1px solid rgba(197,244,90,.25);border-radius:19px;background:linear-gradient(155deg,#10543d,#082f24);box-shadow:0 7px 20px rgba(0,0,0,.13);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+#rates .rates-product-card:hover{transform:translateY(-5px);border-color:#C5F45A;box-shadow:0 15px 28px rgba(0,0,0,.24)}
+#rates .rates-product-art{height:84px;display:grid;place-items:center;margin:0 0 9px;border-radius:13px;background:rgba(0,0,0,.16);color:#fff}
+#rates .rate-illustration{display:block;width:72px;height:72px;overflow:visible;filter:drop-shadow(0 2px 8px rgba(255,255,255,.08))}
+#rates .rates-product-info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#rates .rates-product-info h3{width:100%;color:#fff;font-size:.88rem;line-height:1.28;font-weight:780;overflow-wrap:anywhere}
+#rates .rates-product-price{margin-top:3px;color:#C5F45A;font-size:1.2rem;line-height:1.2;font-weight:900}
+#rates .rates-product-unit{color:rgba(255,255,255,.67);font-size:.75rem;font-weight:650}
+#rates .rates-inquiry-button{width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;padding:8px 7px;border:0;border-radius:999px;background:#C5F45A;color:#063F2E;font:inherit;font-size:.78rem;font-weight:850;cursor:pointer;transition:background .2s ease,transform .2s ease}
+#rates .rates-inquiry-button:hover{background:#dcff83;transform:translateY(-1px)}
+#rates .rates-disclaimer{max-width:1600px;margin:22px auto 0;color:rgba(255,255,255,.68);font-size:.84rem;line-height:1.6}
+#rates .rates-empty{padding:28px;text-align:center;color:#fff}
+body.rate-modal-open{overflow:hidden}
+.rate-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow-y:auto;padding:22px;background:rgba(2,17,12,.76);backdrop-filter:blur(7px)}
+.rate-inquiry-modal{position:relative;width:min(100%,680px);max-height:min(92vh,900px);overflow-y:auto;padding:30px;border:1px solid rgba(197,244,90,.32);border-radius:24px;background:#073d2d;color:#fff;box-shadow:0 25px 90px rgba(0,0,0,.4)}
+.rate-modal-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.65rem;line-height:1;cursor:pointer}
+.rate-inquiry-modal>h3{margin:8px 45px 18px 0;color:#fff;font-size:clamp(1.5rem,4vw,2rem);line-height:1.15}
+.rate-selected-product{display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:12px;border:1px solid rgba(197,244,90,.28);border-radius:15px;background:rgba(255,255,255,.06)}
+.rate-modal-art{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.18);color:#fff}
+.rate-modal-art .rate-illustration{width:54px;height:54px}
+.rate-selected-product>div:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rate-selected-product strong{color:#fff;font-size:1rem}
+.rate-selected-product span{color:#C5F45A;font-size:.88rem;font-weight:750}
+.rate-inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rate-inquiry-form label{display:block;min-width:0;color:#eaf5e9;font-size:.82rem;font-weight:750}
+.rate-inquiry-form input,.rate-inquiry-form textarea{width:100%;max-width:none;display:block;margin:6px 0 0;padding:12px 13px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:#fff;color:#173d30;font:inherit;font-size:.92rem;outline:none}
+.rate-inquiry-form input:focus,.rate-inquiry-form textarea:focus{border-color:#C5F45A;box-shadow:0 0 0 3px rgba(197,244,90,.17)}
+.rate-inquiry-form input[readonly]{background:#eaf1e9;color:#315343}
+.rate-inquiry-form textarea{resize:vertical}
+.rate-inquiry-form .rate-form-full,.rate-inquiry-form .rate-form-error,.rate-inquiry-form .rate-submit-button{grid-column:1/-1}
+.rate-inquiry-form .rate-form-error{margin:0;color:#ffd0c9;font-size:.84rem}
+.rate-submit-button{min-height:49px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px;padding:12px 18px;border:0;border-radius:999px;background:#C5F45A;color:#063F2E;font:inherit;font-weight:850;cursor:pointer}
+.rate-submit-button:hover{background:#dcff83}
+@media(max-width:1450px){#rates .rates-product-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1050px){#rates .rates-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){#rates.rates-catalogue{padding:44px 16px}#rates .rates-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#rates .rates-product-card{min-height:230px;padding:13px 11px 11px}#rates .rates-product-art{height:78px}#rates .rates-product-info h3{font-size:.83rem}#rates .rates-product-price{font-size:1.12rem}.rate-inquiry-modal{padding:24px 18px;border-radius:19px}.rate-inquiry-form{grid-template-columns:1fr}.rate-inquiry-form .rate-form-full,.rate-inquiry-form .rate-form-error,.rate-inquiry-form .rate-submit-button{grid-column:1}}
+@media(max-width:360px){#rates .rates-product-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#rates .rates-product-card,#rates .rates-inquiry-button{transition:none}}
