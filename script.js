@@ -433,9 +433,11 @@ function RateIllustration({type}) {
 }
 function Rates() {
   const [q,setQ]=useState("");
+  const [expanded,setExpanded]=useState(false);
   const [selected,setSelected]=useState(null);
   const [error,setError]=useState("");
   const visible=rates.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const displayed=expanded?visible:visible.slice(0,10);
   const close=()=>{setSelected(null);setError("");};
   useEffect(()=>{
     if(!selected)return undefined;
@@ -468,15 +470,16 @@ function Rates() {
       React.createElement("p",null,"Explore our scrap buying rates and request your best pickup price directly on WhatsApp.")),
     React.createElement("label",{className:"rates-search-wrap"},
       React.createElement("span",{"aria-hidden":"true"},"⌕"),
-      React.createElement("input",{type:"search","aria-label":"Search scrap products",placeholder:"Search scrap products...",value:q,onChange:e=>setQ(e.target.value)})),
+      React.createElement("input",{type:"search","aria-label":"Search scrap products",placeholder:"Search scrap products...",value:q,onChange:e=>{setQ(e.target.value);setExpanded(false)}})),
     React.createElement("div",{className:"rates-results-count","aria-live":"polite"},visible.length+" products"),
-    React.createElement("div",{className:"rates-product-grid"},visible.map(p=>React.createElement("article",{className:"rates-product-card",key:p.name},
+    React.createElement("div",{className:"rates-product-grid"},displayed.map(p=>React.createElement("article",{className:"rates-product-card",key:p.name},
       React.createElement("div",{className:"rates-product-art"},React.createElement(RateIllustration,{type:p.icon})),
       React.createElement("div",{className:"rates-product-info"},React.createElement("h3",null,p.name),
         React.createElement("div",{className:"rates-product-price"},p.price),
         React.createElement("span",{className:"rates-product-unit"},p.unit)),
       React.createElement("button",{type:"button",className:"rates-inquiry-button","aria-label":"Get best price for "+p.name,onClick:()=>setSelected(p)},
         "Get Best Price",React.createElement("span",{"aria-hidden":"true"},"↗"))))),
+    visible.length>10&&!expanded?React.createElement("div",{className:"rates-view-more-wrap"},React.createElement("button",{type:"button",className:"rates-view-more-button",onClick:()=>setExpanded(true)},"View More Products")):null,
     visible.length===0?React.createElement("p",{className:"rates-empty"},"No products match your search. Try another item name."):null,
     React.createElement("p",{className:"rates-disclaimer"},"Displayed rates are indicative buying rates and may vary with material quality, condition, quantity and market movement. Final pricing is confirmed after assessment."),
     selected?React.createElement("div",{className:"rate-modal-backdrop",onMouseDown:e=>{if(e.target===e.currentTarget)close();}},
