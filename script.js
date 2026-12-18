@@ -511,7 +511,13 @@ function Form() {
     setError("");
     location.href = wa("Pickup enquiry\n" + Object.entries(d).map(x => x.join(": ")).join("\n"));
   }
-  return html`<section id="contact"><h2>Get Free Pickup</h2><form onSubmit=${send} noValidate>
+  return html`<section id="contact">
+    <div className="pickup-nature-layer" aria-hidden="true">
+      <div className="pickup-plant pickup-plant-left"><i className="pickup-stem"></i><i className="pickup-leaf leaf-a"></i><i className="pickup-leaf leaf-b"></i><i className="pickup-leaf leaf-c"></i><i className="pickup-leaf leaf-d"></i><i className="pickup-leaf leaf-e"></i></div>
+      <div className="pickup-plant pickup-plant-right"><i className="pickup-stem"></i><i className="pickup-leaf leaf-a"></i><i className="pickup-leaf leaf-b"></i><i className="pickup-leaf leaf-c"></i><i className="pickup-leaf leaf-d"></i><i className="pickup-leaf leaf-e"></i></div>
+      <i className="pickup-falling-leaf fall-a"></i><i className="pickup-falling-leaf fall-b"></i><i className="pickup-falling-leaf fall-c"></i><i className="pickup-falling-leaf fall-d"></i><i className="pickup-falling-leaf fall-e"></i><i className="pickup-falling-leaf fall-f"></i>
+    </div>
+    <h2>Get Free Pickup</h2><form onSubmit=${send} noValidate>
     <input name="Name" placeholder="Your name" aria-label="Your name" />
     <input name="Phone" type="tel" placeholder="Phone number" aria-label="Phone number" />
     <select name="Category" aria-label="Scrap category">${items.map(i => html`<option key=${i}>${i}</option>`)}</select>
