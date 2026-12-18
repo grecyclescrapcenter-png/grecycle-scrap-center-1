@@ -1808,3 +1808,15 @@ body.rate-modal-open{overflow:hidden}
   background:rgba(255,255,255,.04);
 }
 #about .about-secondary:hover{background:rgba(255,255,255,.13)}
+
+/* Final About section brand-colour override */
+#about.about-section{background:#063f2e!important;color:#fff!important}
+#about .about-eyebrow{background:rgba(255,255,255,.09)!important;border-color:rgba(200,244,90,.32)!important;color:#c8f45a!important}
+#about .about-eyebrow i{background:#c8f45a!important}
+#about h2{color:#fff!important}
+#about .about-copy p{color:rgba(255,255,255,.84)!important}
+#about .about-highlight{color:#f5f8f2!important}
+#about .about-highlight span{background:#c8f45a!important;color:#063f2e!important}
+#about .about-primary{background:#c8f45a!important;color:#063f2e!important}
+#about .about-secondary{border-color:rgba(200,244,90,.65)!important;color:#fff!important;background:rgba(255,255,255,.05)!important}
+#about .about-secondary:hover{background:rgba(200,244,90,.14)!important}
