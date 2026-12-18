@@ -1707,3 +1707,17 @@ body.rate-modal-open{overflow:hidden}
 @keyframes grecycleMarqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:680px){.grecycle-marquee{height:32px}.grecycle-marquee-group span{padding:0 15px;font-size:12px;gap:13px}.grecycle-marquee-track{animation-duration:34s}}
 @media(prefers-reduced-motion:reduce){.grecycle-marquee-track{animation:none;transform:none}.grecycle-marquee{overflow:hidden}.grecycle-marquee-group[aria-hidden="true"]{display:none}}
+
+/* Accurate product photos for the featured scrap price cards */
+#buy .product-image-7{
+  background-image:url("https://www.montanwerke-brixlegg.com/wp-content/uploads/2024/07/Montanwerke_Brixlegg47401_3-1024x768-1.jpg");
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+}
+#buy .product-image-8{
+  background-image:url("https://cpimg.tistatic.com/07495939/b/4/Inverter-Battery-Scrap.jpg");
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+}
+#buy .product-image-9{
+  background-image:url("https://hashipake.com/images/paper-images/image02.jpg");
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+}
