@@ -692,6 +692,7 @@ function App() {
         <a href="https://www.google.com/search?q=Grecycle+Scrap+Center+reviews" target="_blank" rel="noopener noreferrer">Reviews</a>
         <a href="#areas">Areas</a>
         <a href="#faq">FAQ</a>
+        <a href="#contact">Inquiry</a>
       </nav>
       <a className="nav-call" href={"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
     </header>
