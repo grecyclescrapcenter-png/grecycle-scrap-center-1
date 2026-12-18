@@ -1572,3 +1572,5 @@ body.rate-modal-open{overflow:hidden}
 @media(max-width:680px){#rates.rates-catalogue{padding:44px 16px}#rates .rates-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#rates .rates-product-card{min-height:230px;padding:13px 11px 11px}#rates .rates-product-art{height:78px}#rates .rates-product-info h3{font-size:.83rem}#rates .rates-product-price{font-size:1.12rem}.rate-inquiry-modal{padding:24px 18px;border-radius:19px}.rate-inquiry-form{grid-template-columns:1fr}.rate-inquiry-form .rate-form-full,.rate-inquiry-form .rate-form-error,.rate-inquiry-form .rate-submit-button{grid-column:1}}
 @media(max-width:360px){#rates .rates-product-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#rates .rates-product-card,#rates .rates-inquiry-button{transition:none}}
+
+/* Redeploy trigger: 2026-12-18 */
