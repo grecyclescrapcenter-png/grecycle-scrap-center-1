@@ -1872,3 +1872,35 @@ body.rate-modal-open{overflow:hidden}
   background:#c5f45a;
   border-color:#c5f45a;
 }
+
+
+/* Choose Your Area: premium dark-green panel with lime locality buttons */
+.areas-directory{
+  background:linear-gradient(135deg,#063d2e 0%,#07513a 100%)!important;
+  border:1px solid rgba(200,244,90,.28)!important;
+  color:#fff!important;
+  box-shadow:0 18px 48px rgba(6,61,46,.2)!important;
+}
+.areas-directory .areas-directory-heading h3,
+.areas-directory .areas-group h4{color:#fff!important}
+.areas-directory .areas-directory-heading p{color:rgba(255,255,255,.8)!important}
+.areas-directory .areas-group h4{border-bottom-color:rgba(255,255,255,.22)!important}
+.areas-directory .areas-group h4 span{
+  background:#c8f45a!important;
+  color:#063d2e!important;
+}
+.areas-directory .areas-location-links a{
+  background:#c8f45a!important;
+  border:1px solid #c8f45a!important;
+  color:#063d2e!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.12)!important;
+}
+.areas-directory .areas-location-links a span{color:#245b37!important}
+.areas-directory .areas-location-links a:hover,
+.areas-directory .areas-location-links a:focus-visible{
+  background:#dcff83!important;
+  border-color:#dcff83!important;
+  color:#063d2e!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 22px rgba(0,0,0,.2)!important;
+}
