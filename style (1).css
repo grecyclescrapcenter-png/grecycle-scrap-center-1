@@ -1695,3 +1695,5 @@ body.rate-modal-open{overflow:hidden}
 @media(max-width:1050px){#rates .rates-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){#rates .rates-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#rates .rates-product-card-reveal{animation:none}#rates .rates-view-more-button{transition:none}}
+
+#rates .rates-product-card:nth-child(n+11){animation:ratesProductReveal .45s ease both}
