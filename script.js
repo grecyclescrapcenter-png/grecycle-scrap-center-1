@@ -270,15 +270,15 @@ const rates = [
 ];
 const items = ["Iron","Aluminium","Copper","Brass","Steel","Newspaper","Books","Cardboard","Plastic","E-Waste","Computers","Batteries","AC","Refrigerators","Wire and Cable"];
 const featuredProducts = [
-  {name:"Split or window AC",note:"1, 1.5 or 2 ton",price:"₹2,500 to ₹4,000",unit:"per piece",alt:"Window air conditioner"},
-  {name:"Fridge, single door",note:"",price:"₹400 to ₹700",unit:"per piece",alt:"Single door refrigerator"},
-  {name:"Laptop",note:"",price:"₹550",unit:"per piece",alt:"Laptop computer"},
-  {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer tower"},
-  {name:"Newspaper",note:"",price:"₹15",unit:"per kg",alt:"Stack of old newspapers"},
+  {name:"Split or window AC",note:"1, 1.5 or 2 ton",price:"₹2,800 to ₹7,000",unit:"per piece",alt:"Scrap window and split air conditioner"},
+  {name:"Fridge, single door",note:"",price:"₹500 to ₹700",unit:"per piece",alt:"Single door refrigerator scrap"},
+  {name:"Laptop",note:"",price:"₹550",unit:"per piece",alt:"Laptop computer scrap"},
+  {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer CPU scrap"},
+  {name:"Newspaper",note:"",price:"₹14",unit:"per kg",alt:"Stack of old newspapers for recycling"},
   {name:"Iron scrap",note:"Lokhand, MS",price:"₹26 to ₹30",unit:"per kg",alt:"Iron scrap metal pieces"},
-  {name:"Copper scrap",note:"Tamba",price:"₹810 to ₹1,000",unit:"per kg",alt:"Copper pipes and scrap"},
-  {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Inverter battery"},
-  {name:"Cardboard and cartons",note:"Puttha",price:"₹8",unit:"per kg",alt:"Stacked cardboard sheets"}
+  {name:"Copper scrap",note:"Tamba",price:"₹800 to ₹1,000",unit:"per kg",alt:"Copper pipe and metal offcuts scrap"},
+  {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Used inverter battery scrap"},
+  {name:"Cardboard and cartons",note:"Puttha",price:"₹10",unit:"per kg",alt:"Flattened cardboard sheets and cartons for recycling"}
 ];
 const areas = "Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Pimple Gurav, Pimple Nilakh, Bhosari MIDC, Moshi, Chikhali, Ravet, Punawale, Tathawade, Aundh, Baner, Hinjewadi";
 
