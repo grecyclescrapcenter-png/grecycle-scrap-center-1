@@ -745,6 +745,12 @@ function App() {
       </div>
       <p className="buy-categories">Selling one kind of scrap? See our pages for <a href="#rates">metal scrap</a>, <a href="#rates">old ACs and appliances</a>, <a href="#rates">e-waste</a>, <a href="#rates">office scrap</a>, <a href="#rates">raddi</a>, <a href="#rates">old furniture</a> and <a href="#contact">industrial and bulk scrap</a>.</p>
     </section>
+    <div className="grecycle-marquee" role="region" aria-label="Gre Cycle Center">
+      <div className="grecycle-marquee-track" aria-hidden="true">
+        <div className="grecycle-marquee-group">{Array.from({length:5},(_,i)=>html`<span key=${i}>GRE Cycle Center <b>•</b></span>`)}</div>
+        <div className="grecycle-marquee-group" aria-hidden="true">{Array.from({length:5},(_,i)=>html`<span key=${i}>GRE Cycle Center <b>•</b></span>`)}</div>
+      </div>
+    </div>
     <${Rates} />
     <section id="how" className="how-section">
   <h2>How It Works</h2>
