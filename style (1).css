@@ -1574,3 +1574,71 @@ body.rate-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#rates .rates-product-card,#rates .rates-inquiry-button{transition:none}}
 
 /* Redeploy trigger: 2026-12-18 */
+
+
+/* Decorative greenery and falling leaves around the Get Free Pickup form */
+#contact .pickup-nature-layer{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+#contact .pickup-plant{
+  position:absolute;bottom:8px;width:150px;height:245px;opacity:.96;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.2));
+  transform-origin:bottom center;
+  animation:pickupPlantSway 5.5s ease-in-out infinite alternate;
+}
+#contact .pickup-plant-left{left:4px}
+#contact .pickup-plant-right{right:4px;transform:scaleX(-1);animation-name:pickupPlantSwayRight}
+#contact .pickup-stem{
+  position:absolute;left:50%;bottom:0;width:5px;height:205px;border-radius:100%;
+  background:linear-gradient(90deg,#245b30,#8acb49 55%,#285d31);
+  transform:rotate(8deg);transform-origin:bottom;
+}
+#contact .pickup-leaf{
+  position:absolute;width:54px;height:27px;border-radius:100% 0 100% 0;
+  background:linear-gradient(135deg,#b8ed55 0%,#4d9c39 48%,#17613a 100%);
+  box-shadow:inset 3px 2px 5px rgba(255,255,255,.25),0 5px 10px rgba(0,0,0,.16);
+}
+#contact .pickup-leaf:after{
+  content:"";position:absolute;left:8%;top:50%;width:84%;height:1px;
+  background:rgba(231,255,187,.65);transform:rotate(-17deg);transform-origin:left;
+}
+#contact .pickup-leaf.leaf-a{left:48px;bottom:48px;transform:rotate(-25deg)}
+#contact .pickup-leaf.leaf-b{left:2px;bottom:88px;transform:rotate(18deg) scaleX(-1)}
+#contact .pickup-leaf.leaf-c{left:53px;bottom:126px;transform:rotate(-30deg)}
+#contact .pickup-leaf.leaf-d{left:0;bottom:164px;transform:rotate(22deg) scaleX(-1)}
+#contact .pickup-leaf.leaf-e{left:57px;bottom:198px;transform:rotate(-28deg) scale(.86)}
+#contact .pickup-falling-leaf{
+  position:absolute;top:-35px;width:17px;height:25px;border-radius:100% 0 100% 0;
+  background:linear-gradient(135deg,#d5fa73,#65ad3d 60%,#287344);
+  box-shadow:0 3px 8px rgba(0,0,0,.18);
+  animation:pickupLeafFall 8s linear infinite;
+}
+#contact .pickup-falling-leaf:after{
+  content:"";position:absolute;left:15%;top:50%;width:75%;height:1px;
+  background:rgba(245,255,218,.7);transform:rotate(-25deg);
+}
+#contact .fall-a{left:18%;animation-delay:-1s;animation-duration:8s}
+#contact .fall-b{left:31%;animation-delay:-5s;animation-duration:10s;transform:scale(.8)}
+#contact .fall-c{left:68%;animation-delay:-3s;animation-duration:9s}
+#contact .fall-d{left:82%;animation-delay:-7s;animation-duration:11s;transform:scale(.72)}
+#contact .fall-e{left:52%;animation-delay:-6s;animation-duration:12s;transform:scale(.9)}
+#contact .fall-f{left:7%;animation-delay:-4s;animation-duration:10s;transform:scale(.7)}
+#contact>h2,#contact>form{z-index:2}
+@keyframes pickupLeafFall{
+  0%{translate:0 -20px;rotate:0deg;opacity:0}
+  10%{opacity:.95}
+  50%{translate:35px 300px;rotate:180deg}
+  100%{translate:-15px 650px;rotate:390deg;opacity:0}
+}
+@keyframes pickupPlantSway{from{rotate:-2deg}to{rotate:3deg}}
+@keyframes pickupPlantSwayRight{from{rotate:2deg}to{rotate:-3deg}}
+@media(max-width:760px){
+  #contact .pickup-plant{width:90px;height:165px;opacity:.72;transform:scale(.72);transform-origin:bottom}
+  #contact .pickup-plant-left{left:-13px}
+  #contact .pickup-plant-right{right:-13px}
+  #contact .pickup-falling-leaf{width:13px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  #contact .pickup-plant,#contact .pickup-falling-leaf{animation:none!important}
+  #contact .pickup-falling-leaf{display:none}
+}
