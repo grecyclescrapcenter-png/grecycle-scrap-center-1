@@ -1843,3 +1843,32 @@ body.rate-modal-open{overflow:hidden}
 }
 #about .about-secondary:hover{background:rgba(255,255,255,.12)}
 #about .about-primary{background:#c5f45a;color:#063f2e}
+
+/* About section: switch the full section to the brand forest-green background */
+#about.about-section{
+  background:#063f2e;
+  color:#f7fff8;
+}
+#about .about-eyebrow{
+  background:rgba(197,244,90,.12);
+  border-color:rgba(197,244,90,.32);
+  color:#d2f66a;
+}
+#about .about-eyebrow i{background:#c5f45a}
+#about h2{color:#f7fff8}
+#about .about-copy p{color:rgba(247,255,248,.78)}
+#about .about-highlight{color:#edf7ef}
+#about .about-highlight span{
+  background:#c5f45a;
+  color:#063f2e;
+}
+#about .about-secondary{
+  color:#f7fff8;
+  border-color:rgba(247,255,248,.55);
+  background:rgba(255,255,255,.06);
+}
+#about .about-secondary:hover{
+  color:#063f2e;
+  background:#c5f45a;
+  border-color:#c5f45a;
+}
