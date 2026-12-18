@@ -1752,3 +1752,9 @@ body.rate-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .hero-word{opacity:1;transform:none;filter:none;animation:none!important}
 }
+
+/* Clear, consistent phone and WhatsApp icons in hero action buttons */
+.hero-actions .hero-action-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#174632}
+.hero-actions .hero-action-icon svg{display:block;width:21px;height:21px;fill:currentColor}
+.hero-whatsapp .hero-action-icon{flex-basis:34px;width:34px;height:34px}
+.hero-whatsapp .hero-action-icon svg{width:20px;height:20px}
