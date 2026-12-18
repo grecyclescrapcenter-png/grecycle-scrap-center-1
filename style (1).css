@@ -1904,3 +1904,34 @@ body.rate-modal-open{overflow:hidden}
   transform:translateY(-3px)!important;
   box-shadow:0 10px 22px rgba(0,0,0,.2)!important;
 }
+
+
+/* Choose Your Area: use the exact primary CTA lime on all Pune + PCMC buttons */
+.areas-directory .areas-location-links a,
+.areas-directory .areas-location-links a:visited,
+.areas-directory .areas-location-button{
+  background:#C5F45A!important;
+  border:1px solid #C5F45A!important;
+  color:#063F2E!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.14)!important;
+}
+.areas-directory .areas-location-links a span,
+.areas-directory .areas-location-button span{
+  color:#063F2E!important;
+}
+.areas-directory .areas-location-links a:hover,
+.areas-directory .areas-location-links a:focus-visible,
+.areas-directory .areas-location-button:hover,
+.areas-directory .areas-location-button:focus-visible{
+  background:#B5E84B!important;
+  border-color:#B5E84B!important;
+  color:#063F2E!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 9px 20px rgba(0,0,0,.2)!important;
+}
+.areas-directory .areas-location-links a:hover span,
+.areas-directory .areas-location-links a:focus-visible span,
+.areas-directory .areas-location-button:hover span,
+.areas-directory .areas-location-button:focus-visible span{
+  color:#063F2E!important;
+}
