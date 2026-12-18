@@ -824,6 +824,11 @@ function App() {
               <p>Great experience! Fast scrap pickup, honest pricing and excellent customer support. Highly recommended.</p>
               <div className="review-customer"><span className="review-avatar avatar-mint">N</span><strong>Nikhil</strong></div>
             </article>
+            <article className="review-card review-small review-reveal">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>Excellent service and a smooth pickup experience. The team was helpful, punctual and offered clear pricing.</p>
+              <div className="review-customer"><span className="review-avatar avatar-blue">R</span><strong>Raj</strong></div>
+            </article>
           </div>
         </div>
         <p className="reviews-disclaimer">Sample testimonials for layout preview. These are not represented as verified Google reviews.</p>
