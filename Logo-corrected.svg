@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="152" viewBox="0 0 512 152" role="img" aria-labelledby="title desc">
+  <title id="title">Grecycle Scrap Center</title>
+  <desc id="desc">Grecycle Scrap Center logo with tree emblem, dark green banner, white and lime lettering.</desc>
+  <image x="0" y="0" width="512" height="152" xlink:href="./Logo.png"/>
+  <rect x="173" y="36" width="290" height="91" rx="3" fill="#003d24"/>
+  <text x="180" y="80" fill="#ffffff" font-family="Arial Black, Montserrat, Arial, sans-serif" font-size="43" font-weight="900" letter-spacing="-1.8">GREcycle</text>
+  <path d="M182 100 H236 M406 100 H462" fill="none" stroke="#b8f32f" stroke-width="3"/>
+  <text x="208" y="122" fill="#c5f45a" font-family="Arial Black, Montserrat, Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="-0.9">SCRAP CENTER</text>
+</svg>
