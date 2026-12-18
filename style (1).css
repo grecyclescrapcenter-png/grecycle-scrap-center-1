@@ -1654,3 +1654,26 @@ body.rate-modal-open{overflow:hidden}
 @media(max-width:640px){
   #contact>form button.btn{width:fit-content;margin:14px auto 0}
 }
+
+
+/* Match Choose Your Area location buttons to the dark-green brand palette */
+.areas-location-links a,
+.areas-location-button{
+  border:1px solid #0b5039!important;
+  background:#063d2e!important;
+  color:#fff!important;
+  box-shadow:0 4px 12px rgba(6,61,46,.12);
+}
+.areas-location-links a span,
+.areas-location-button span{
+  color:#c8f45a!important;
+}
+.areas-location-links a:hover,
+.areas-location-links a:focus-visible,
+.areas-location-button:hover,
+.areas-location-button:focus-visible{
+  border-color:#c8f45a!important;
+  background:#10543b!important;
+  color:#fff!important;
+  box-shadow:0 8px 18px rgba(6,61,46,.2);
+}
