@@ -2528,3 +2528,74 @@ section[id]{
 body{top:0!important}
 @media(max-width:760px){.site-header .site-language-switch{order:3;min-height:38px;padding:0 7px;gap:4px}.site-header .language-toggle{min-width:96px;height:30px}.site-header .language-toggle-thumb{height:24px}.site-header .language-option{height:24px;font-size:.72rem}.site-header .nav-call{order:4}}
 @media(max-width:390px){.site-header .site-language-switch{min-height:35px;padding:0 5px}.site-header .language-toggle{min-width:88px}.site-header .language-option{font-size:.68rem}.site-header .nav-call{padding-left:9px;font-size:.78rem}}
+
+
+/* More engaging introduction for the What We Buy section. */
+#buy .buy-heading-row{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-height:220px;
+  align-items:center;
+  margin:0 0 30px;
+  padding:clamp(26px,4vw,48px) clamp(22px,4vw,48px);
+  border:1px solid rgba(160,206,44,.24);
+  border-radius:30px;
+  background:radial-gradient(circle at 88% 18%,rgba(160,206,44,.19),transparent 30%),linear-gradient(115deg,#102f25 0%,#174635 58%,#1d563d 100%);
+  box-shadow:0 16px 36px rgba(19,57,43,.12);
+}
+#buy .buy-heading-row:after{
+  content:"♻";
+  position:absolute;
+  z-index:-1;
+  right:22%;
+  top:50%;
+  transform:translateY(-50%) rotate(-15deg);
+  color:rgba(255,255,255,.055);
+  font-size:clamp(9rem,17vw,15rem);
+  line-height:1;
+  pointer-events:none;
+}
+#buy .buy-heading-copy{position:relative;z-index:1}
+#buy .buy-heading-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:15px;
+  color:#c9f36b;
+  font-size:.72rem;
+  font-weight:850;
+  letter-spacing:.16em;
+}
+#buy .buy-heading-eyebrow i{
+  width:23px;height:3px;border-radius:5px;background:#a0ce2c;
+}
+#buy .buy-heading-row h2{
+  color:#fff;
+  font-size:clamp(2.15rem,4.1vw,3.8rem);
+  line-height:1.04;
+  letter-spacing:-.045em;
+}
+#buy .buy-heading-row h2 span{color:#d0f477}
+#buy .buy-heading-row h2 b{color:#fff;font-weight:500}
+#buy .buy-heading-copy>p{
+  margin:14px 0 0;
+  color:rgba(255,255,255,.76);
+  font-size:.98rem;
+  letter-spacing:.015em;
+}
+#buy .buy-rates-link{
+  position:relative;z-index:1;
+  padding:8px 9px 8px 21px;
+  background:#d0f477;color:#153f32;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+#buy .buy-rates-link span{background:#153f32;color:#d0f477}
+@media(max-width:680px){
+  #buy .buy-heading-row{min-height:0;padding:28px 22px;border-radius:23px;gap:22px}
+  #buy .buy-heading-row:after{right:-5%;top:20%;font-size:9rem}
+  #buy .buy-heading-eyebrow{font-size:.62rem;letter-spacing:.12em;margin-bottom:12px}
+  #buy .buy-heading-row h2{font-size:clamp(2rem,9vw,2.8rem);line-height:1.06}
+  #buy .buy-heading-copy>p{font-size:.88rem;margin-top:10px}
+  #buy .buy-rates-link{align-self:flex-start}
+}
