@@ -83,7 +83,7 @@ const rates = [
   {
     "name": "Copper",
     "category": "Metal Scrap",
-    "price": "Awaiting confirmation",
+    "price": "₹800",
     "unit": "per kg",
     "icon": "copper"
   },
