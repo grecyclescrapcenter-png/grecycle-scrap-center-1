@@ -731,7 +731,7 @@ function App() {
       </div>
       <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
         <article className="buy-product-card" key=${p.name}>
-          <span className=${"buy-product-image product-image-" + (i + 1)} role="img" aria-label=${p.alt} style=${{backgroundImage:"url(\"" + new URL(p.image, document.querySelector('script[src$=\\\"script.js\\\"]').src).href + "\")"}}></span>
+          <span className=${"buy-product-image product-image-" + (i + 1)} role="img" aria-label=${p.alt} style=${{backgroundImage:"url(" + new URL(p.image, document.baseURI).href + ")"}}></span>
           <div className="buy-product-copy"><h3>${p.name}</h3>${p.note ? html`<p>${p.note}</p>` : null}</div>
           <div className="buy-product-price"><strong>${p.price}</strong><small>${p.unit}</small></div>
         </article>`)}</div>
