@@ -2676,3 +2676,34 @@ body{top:0!important}
   #buy .buy-product-copy{grid-column:2;grid-row:1}
   #buy .buy-product-price{grid-column:1 / -1;grid-row:2}
 }
+
+
+/* Compact featured product cards: reduce overall card size while keeping the same design. */
+#buy .buy-products-grid{gap:14px}
+#buy .buy-product-card{
+  grid-template-columns:88px minmax(0,1fr);
+  column-gap:13px;
+  row-gap:9px;
+  padding:12px;
+  border-radius:18px;
+}
+#buy .buy-product-card:before{height:3px}
+#buy .buy-product-card .product-image{
+  width:88px;height:88px;padding:6px;border-radius:14px;
+}
+#buy .buy-product-copy h3{font-size:.94rem;line-height:1.2}
+#buy .buy-product-copy p{margin-top:5px;font-size:.8rem}
+#buy .buy-product-price{padding:8px 11px;border-radius:11px}
+#buy .buy-product-price strong{font-size:1.02rem}
+#buy .buy-product-price small{font-size:.72rem}
+@media(max-width:680px){
+  #buy .buy-products-grid{gap:10px}
+  #buy .buy-product-card{grid-template-rows:88px auto auto;gap:8px;padding:10px;border-radius:15px}
+  #buy .buy-product-card .product-image{height:88px;padding:6px;border-radius:11px}
+  #buy .buy-product-copy{min-height:38px}
+  #buy .buy-product-copy h3{font-size:.82rem}
+  #buy .buy-product-copy p{font-size:.7rem;margin-top:3px}
+  #buy .buy-product-price{padding:7px 8px}
+  #buy .buy-product-price strong{font-size:.84rem}
+  #buy .buy-product-price small{font-size:.64rem}
+}
