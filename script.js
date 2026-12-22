@@ -829,7 +829,11 @@ function App() {
     </section>
     <section id="buy" className="buy-showcase">
       <div className="buy-heading-row">
-        <h2>Scrap Buyers in Pune: What We Buy<br/>and What We Pay</h2>
+        <div className="buy-heading-copy">
+          <span className="buy-heading-eyebrow"><i aria-hidden="true"></i> PUNE’S TRUSTED SCRAP PARTNER</span>
+          <h2>Scrap Buyers in Pune<br/><span>What We Buy <b>&amp;</b> What We Pay</span></h2>
+          <p>Fair rates. Easy pickup. Responsible recycling.</p>
+        </div>
         <a className="buy-rates-link" href="#rates">See all 42 rates <span aria-hidden="true">↗</span></a>
       </div>
       <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
