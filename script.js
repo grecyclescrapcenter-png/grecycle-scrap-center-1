@@ -856,6 +856,7 @@ function App() {
         <h2 id="about-title">Scrap Collection &amp; Recycling in Pune</h2>
         <p>At Grecycle, we believe that scrap is not waste — it's an opportunity to create a cleaner and more sustainable future.</p>
         <p>We are a trusted scrap collection and recycling service helping households, offices, commercial spaces and industries sell their unwanted scrap conveniently.</p>
+        <p>If you are searching for a scrap dealer near you or a scrap shop in Pune, contact our Pimpri Gaon team with your scrap type, quantity and location. Pickup availability is confirmed before scheduling.</p>
         <p>From old ACs, refrigerators and computers to iron, aluminium, copper, paper, cardboard and other recyclable materials, we make scrap selling simple, transparent and rewarding.</p>
         <p>Our team focuses on convenient doorstep pickup, transparent weighing and fair pricing, ensuring a smooth experience from collection to payment.</p>
         <div className="about-highlights" aria-label="Grecycle service highlights">
