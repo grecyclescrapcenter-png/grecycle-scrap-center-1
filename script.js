@@ -2,6 +2,19 @@ const html = htm.bind(React.createElement);
 const { useState, useEffect } = React;
 const PHONE = "+918855884582";
 const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
+function changeSiteLanguage(event){
+  const language=event.currentTarget.value;
+  const applyLanguage=()=>{
+    const combo=document.querySelector("#google_translate_element select.goog-te-combo");
+    if(!combo)return false;
+    combo.value=language==="en"?"":language;
+    combo.dispatchEvent(new Event("change",{bubbles:true}));
+    return true;
+  };
+  let attempts=0;
+  const timer=setInterval(()=>{attempts++;if(applyLanguage()||attempts>=25)clearInterval(timer);},250);
+}
+
 const rates = [
   {
     "name": "Cloth",
@@ -788,6 +801,8 @@ function App() {
         <a href="#faq">FAQ</a>
         <a href="#contact">Inquiry</a>
       </nav>
+      <label className="site-language-switch" aria-label="Choose website language"><span aria-hidden="true">文</span><select aria-label="Website language" defaultValue="en" onChange=${changeSiteLanguage}><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+      <div id="google_translate_element" className="google-translate-hidden" aria-hidden="true"></div>
       <a className="nav-call" href={"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
     </header>
     <section id="home" className="hero" aria-label="GRecycle Scrap Center introduction">
@@ -1122,3 +1137,14 @@ function App() {
     <div className="float"><a className="btn lime" href=${"tel:" + PHONE}>Call</a><a className="btn" href=${wa("Hello Grecycle")}>WhatsApp</a></div></div>`;
 }
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+window.googleTranslateElementInit=function(){
+  const mount=document.getElementById("google_translate_element");
+  if(!mount){setTimeout(window.googleTranslateElementInit,100);return;}
+  if(mount.dataset.ready)return;
+  mount.dataset.ready="true";
+  new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi",autoDisplay:false},"google_translate_element");
+};
+const translateScript=document.createElement("script");
+translateScript.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+translateScript.async=true;
+document.head.appendChild(translateScript);
