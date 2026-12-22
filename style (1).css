@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap");
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:"Segoe UI",system-ui,sans-serif;color:#1c2321;line-height:1.5;padding-bottom:80px}
 header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:16px;padding:14px 5%;background:rgba(12,59,41,.92);backdrop-filter:blur(10px)}
@@ -2261,4 +2262,236 @@ section[id]{
 @media(prefers-reduced-motion:reduce){
   #about .about-image-wrap{transition:none}
   #about .about-image-wrap:hover{transform:none}
+}
+
+
+/* Premium cinematic hero refresh — scoped to #home only */
+#home.hero{
+  --hero-lime:#A0CE2C;
+  --hero-light:#AED74A;
+  --hero-dark:#0B2118;
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100vw!important;
+  max-width:none!important;
+  min-height:clamp(680px,calc(100svh - 76px),900px)!important;
+  height:auto!important;
+  margin:0 0 0 calc(50% - 50vw)!important;
+  padding:clamp(76px,10vh,120px) clamp(20px,5vw,76px) clamp(142px,17vh,190px)!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  clip-path:none!important;
+  background:#0B2118!important;
+  text-align:center!important;
+}
+#home.hero::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:-10px!important;
+  display:block!important;
+  background:
+    linear-gradient(180deg,rgba(11,33,24,.70) 0%,rgba(11,33,24,.76) 46%,rgba(11,33,24,.92) 100%),
+    linear-gradient(90deg,rgba(11,33,24,.52),rgba(11,33,24,.24) 50%,rgba(11,33,24,.52)),
+    url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg") center 48%/cover no-repeat!important;
+  filter:blur(2px)!important;
+  transform:scale(1.035)!important;
+  animation:grecycleHeroSlowZoom 28s ease-in-out infinite alternate!important;
+  pointer-events:none!important;
+}
+#home.hero::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:0!important;
+  right:0!important;
+  bottom:-1px!important;
+  top:auto!important;
+  height:clamp(92px,13vw,170px)!important;
+  display:block!important;
+  background-color:transparent!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 190' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230B2118'/%3E%3Cstop offset='1' stop-color='%230B2118'/%3E%3C/linearGradient%3E%3Cfilter id='glow' x='-20%25' y='-80%25' width='140%25' height='260%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0 82 C260 135 420 150 650 108 C900 62 1110 34 1320 65 C1440 82 1535 100 1600 88 L1600 190 L0 190Z' fill='url(%23g)'/%3E%3Cpath d='M0 82 C260 135 420 150 650 108 C900 62 1110 34 1320 65 C1440 82 1535 100 1600 88' fill='none' stroke='%23A0CE2C' stroke-width='3' opacity='.38' filter='url(%23glow)'/%3E%3Cpath d='M0 82 C260 135 420 150 650 108 C900 62 1110 34 1320 65 C1440 82 1535 100 1600 88' fill='none' stroke='%23A0CE2C' stroke-width='2.2'/%3E%3C/svg%3E")!important;
+  background-size:100% 100%!important;
+  background-position:center bottom!important;
+  background-repeat:no-repeat!important;
+  pointer-events:none!important;
+}
+#home.hero .hero-backdrop,
+#home.hero .hero-ambient,
+#home.hero .hero-particles{display:none!important}
+#home.hero .hero-copy{
+  position:relative!important;
+  z-index:3!important;
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,1080px)!important;
+  max-width:1080px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  transform:none!important;
+}
+#home.hero .hero-eyebrow{
+  align-self:center!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  padding:10px 17px!important;
+  border:1px solid rgba(174,215,74,.58)!important;
+  border-radius:999px!important;
+  background:rgba(11,33,24,.62)!important;
+  color:#fff!important;
+  font-family:"Poppins",sans-serif!important;
+  font-size:.78rem!important;
+  font-weight:600!important;
+  letter-spacing:.11em!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(10px)!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  animation:grecycleHeroFade .8s .12s both!important;
+}
+#home.hero .status-dot{background:#A0CE2C!important;box-shadow:0 0 0 5px rgba(160,206,44,.13),0 0 18px rgba(160,206,44,.65)!important}
+#home.hero h1{
+  width:100%!important;
+  max-width:1050px!important;
+  margin:27px auto 20px!important;
+  color:#fff!important;
+  font-family:"Poppins",sans-serif!important;
+  font-size:clamp(2.8rem,6.1vw,5.65rem)!important;
+  font-weight:800!important;
+  line-height:1.08!important;
+  letter-spacing:-.045em!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+  text-shadow:0 4px 28px rgba(0,0,0,.42)!important;
+  animation:grecycleHeroRise .9s .22s both!important;
+}
+#home.hero .hero-word{display:inline-block!important;opacity:1!important;transform:none!important;animation:none!important}
+#home.hero .hero-word-trusted,
+#home.hero .hero-word:nth-of-type(4){color:#A0CE2C!important}
+#home.hero .hero-copy>p{
+  width:100%!important;
+  max-width:850px!important;
+  margin:0 auto!important;
+  color:rgba(255,255,255,.91)!important;
+  font-family:"Poppins",sans-serif!important;
+  font-size:clamp(1rem,1.35vw,1.16rem)!important;
+  font-weight:500!important;
+  line-height:1.75!important;
+  text-align:center!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.42)!important;
+  animation:grecycleHeroFade .9s .48s both!important;
+}
+#home.hero .hero-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:wrap!important;
+  gap:15px!important;
+  width:100%!important;
+  margin:30px auto 0!important;
+  animation:grecycleHeroRise .85s .62s both!important;
+}
+#home.hero .hero-call,
+#home.hero .hero-whatsapp{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  min-height:62px!important;
+  width:auto!important;
+  padding:8px 23px 8px 25px!important;
+  border-radius:999px!important;
+  font-family:"Poppins",sans-serif!important;
+  font-size:.96rem!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  text-decoration:none!important;
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease,border-color .28s ease!important;
+}
+#home.hero .hero-call{
+  border:1px solid #A0CE2C!important;
+  background:#A0CE2C!important;
+  color:#0B2118!important;
+  box-shadow:0 10px 28px rgba(160,206,44,.22)!important;
+}
+#home.hero .hero-whatsapp{
+  border:1px solid rgba(255,255,255,.78)!important;
+  background:rgba(11,33,24,.42)!important;
+  color:#fff!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+}
+#home.hero .hero-action-icon{
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  color:#0B2118!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.14)!important;
+}
+#home.hero .hero-action-icon svg{width:20px!important;height:20px!important;fill:currentColor!important}
+#home.hero .hero-whatsapp .hero-action-icon{flex-basis:40px!important;width:40px!important;height:40px!important}
+#home.hero .hero-call:hover,
+#home.hero .hero-whatsapp:hover{
+  transform:translateY(-4px)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.28),0 0 22px rgba(160,206,44,.17)!important;
+}
+#home.hero .hero-whatsapp:hover{border-color:#AED74A!important;background:rgba(11,33,24,.78)!important}
+#home.hero .hero-trust{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  width:100%!important;
+  margin:26px auto 0!important;
+  color:rgba(255,255,255,.94)!important;
+  font-family:"Poppins",sans-serif!important;
+  font-size:.88rem!important;
+  font-weight:500!important;
+  line-height:1.55!important;
+  text-align:center!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.45)!important;
+  animation:grecycleHeroFade .9s .82s both!important;
+}
+#home.hero .trust-stars{color:#AED74A!important;letter-spacing:.16em!important;text-shadow:0 0 15px rgba(174,215,74,.36)!important}
+@keyframes grecycleHeroFade{from{opacity:0}to{opacity:1}}
+@keyframes grecycleHeroRise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes grecycleHeroSlowZoom{from{transform:scale(1.035)}to{transform:scale(1.075)}}
+@media(max-width:760px){
+  #home.hero{min-height:calc(100svh - 68px)!important;padding:62px 20px 132px!important}
+  #home.hero h1{font-size:clamp(2.35rem,9.5vw,3.8rem)!important;line-height:1.1!important;margin:23px auto 17px!important;letter-spacing:-.035em!important}
+  #home.hero .hero-copy>p{max-width:620px!important;font-size:.96rem!important;line-height:1.65!important}
+  #home.hero .hero-actions{width:min(100%,430px)!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;margin-top:24px!important}
+  #home.hero .hero-call,#home.hero .hero-whatsapp{width:100%!important;min-height:58px!important}
+  #home.hero .hero-trust{max-width:560px!important;flex-direction:column!important;gap:6px!important;margin-top:22px!important;font-size:.8rem!important}
+  #home.hero::after{height:96px!important}
+}
+@media(max-width:390px){
+  #home.hero{padding-left:17px!important;padding-right:17px!important;padding-bottom:120px!important}
+  #home.hero .hero-eyebrow{font-size:.68rem!important;letter-spacing:.07em!important}
+  #home.hero h1{font-size:clamp(2.05rem,9vw,2.55rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #home.hero::before,#home.hero .hero-eyebrow,#home.hero h1,#home.hero .hero-copy>p,#home.hero .hero-actions,#home.hero .hero-trust{animation:none!important}
+  #home.hero .hero-call,#home.hero .hero-whatsapp{transition:none!important}
 }
