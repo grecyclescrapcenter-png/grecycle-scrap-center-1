@@ -2104,19 +2104,23 @@ section[id]{
   background:#263b31!important;
 }
 .hero::before{
-  inset:0!important;
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:-6px!important;
   background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
-  transform:none!important;
+  transform:scale(1.01)!important;
+  transform-origin:center!important;
   animation:none!important;
-  filter:none!important;
+  filter:blur(4px)!important;
   opacity:1!important;
 }
 .hero::after{
   inset:0!important;
-  background:rgba(5,24,18,.22)!important;
+  background:rgba(5,24,18,.24)!important;
   opacity:1!important;
   filter:none!important;
   backdrop-filter:none!important;
