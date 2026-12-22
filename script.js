@@ -388,7 +388,7 @@ function AreaDetail({area}) {
   useEffect(()=>{
     document.title="Scrap Pickup Enquiries in "+area.name+" | GRecycle Scrap Center";
     const meta=document.querySelector('meta[name="description"]'); if(meta)meta.content="Ask GRecycle Scrap Center about scrap pickup availability in "+area.name+". Share your exact address, scrap type and quantity for a collection check.";
-    const canonical=document.querySelector('link[rel="canonical"]'); if(canonical)canonical.href=window.location.href;
+    const canonical=document.querySelector('link[rel="canonical"]'); if(canonical)canonical.href=window.location.origin+window.location.pathname;
     let robots=document.querySelector('meta[name="robots"]');
     if(!robots){robots=document.createElement("meta");robots.name="robots";document.head.appendChild(robots);}
     robots.content="noindex,follow";
@@ -1098,7 +1098,7 @@ function App() {
         </div>
       </div>
     </div>
-    <footer className="grecycle-contact-footer" id="contact">
+    <footer className="grecycle-contact-footer" id="contact-details">
       <div className="grecycle-contact-shell">
         <div className="grecycle-contact-info">
           
