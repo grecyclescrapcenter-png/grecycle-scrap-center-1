@@ -306,7 +306,7 @@ const featuredProducts = [
   {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer CPU scrap",image:"desktop_cpu.png"},
   {name:"Newspaper",note:"",price:"₹14",unit:"per kg",alt:"Stack of old newspapers for recycling",image:"newspaper_bundle.png"},
   {name:"Iron scrap",note:"Lokhand, MS",price:"₹26 to ₹30",unit:"per kg",alt:"Iron scrap metal pieces",image:"iron_scrap.png"},
-  {name:"Copper scrap",note:"Tamba",price:"Awaiting confirmation",unit:"per kg",alt:"Copper pipe and metal offcuts scrap",image:"copper_scrap.png"},
+  {name:"Copper scrap",note:"Tamba",price:"₹800",unit:"per kg",alt:"Copper pipe and metal offcuts scrap",image:"copper_scrap.png"},
   {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Used inverter battery scrap",image:"battery_scrap.png"},
   {name:"Cardboard and cartons",note:"Puttha",price:"₹10",unit:"per kg",alt:"Flattened cardboard sheets and cartons for recycling",image:"cardboard_cartons.png"}
 ];
@@ -370,7 +370,7 @@ function AreasSection() {
   const groupLinks=items=>items.map(item=>html`<button type="button" className="areas-location-button" key=${item.slug} onClick=${()=>openEnquiry(item)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></button>`);
   return html`<section id="areas" className="areas-section" aria-labelledby="areas-title"><div className="areas-shell">
     <div className="areas-kicker"><span></span> LOCAL SCRAP COLLECTION • PUNE &amp; PCMC</div>
-    <div className="areas-heading-row"><div><h2 id="areas-title">Areas We Cover</h2><p>We provide reliable scrap collection services for homes, offices, shops and industries across our service areas.</p></div><span className="areas-heading-mark" aria-hidden="true">⌖</span></div>
+    <div className="areas-heading-row"><div><h2 id="areas-title">Areas We Cover</h2><p>Based near Pimpri Gaon, we review scrap pickup requests from Pune and PCMC. Collection is confirmed only after checking the exact address, material and quantity.</p><p className="areas-locality-note"><strong>Localities to ask about:</strong> Hinjewadi, Wakad, Baner, Aundh, Balewadi, Pashan, Pimpri, Chinchwad, Bhosari, Akurdi, Nigdi, Moshi, Kharadi, Hadapsar, Viman Nagar, Wagholi, Mundhwa, Yerwada, Shivajinagar, Kothrud, Deccan, Swargate, Camp and Karve Nagar. Please contact us to confirm availability; this list is not a guarantee of pickup in every location.</p></div><span className="areas-heading-mark" aria-hidden="true">⌖</span></div>
     <div className="areas-feature-grid"><div className="areas-map-column"><${AreaMap} location=${selected}/><p className="areas-map-help">Select a locality to preview its map location, or tap a location below to open its pickup enquiry.</p></div>
     <div className="areas-info-column">
       <article className="areas-info-card"><span className="areas-info-icon">⌂</span><div><h3>Visit Our Shop</h3><p>${AREA_SHOP_ADDRESS}</p><small>Operating hours: 8:00 AM – 10:00 PM.</small><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Near+Pawaneshwar+Mandir+Pimpri+Gaon+Pimpri+Colony+Pune">Get Google Maps directions ↗</a></div></article>
@@ -386,9 +386,12 @@ function AreasSection() {
 function AreaDetail({area}) {
   const nearby=AREA_LOCATIONS.filter(x=>x.slug!==area.slug&&x.region===area.region).slice(0,6);
   useEffect(()=>{
-    document.title="Scrap Pickup in "+area.name+" | Gre Cycle Scrap Center";
-    const meta=document.querySelector('meta[name="description"]'); if(meta)meta.content="Arrange household, office, commercial and bulk scrap pickup in "+area.name+", Pune and PCMC with Gre Cycle Scrap Center. Contact us to confirm collection availability.";
+    document.title="Scrap Pickup Enquiries in "+area.name+" | GRecycle Scrap Center";
+    const meta=document.querySelector('meta[name="description"]'); if(meta)meta.content="Ask GRecycle Scrap Center about scrap pickup availability in "+area.name+". Share your exact address, scrap type and quantity for a collection check.";
     const canonical=document.querySelector('link[rel="canonical"]'); if(canonical)canonical.href=window.location.href;
+    let robots=document.querySelector('meta[name="robots"]');
+    if(!robots){robots=document.createElement("meta");robots.name="robots";document.head.appendChild(robots);}
+    robots.content="noindex,follow";
     window.scrollTo(0,0);
   },[area.slug]);
   return html`<main className="area-detail-page">
@@ -405,8 +408,8 @@ function AreaDetail({area}) {
   </main>`;
 }
 const faqs = [
-  ["Which areas in Pune and Pimpri-Chinchwad do you cover?","We provide scrap collection services across Pimpri Gaon, Pimpri Colony, Chinchwad, Bhosari, Akurdi, Nigdi, Rahatani, Pimple Saudagar, Wakad, Thergaon, Kalewadi, Ravet, Punawale, Tathawade, Hinjewadi, Baner, Aundh and nearby areas. Pickup availability can be confirmed for your address."],
-  ["What types of scrap do you collect?","We collect iron, aluminium, copper, brass, newspaper, cardboard, old computers, laptops, electronic waste, batteries, AC units, appliances, office furniture and industrial scrap."],
+  ["Which areas in Pune and Pimpri-Chinchwad can I ask about?","You can contact us to check pickup availability in Hinjewadi, Wakad, Baner, Aundh, Balewadi, Pashan, Pimpri, Chinchwad, Bhosari, Akurdi, Nigdi, Moshi, Kharadi, Hadapsar, Viman Nagar, Wagholi, Mundhwa, Yerwada, Shivajinagar, Kothrud, Deccan, Swargate, Camp and Karve Nagar. Collection is confirmed only after we check your exact address, material and quantity."],
+  ["What types of scrap do you collect?","We buy iron, steel, copper, aluminium, brass, plastic, paper, cardboard, selected appliances, computers, batteries and e-waste. Ask us to confirm acceptance for unusual or specialised items."],
   ["Do you provide free scrap pickup in Pune?","Contact our team with your scrap details and pickup address. We will confirm collection availability and any applicable pickup conditions."],
   ["Do you collect scrap from offices, factories and commercial establishments?","Yes, we handle office clearances, factory scrap, industrial metal, machinery parts, shop fixtures and bulk commercial scrap enquiries."],
   ["How is the scrap price calculated?","Scrap valuation depends on the material type, quality, weight and prevailing market rates. Contact us for a quotation."],
@@ -496,8 +499,8 @@ function Rates() {
   };
   return React.createElement("section",{id:"rates",className:"rates-catalogue"},
     React.createElement("div",{className:"rates-catalogue-heading"},
-      React.createElement("span",{className:"rates-eyebrow"},"GRE CYCLE SCRAP CENTER • LIVE BUYING CATALOGUE"),
-      React.createElement("h2",null,"Scrap Rates & Products"),
+      React.createElement("span",{className:"rates-eyebrow"},"GRE CYCLE SCRAP CENTER • SCRAP BUYING RATES"),
+      React.createElement("h2",null,"Scrap Rates in Pune & Products"),
       React.createElement("p",null,"Explore our scrap buying rates and request your best pickup price directly on WhatsApp.")),
     React.createElement("label",{className:"rates-search-wrap"},
       React.createElement("span",{"aria-hidden":"true"},"⌕"),
@@ -514,7 +517,7 @@ function Rates() {
     visible.length>10&&!expanded?React.createElement("div",{className:"rates-view-more-wrap"},React.createElement("button",{type:"button",className:"rates-view-more-button",onClick:()=>setExpanded(true)},"View More Products")):null,
     visible.length===0?React.createElement("p",{className:"rates-empty"},"No products match your search. Try another item name."):null,
     React.createElement("div",{className:"rates-contact-actions"},React.createElement("a",{href:"tel:+918855884582",className:"rates-call-button"},"Call for Pickup"),React.createElement("a",{href:"https://wa.me/918855884582?text=Hello%20Grecycle%2C%20I%20want%20to%20sell%20scrap",target:"_blank",rel:"noopener noreferrer",className:"rates-whatsapp-button"},"WhatsApp Enquiry ↗")),
-    React.createElement("p",{className:"rates-disclaimer"},"Displayed rates are indicative buying rates and may vary with material quality, condition, quantity and market movement. Final pricing is confirmed after assessment. Copper pricing will be displayed once confirmed."),
+    React.createElement("p",{className:"rates-disclaimer"},"Displayed rates are indicative buying rates and may vary with material quality, condition, quantity and market movement. Final pricing is confirmed after assessment. Rates are indicative and final prices are confirmed after material assessment."),
     selected?React.createElement("div",{className:"rate-modal-backdrop",onMouseDown:e=>{if(e.target===e.currentTarget)close();}},
       React.createElement("section",{className:"rate-inquiry-modal",role:"dialog","aria-modal":"true","aria-labelledby":"rate-modal-title"},
         React.createElement("button",{type:"button",className:"rate-modal-close","aria-label":"Close inquiry form",onClick:close},"×"),
@@ -591,7 +594,7 @@ function Form() {
       <div className="pickup-plant pickup-plant-right"><i className="pickup-stem"></i><i className="pickup-leaf leaf-a"></i><i className="pickup-leaf leaf-b"></i><i className="pickup-leaf leaf-c"></i><i className="pickup-leaf leaf-d"></i><i className="pickup-leaf leaf-e"></i></div>
       <i className="pickup-falling-leaf fall-a"></i><i className="pickup-falling-leaf fall-b"></i><i className="pickup-falling-leaf fall-c"></i><i className="pickup-falling-leaf fall-d"></i><i className="pickup-falling-leaf fall-e"></i><i className="pickup-falling-leaf fall-f"></i>
     </div>
-    <h2>Get Free Pickup</h2><form onSubmit=${send} noValidate>
+    <h2>Request Scrap Pickup in Pune</h2><form onSubmit=${send} noValidate>
     <label className="enquiry-form-label">Your Name<input name="Name" placeholder="Enter your name" aria-label="Your Name" autoComplete="name" required /></label>
     <label className="enquiry-form-label">Phone Number<input name="Phone" type="tel" inputMode="tel" placeholder="Enter your phone number" aria-label="Phone Number" autoComplete="tel" required /></label>
     <div className="enquiry-product-field">
@@ -618,7 +621,7 @@ function FAQSection() {
     <div className="faq-inner">
       <div className="faq-heading">
         <span className="faq-eyebrow">GRE CYCLE SCRAP CENTER</span>
-        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h2 id="faq-title">Scrap Pickup in Pune: Frequently Asked Questions</h2>
         <p>Everything you need to know about scrap collection in Pune and Pimpri-Chinchwad.</p>
       </div>
       <div className="faq-list">
@@ -790,8 +793,8 @@ function App() {
       <div className="hero-backdrop" aria-hidden="true"></div><div className="hero-ambient" aria-hidden="true"></div><div className="hero-particles" aria-hidden="true"></div>
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="status-dot"></span> FREE DOORSTEP SCRAP PICKUP</div>
-        <h1><span className="hero-word">Your</span> <span className="hero-word hero-word-trusted">trusted</span> <span className="hero-word">scrap</span> <span className="hero-word">dealer</span> <span className="hero-word">for</span> <span className="hero-word">all</span> <span className="hero-word">of</span> <span className="hero-word">Pune</span> <span className="hero-word">and</span> <span className="hero-word">PCMC</span></h1>
-        <p>We buy scrap from homes, offices and businesses — from old ACs and computers to metal, paper and appliances. Tell us what you have, and our team will arrange a convenient pickup.</p>
+        <h1><span className="hero-word">Scrap</span> <span className="hero-word hero-word-trusted">Dealer</span> <span className="hero-word">in</span> <span className="hero-word">Pune</span> <span className="hero-word">&amp;</span> <span className="hero-word">Pimpri-Chinchwad</span></h1>
+        <p>Sell iron, copper, aluminium, steel, paper, plastic, appliances and e-waste to GRecycle Scrap Center. We review household, office and business scrap pickup requests across Pune; availability is confirmed for your exact address, material and quantity.</p>
         <div className="hero-actions">
           <a className="hero-call" href=${"tel:" + PHONE}>Call for Free Pickup <span className="hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"/></svg></span></a>
           <a className="hero-whatsapp" href="https://wa.me/918855884582?text=Hello%20Grecycle%2C%20I%20want%20to%20sell%20scrap">WhatsApp Us <span className="hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.52 3.48A11.83 11.83 0 0012.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.31-1.65a11.9 11.9 0 005.67 1.44h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 00-3.47-8.43zM12.1 21.77a9.9 9.9 0 01-5.05-1.39l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 01-1.52-5.23c0-5.47 4.45-9.92 9.93-9.92a9.86 9.86 0 017.02 2.91 9.86 9.86 0 012.9 7.02c0 5.48-4.45 9.93-9.93 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg></span></a>
@@ -801,8 +804,8 @@ function App() {
     </section>
     <section id="buy" className="buy-showcase">
       <div className="buy-heading-row">
-        <h2>Scrap we buy<br/>and what we pay</h2>
-        <a className="buy-rates-link" href="#rates">See all 48 rates <span aria-hidden="true">↗</span></a>
+        <h2>Scrap Buyers in Pune: What We Buy<br/>and What We Pay</h2>
+        <a className="buy-rates-link" href="#rates">See all 42 rates <span aria-hidden="true">↗</span></a>
       </div>
       <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
         <article className="buy-product-card" key=${p.name}>
@@ -832,7 +835,7 @@ function App() {
     </div>
     <${Rates} />
     <section id="how" className="how-section">
-  <h2>How It Works</h2>
+  <h2>How Scrap Pickup Works in Pune</h2>
   <div className="how-layout">
     <div className="how-steps">
       ${["Contact Grecycle","Share Scrap Details","Schedule Free Pickup","Transparent Weighing","Get Paid"].map((s, i) => html`
@@ -849,13 +852,13 @@ function App() {
     <section id="about" className="about-section" aria-labelledby="about-title">
       <div className="about-copy about-reveal">
         <span className="about-eyebrow"><i aria-hidden="true"></i> ABOUT GRE CYCLE</span>
-        <h2 id="about-title">Your Trusted Scrap Recycling Partner</h2>
+        <h2 id="about-title">Scrap Collection &amp; Recycling in Pune</h2>
         <p>At Grecycle, we believe that scrap is not waste — it's an opportunity to create a cleaner and more sustainable future.</p>
         <p>We are a trusted scrap collection and recycling service helping households, offices, commercial spaces and industries sell their unwanted scrap conveniently.</p>
         <p>From old ACs, refrigerators and computers to iron, aluminium, copper, paper, cardboard and other recyclable materials, we make scrap selling simple, transparent and rewarding.</p>
         <p>Our team focuses on convenient doorstep pickup, transparent weighing and fair pricing, ensuring a smooth experience from collection to payment.</p>
         <div className="about-highlights" aria-label="Grecycle service highlights">
-          <div className="about-highlight" key="0"><span aria-hidden="true">✓</span>78+ Types of Scrap Accepted</div><div className="about-highlight" key="1"><span aria-hidden="true">✓</span>Free Doorstep Scrap Pickup</div><div className="about-highlight" key="2"><span aria-hidden="true">✓</span>Transparent Weighing</div><div className="about-highlight" key="3"><span aria-hidden="true">✓</span>Fair and Competitive Scrap Rates</div><div className="about-highlight" key="4"><span aria-hidden="true">✓</span>Fast Cash or UPI Payments</div><div className="about-highlight" key="5"><span aria-hidden="true">✓</span>Residential, Commercial and Industrial Collection</div>
+          <div className="about-highlight" key="0"><span aria-hidden="true">✓</span>A Wide Range of Scrap Materials</div><div className="about-highlight" key="1"><span aria-hidden="true">✓</span>Free Doorstep Scrap Pickup</div><div className="about-highlight" key="2"><span aria-hidden="true">✓</span>Transparent Weighing</div><div className="about-highlight" key="3"><span aria-hidden="true">✓</span>Fair and Competitive Scrap Rates</div><div className="about-highlight" key="4"><span aria-hidden="true">✓</span>Fast Cash or UPI Payments</div><div className="about-highlight" key="5"><span aria-hidden="true">✓</span>Residential, Commercial and Industrial Collection</div>
         </div>
         <div className="about-actions">
           <a className="about-primary" href="#how">Know More About Us <span aria-hidden="true">↗</span></a>
