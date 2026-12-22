@@ -270,15 +270,15 @@ const rates = [
 ];
 const items = ["Iron","Aluminium","Copper","Brass","Steel","Newspaper","Books","Cardboard","Plastic","E-Waste","Computers","Batteries","AC","Refrigerators","Wire and Cable"];
 const featuredProducts = [
-  {name:"Split or window AC",note:"1, 1.5 or 2 ton",price:"₹2,800 to ₹7,000",unit:"per piece",alt:"Scrap window and split air conditioner"},
-  {name:"Fridge, single door",note:"",price:"₹500 to ₹700",unit:"per piece",alt:"Single door refrigerator scrap"},
-  {name:"Laptop",note:"",price:"₹550",unit:"per piece",alt:"Laptop computer scrap"},
-  {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer CPU scrap"},
-  {name:"Newspaper",note:"",price:"₹14",unit:"per kg",alt:"Stack of old newspapers for recycling"},
-  {name:"Iron scrap",note:"Lokhand, MS",price:"₹26 to ₹30",unit:"per kg",alt:"Iron scrap metal pieces"},
-  {name:"Copper scrap",note:"Tamba",price:"₹800 to ₹1,000",unit:"per kg",alt:"Copper pipe and metal offcuts scrap"},
-  {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Used inverter battery scrap"},
-  {name:"Cardboard and cartons",note:"Puttha",price:"₹10",unit:"per kg",alt:"Flattened cardboard sheets and cartons for recycling"}
+  {name:"Split or window AC",note:"1, 1.5 or 2 ton",price:"₹2,800 to ₹7,000",unit:"per piece",alt:"Scrap window and split air conditioner",image:"window_ac.png"},
+  {name:"Fridge, single door",note:"",price:"₹500 to ₹700",unit:"per piece",alt:"Single door refrigerator scrap",image:"single_door_fridge.png"},
+  {name:"Laptop",note:"",price:"₹550",unit:"per piece",alt:"Laptop computer scrap",image:"laptop.png"},
+  {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer CPU scrap",image:"desktop_cpu.png"},
+  {name:"Newspaper",note:"",price:"₹14",unit:"per kg",alt:"Stack of old newspapers for recycling",image:"newspaper_bundle.png"},
+  {name:"Iron scrap",note:"Lokhand, MS",price:"₹26 to ₹30",unit:"per kg",alt:"Iron scrap metal pieces",image:"iron_scrap.png"},
+  {name:"Copper scrap",note:"Tamba",price:"₹800 to ₹1,000",unit:"per kg",alt:"Copper pipe and metal offcuts scrap",image:"copper_scrap.png"},
+  {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Used inverter battery scrap",image:"battery_scrap.png"},
+  {name:"Cardboard and cartons",note:"Puttha",price:"₹10",unit:"per kg",alt:"Flattened cardboard sheets and cartons for recycling",image:"cardboard_cartons.png"}
 ];
 const AREA_LOCATIONS = [{"name":"Vishrantwadi","slug":"vishrantwadi","region":"Pune"},{"name":"Yerawada","slug":"yerawada","region":"Pune"},{"name":"Viman Nagar","slug":"viman-nagar","region":"Pune"},{"name":"Lohegaon","slug":"lohegaon","region":"Pune"},{"name":"Kharadi","slug":"kharadi","region":"Pune"},{"name":"Wagholi","slug":"wagholi","region":"Pune"},{"name":"Shivajinagar","slug":"shivajinagar","region":"Pune"},{"name":"Deccan","slug":"deccan","region":"Pune"},{"name":"Swargate","slug":"swargate","region":"Pune"},{"name":"Hadapsar","slug":"hadapsar","region":"Pune"},{"name":"Koregaon Park","slug":"koregaon-park","region":"Pune"},{"name":"Kondhwa","slug":"kondhwa","region":"Pune"},{"name":"Katraj","slug":"katraj","region":"Pune"},{"name":"Aundh","slug":"aundh","region":"Pune"},{"name":"Baner","slug":"baner","region":"Pune"},{"name":"Balewadi","slug":"balewadi","region":"Pune"},{"name":"Manjewadi","slug":"manjewadi","region":"Pune"},{"name":"Kothrud","slug":"kothrud","region":"Pune"},{"name":"Rahatani","slug":"rahatani","region":"PCMC"},{"name":"Pimple Saudagar","slug":"pimple-saudagar","region":"PCMC"},{"name":"Wakad","slug":"wakad","region":"PCMC"},{"name":"Pimple Gurav","slug":"pimple-gurav","region":"PCMC"},{"name":"Pimple Nilakh","slug":"pimple-nilakh","region":"PCMC"},{"name":"Kalewadi","slug":"kalewadi","region":"PCMC"},{"name":"Thergaon","slug":"thergaon","region":"PCMC"},{"name":"Bhosari","slug":"bhosari","region":"PCMC"},{"name":"Tathawade","slug":"tathawade","region":"PCMC"},{"name":"Punawale","slug":"punawale","region":"PCMC"},{"name":"Chinchwad","slug":"chinchwad","region":"PCMC"},{"name":"Pimpri","slug":"pimpri","region":"PCMC"},{"name":"Nigdi","slug":"nigdi","region":"PCMC"},{"name":"Ravet","slug":"ravet","region":"PCMC"},{"name":"Akurdi","slug":"akurdi","region":"PCMC"},{"name":"Moshi","slug":"moshi","region":"PCMC"},{"name":"Dighi","slug":"dighi","region":"PCMC"},{"name":"Kasarwadi","slug":"kasarwadi","region":"PCMC"},{"name":"Sangvi","slug":"sangvi","region":"PCMC"},{"name":"Dapodi","slug":"dapodi","region":"PCMC"},{"name":"Talawade","slug":"talawade","region":"PCMC"},{"name":"Nehru Nagar","slug":"nehru-nagar","region":"PCMC"}];
 
@@ -731,7 +731,7 @@ function App() {
       </div>
       <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
         <article className="buy-product-card" key=${p.name}>
-          <span className=${"buy-product-image product-image-" + (i + 1)} role="img" aria-label=${p.alt}></span>
+          <span className=${"buy-product-image product-image-" + (i + 1)} role="img" aria-label=${p.alt} style=${{backgroundImage:"url(\"" + new URL(p.image, document.querySelector('script[src$=\\\"script.js\\\"]').src).href + "\")"}}></span>
           <div className="buy-product-copy"><h3>${p.name}</h3>${p.note ? html`<p>${p.note}</p>` : null}</div>
           <div className="buy-product-price"><strong>${p.price}</strong><small>${p.unit}</small></div>
         </article>`)}</div>
