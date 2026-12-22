@@ -319,7 +319,7 @@ const AREA_SHOP_ADDRESS = "Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, 
 const AREA_SERVICES = ["Household scrap collection","Office scrap clearance","Commercial scrap collection","Industrial and bulk scrap collection","Iron and metal scrap","Aluminium scrap","Copper scrap","E-waste collection","Old computers and laptops","ACs and electronic appliances","Furniture and bulky scrap","Shop and restaurant scrap"];
 const AREA_MATERIALS = ["Iron and steel","Aluminium","Copper","Brass","Newspapers and books","Cardboard","Plastic","E-waste","Computers and laptops","Batteries","Wires and cables","ACs and refrigerators"];
 const areaUrl = slug => SITE_BASE + "areas/" + slug + "/";
-const areaWa = name => wa("Hello Gre Cycle Scrap Center, I would like to arrange a scrap pickup in " + name + ". Please confirm pickup availability and timing.");
+const areaWa = name => wa("Hello GRecycle Scrap Center, I would like to arrange a scrap pickup in " + name + ". Please confirm pickup availability and timing.");
 function AreaMap({location}) {
   useEffect(() => {
     let map, cancelled = false;
@@ -340,7 +340,7 @@ function AreaMap({location}) {
         map = window.L.map(box,{scrollWheelZoom:false}).setView(hub || selected || fallback,12);
         window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
         const markers = window.L.featureGroup().addTo(map);
-        if (hub) window.L.marker(hub).addTo(markers).bindPopup("<strong>Gre Cycle Scrap Center</strong><br>Shop / pickup hub");
+        if (hub) window.L.marker(hub).addTo(markers).bindPopup("<strong>GRecycle Scrap Center</strong><br>Shop / pickup hub");
         if (selected && location) window.L.marker(selected).addTo(markers).bindPopup("<strong>" + location.name + "</strong><br><span>Ask us to confirm pickup availability</span>").openPopup();
         if (hub && selected) map.fitBounds(markers.getBounds().pad(.25)); else if (hub || selected) map.setView(hub || selected,13);
         setTimeout(()=>{if(map)map.invalidateSize()},150);
@@ -350,7 +350,7 @@ function AreaMap({location}) {
     })();
     return ()=>{cancelled=true;if(map)map.remove()};
   },[location && location.slug]);
-  return html`<div className="area-map-frame"><div id="grecycle-areas-map" className="area-map-canvas" role="img" aria-label=${location ? "Map showing shop and " + location.name : "Map showing Gre Cycle Scrap Center shop"}></div><div className="area-map-caption"><span className="area-map-dot"></span>${location ? "Shop hub and " + location.name : "Gre Cycle Scrap Center pickup hub"}</div></div>`;
+  return html`<div className="area-map-frame"><div id="grecycle-areas-map" className="area-map-canvas" role="img" aria-label=${location ? "Map showing shop and " + location.name : "Map showing GRecycle Scrap Center shop"}></div><div className="area-map-caption"><span className="area-map-dot"></span>${location ? "Shop hub and " + location.name : "GRecycle Scrap Center pickup hub"}</div></div>`;
 }
 function AreasSection() {
   const [selected,setSelected]=useState(null);
@@ -365,7 +365,7 @@ function AreasSection() {
     const fields=["Full Name","Phone Number","Selected City / Area","Scrap Material","Approximate Quantity","Pickup Address","Additional Message"];
     const keys=["name","phone","city","material","quantity","address","message"];
     const lines=fields.map((label,i)=>label+": "+(data.get(keys[i])||"Not provided"));
-    const message="Hello Gre Cycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\n");
+    const message="Hello GRecycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\n");
     window.open(wa(message),"_blank","noopener,noreferrer");
   };
   const groupLinks=items=>items.map(item=>html`<button type="button" className="areas-location-button" key=${item.slug} onClick=${()=>openEnquiry(item)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></button>`);
@@ -375,8 +375,8 @@ function AreasSection() {
     <div className="areas-feature-grid"><div className="areas-map-column"><${AreaMap} location=${selected}/><p className="areas-map-help">Select a locality to preview its map location, or tap a location below to open its pickup enquiry.</p></div>
     <div className="areas-info-column">
       <article className="areas-info-card"><span className="areas-info-icon">⌂</span><div><h3>Visit Our Shop</h3><p>${AREA_SHOP_ADDRESS}</p><small>Operating hours: 8:00 AM – 10:00 PM.</small><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Near+Pawaneshwar+Mandir+Pimpri+Gaon+Pimpri+Colony+Pune">Get Google Maps directions ↗</a></div></article>
-      <article className="areas-info-card areas-outside-card"><span className="areas-info-icon">＋</span><div><h3>Outside Our Regular Pickup Area?</h3><p>Have a large quantity of scrap or a commercial / industrial lot? Share your location and item details. Our team will confirm whether collection can be arranged.</p><a href=${wa("Hello Gre Cycle Scrap Center, I am outside your regular pickup areas and have bulk scrap. Can you check collection availability?")}>Ask about bulk pickup ↗</a></div></article>
-      <div className="areas-quick-contact"><a href="tel:+918855884582">☎ Call +91 88558 84582</a><a target="_blank" rel="noopener noreferrer" href=${wa("Hello Gre Cycle Scrap Center, I want to check scrap pickup availability.")}>WhatsApp Us ↗</a></div>
+      <article className="areas-info-card areas-outside-card"><span className="areas-info-icon">＋</span><div><h3>Outside Our Regular Pickup Area?</h3><p>Have a large quantity of scrap or a commercial / industrial lot? Share your location and item details. Our team will confirm whether collection can be arranged.</p><a href=${wa("Hello GRecycle Scrap Center, I am outside your regular pickup areas and have bulk scrap. Can you check collection availability?")}>Ask about bulk pickup ↗</a></div></article>
+      <div className="areas-quick-contact"><a href="tel:+918855884582">☎ Call +91 88558 84582</a><a target="_blank" rel="noopener noreferrer" href=${wa("Hello GRecycle Scrap Center, I want to check scrap pickup availability.")}>WhatsApp Us ↗</a></div>
     </div></div>
     <div className="areas-directory"><div className="areas-directory-heading"><div><span>FIND YOUR LOCALITY</span><h3>Choose your area</h3></div><p>Tap any location to view collection details, accepted materials and contact options.</p></div>
       <div className="areas-groups"><section className="areas-group"><h4><span>01</span> Pune</h4><div className="areas-location-links">${groupLinks(pune)}</div></section><section className="areas-group"><h4><span>02</span> PCMC</h4><div className="areas-location-links">${groupLinks(pcmc)}</div></section></div>
@@ -396,8 +396,8 @@ function AreaDetail({area}) {
     window.scrollTo(0,0);
   },[area.slug]);
   return html`<main className="area-detail-page">
-    <div className="area-detail-top"><a href=${SITE_BASE+"#areas"}>← Back to Areas We Cover</a><a href=${SITE_BASE}>Gre Cycle Scrap Center</a></div>
-    <section className="area-detail-hero"><div className="areas-kicker"><span></span> GRE CYCLE SCRAP CENTER • ${area.region}</div><h1>Scrap Pickup in ${area.name}</h1><p>Looking to sell scrap in ${area.name}? Gre Cycle Scrap Center helps households, offices, shops and businesses arrange convenient scrap collection. Share your items, approximate quantity and exact address so our team can confirm pickup availability and timing.</p><div className="area-detail-actions"><a className="area-call-button" href="tel:+918855884582">☎ Call Now</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp Pickup ↗</a></div><small>Pickup is confirmed individually based on your exact address, scrap type and quantity.</small></section>
+    <div className="area-detail-top"><a href=${SITE_BASE+"#areas"}>← Back to Areas We Cover</a><a href=${SITE_BASE}>GRecycle Scrap Center</a></div>
+    <section className="area-detail-hero"><div className="areas-kicker"><span></span> GRE CYCLE SCRAP CENTER • ${area.region}</div><h1>Scrap Pickup in ${area.name}</h1><p>Looking to sell scrap in ${area.name}? GRecycle Scrap Center helps households, offices, shops and businesses arrange convenient scrap collection. Share your items, approximate quantity and exact address so our team can confirm pickup availability and timing.</p><div className="area-detail-actions"><a className="area-call-button" href="tel:+918855884582">☎ Call Now</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp Pickup ↗</a></div><small>Pickup is confirmed individually based on your exact address, scrap type and quantity.</small></section>
     <div className="area-detail-grid"><section className="area-detail-content">
       <article className="area-detail-card"><span className="areas-kicker">COLLECTION SERVICES</span><h2>Scrap collection services in ${area.name}</h2><p>We handle pickup enquiries for residential, workplace and bulk scrap in ${area.name}. Contact us with photos or an item list to help our team understand the collection.</p><div className="area-service-list">${AREA_SERVICES.map(s=>html`<span key=${s}><b>✓</b>${s}</span>`)}</div></article>
       <article className="area-detail-card"><span className="areas-kicker">MATERIALS WE COLLECT</span><h2>Accepted scrap materials</h2><div className="area-material-tags">${AREA_MATERIALS.map(s=>html`<span key=${s}>${s}</span>`)}</div><p className="area-detail-note">Final acceptance depends on material, condition, quantity and pickup assessment. Please confirm unusual or specialised items with our team.</p></article>
@@ -418,7 +418,7 @@ const faqs = [
   ["Do you collect old computers, laptops and electronic waste?","Yes, we accept enquiries for old computers, laptops and various electronic scrap materials. Contact us to confirm the items accepted."],
   ["Do you offer bulk scrap collection in Bhosari MIDC and industrial areas?","We accept industrial and bulk scrap collection enquiries in Bhosari MIDC and nearby industrial areas. Contact our team to discuss your requirements."],
   ["How can I sell scrap from my home or apartment in Pune?","Simply contact us through WhatsApp or phone and share your scrap details and address. Our team will help you check pickup availability."],
-  ["How can I contact Gre Cycle Scrap Center?","Call us at +91 88558 84582 or contact us through WhatsApp to enquire about scrap collection services in Pune and Pimpri-Chinchwad."]
+  ["How can I contact GRecycle Scrap Center?","Call us at +91 88558 84582 or contact us through WhatsApp to enquire about scrap collection services in Pune and Pimpri-Chinchwad."]
 ];
 
 
@@ -776,7 +776,7 @@ function App() {
   if(currentArea)return html`<${AreaDetail} area=${currentArea} />`;
   return html`<div>
     <header className="site-header">
-      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center" width="190" height="58" loading="eager" decoding="sync" fetchpriority="high" /></a>
+      <a className="site-brand" href="#home" aria-label="GRecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="GRecycle Scrap Center" width="190" height="58" loading="eager" decoding="sync" fetchpriority="high" /></a>
       <button className="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="grecycle-main-nav"><span></span><span></span><span></span></button>
       <nav id="grecycle-main-nav" className="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
@@ -790,7 +790,7 @@ function App() {
       </nav>
       <a className="nav-call" href={"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
     </header>
-    <section id="home" className="hero" aria-label="Grecycle Scrap Center introduction">
+    <section id="home" className="hero" aria-label="GRecycle Scrap Center introduction">
       <div className="hero-backdrop" aria-hidden="true"></div><div className="hero-ambient" aria-hidden="true"></div><div className="hero-particles" aria-hidden="true"></div>
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="status-dot"></span> FREE DOORSTEP SCRAP PICKUP</div>
@@ -824,13 +824,13 @@ function App() {
       </div>
       <p className="buy-categories">Selling one kind of scrap? See our pages for <a href="#rates">metal scrap</a>, <a href="#rates">old ACs and appliances</a>, <a href="#rates">e-waste</a>, <a href="#rates">office scrap</a>, <a href="#rates">raddi</a>, <a href="#rates">old furniture</a> and <a href="#contact">industrial and bulk scrap</a>.</p>
     </section>
-    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -846,7 +846,7 @@ function App() {
         </article>`)}
     </div>
     <div className="how-visual">
-      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" decoding="async" />
+      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the GRecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
@@ -854,7 +854,7 @@ function App() {
       <div className="about-copy about-reveal">
         <span className="about-eyebrow"><i aria-hidden="true"></i> ABOUT GRE CYCLE</span>
         <h2 id="about-title">Scrap Collection &amp; Recycling in Pune</h2>
-        <p>At Grecycle, we believe that scrap is not waste — it's an opportunity to create a cleaner and more sustainable future.</p>
+        <p>At GRecycle, we believe that scrap is not waste — it's an opportunity to create a cleaner and more sustainable future.</p>
         <p>We are a trusted scrap collection and recycling service helping households, offices, commercial spaces and industries sell their unwanted scrap conveniently.</p>
         <p>If you are searching for a scrap dealer near you or a scrap shop in Pune, contact our Pimpri Gaon team with your scrap type, quantity and location. Pickup availability is confirmed before scheduling.</p>
         <p>From old ACs, refrigerators and computers to iron, aluminium, copper, paper, cardboard and other recyclable materials, we make scrap selling simple, transparent and rewarding.</p>
@@ -868,7 +868,7 @@ function App() {
         </div>
       </div>
       <div className="about-image-wrap about-reveal">
-        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20Banner.png" alt="Grecycle Scrap Center team at the recycling facility" loading="lazy" decoding="async" />
+        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20Banner.png" alt="GRecycle Scrap Center team at the recycling facility" loading="lazy" decoding="async" />
         <span className="about-image-accent" aria-hidden="true"></span>
       </div>
     </section>
@@ -899,7 +899,7 @@ function App() {
             </article>
             <article className="review-card review-small review-reveal">
               <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p>Very good experience with Grecycle Scrap Center. Quick response, smooth pickup and cooperative staff.</p>
+              <p>Very good experience with GRecycle Scrap Center. Quick response, smooth pickup and cooperative staff.</p>
               <div className="review-customer"><span className="review-avatar avatar-peach">A</span><strong>Aftab</strong></div>
             </article>
             <article className="review-card review-small review-reveal">
@@ -932,13 +932,13 @@ function App() {
         </div>
       </div>
     </section>
-    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -1000,13 +1000,13 @@ function App() {
       </div>
     </section>
     <${FAQSection} />
-    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -1079,24 +1079,24 @@ function App() {
         <div className="grecycle-cta-bottom-line"><span>LESS WASTE. MORE VALUE.</span><span>♻ RESPONSIBLE RECYCLING STARTS HERE</span></div>
       </div>
     </section>
-    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
     <${Form} />
-    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
+          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -1104,7 +1104,7 @@ function App() {
       <div className="grecycle-contact-shell">
         <div className="grecycle-contact-info">
           
-          <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center official logo" width="290" height="140" loading="lazy" decoding="async" /></a><h2>Grecycyle <em>scrap center</em></h2>
+          <a className="grecycle-footer-logo" href="#home" aria-label="GRecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="GRecycle Scrap Center official logo" width="290" height="140" loading="lazy" decoding="async" /></a><h2>GRecycle <em>Scrap Center</em></h2>
           <p className="grecycle-footer-description">Your trusted scrap collection and recycling partner in Pimpri-Chinchwad and Pune. We provide convenient scrap pickup services for homes, offices, shops and industries.</p>
           <div className="grecycle-footer-detail"><span aria-hidden="true">☎</span><div><small>CALL US</small><a href="tel:+918855884582">+91 88558 84582</a></div></div>
           <div className="grecycle-footer-detail"><span aria-hidden="true">✉</span><div><small>EMAIL US</small><a href="mailto:grecyclescrapcenter@gmail.com">grecyclescrapcenter@gmail.com</a></div></div>
