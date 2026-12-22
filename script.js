@@ -3,7 +3,16 @@ const { useState, useEffect } = React;
 const PHONE = "+918855884582";
 const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
 function changeSiteLanguage(event){
-  const language=event.currentTarget.value;
+  const language=event.currentTarget.dataset.language;
+  const switcher=event.currentTarget.closest(".site-language-switch");
+  if(switcher){
+    switcher.querySelectorAll(".language-option").forEach(button=>{
+      const active=button.dataset.language===language;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
+    switcher.querySelector(".language-toggle").classList.toggle("is-hindi",language==="hi");
+  }
   const applyLanguage=()=>{
     const combo=document.querySelector("#google_translate_element select.goog-te-combo");
     if(!combo)return false;
@@ -801,7 +810,7 @@ function App() {
         <a href="#faq">FAQ</a>
         <a href="#contact">Inquiry</a>
       </nav>
-      <label className="site-language-switch" aria-label="Choose website language"><span aria-hidden="true">文</span><select aria-label="Website language" defaultValue="en" onChange=${changeSiteLanguage}><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+      <div className="site-language-switch" role="group" aria-label="Choose website language"><span className="language-switch-icon" aria-hidden="true">文</span><div className="language-toggle"><span className="language-toggle-thumb" aria-hidden="true"></span><button type="button" className="language-option is-active" data-language="en" aria-pressed="true" onClick=${changeSiteLanguage}>EN</button><button type="button" className="language-option" data-language="hi" aria-pressed="false" onClick=${changeSiteLanguage}>हिंदी</button></div></div>
       <div id="google_translate_element" className="google-translate-hidden" aria-hidden="true"></div>
       <a className="nav-call" href={"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
     </header>
