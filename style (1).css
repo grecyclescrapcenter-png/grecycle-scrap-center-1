@@ -2081,3 +2081,89 @@ section[id]{
 @media(prefers-reduced-motion:reduce){
   #rates .rates-category-filters button,#rates .rates-contact-actions a{transition:none}
 }
+
+
+/* Hero visual correction: natural photo visibility, no content panel, full-bleed layout */
+.hero{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:calc(100svh - 78px)!important;
+  height:auto!important;
+  margin:0!important;
+  padding:clamp(58px,8vh,100px) clamp(20px,5vw,64px)!important;
+  border:0!important;
+  border-radius:0!important;
+  clip-path:none!important;
+  overflow:hidden!important;
+  background:#263b31!important;
+}
+.hero::before{
+  inset:0!important;
+  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  transform:none!important;
+  animation:none!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.hero::after{
+  inset:0!important;
+  background:rgba(5,24,18,.22)!important;
+  opacity:1!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.hero-backdrop,.hero-ambient,.hero-particles{display:none!important}
+.hero-copy{
+  position:relative!important;
+  z-index:4!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 1 auto!important;
+  width:min(100%,1000px)!important;
+  max-width:1000px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  filter:none!important;
+  opacity:1!important;
+  text-align:center!important;
+  transform:none!important;
+}
+.hero-eyebrow{
+  background:rgba(255,255,255,.10)!important;
+  border-color:rgba(255,255,255,.32)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.hero h1,.hero-copy>p{width:100%!important;max-width:900px!important;text-align:center!important}
+.hero-actions{justify-content:center!important;align-items:center!important}
+.hero-trust{justify-content:center!important;align-items:center!important;text-align:center!important;flex-wrap:wrap!important}
+@media(max-width:760px){
+  .hero{min-height:calc(100svh - 70px)!important;padding:54px 20px 46px!important}
+  .hero-copy{width:100%!important}
+  .hero-actions{width:100%!important;align-items:stretch!important}
+  .hero-call,.hero-whatsapp{width:100%!important}
+  .hero-trust{width:100%!important}
+}
+@media(max-width:480px){
+  .hero{padding:46px 18px 38px!important}
+}
