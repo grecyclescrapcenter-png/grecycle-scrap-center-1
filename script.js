@@ -537,15 +537,53 @@ function Rates() {
    );
 }
 
+const ENQUIRY_PRODUCT_GROUPS = [
+  { category: "Paper, Books & Cardboard", products: ["Cloth", "Newspaper", "Office Paper", "Books", "Cardboard"] },
+  { category: "Metal, Plastic & Glass Scrap", products: ["Iron / MS Scrap", "Steel", "Aluminium", "Copper", "Brass", "Plastic Scrap", "Glass Scrap"] },
+  { category: "Air Conditioners", products: ["Window / Split AC – 2 Ton", "Window / Split AC – 1.5 Ton", "Inverter Window / Split AC – 1.5 Ton", "Window / Split AC Indoor + Outdoor – 1 Ton", "Inverter Window / Split AC – 1 Ton"] },
+  { category: "Refrigerators", products: ["Side-by-Side Refrigerator", "Single Door Refrigerator", "Double Door Refrigerator"] },
+  { category: "Washing Machines & Kitchen Appliances", products: ["Fully Automatic Washing Machine – Top Load", "Fully Automatic Washing Machine – Front Load", "Microwave", "Induction Cooktop"] },
+  { category: "Metal & Plastic Appliances", products: ["Motor / Ceiling Fan", "Plastic Cooler", "Vacuum Cleaner", "Mixer", "Iron Cooler with Motor", "Stabiliser", "Inverter", "Geyser"] },
+  { category: "Industrial & Fitness Equipment", products: ["Gym Equipment", "UPS", "Industrial Machinery", "Industrial Equipment", "Factory / Workshop Metal Scrap"] },
+  { category: "Electronics, Batteries & E-Waste", products: ["Used Inverter Battery", "Laptop", "Desktop Computer / CPU", "Printer", "Scanner", "Fax Machine", "LCD TV", "LED TV", "CRT Monitor", "CRT TV", "Tablet", "Mobile Phone", "Tyre", "E-Waste", "Wire & Cable Scrap", "Circuit Boards"] },
+  { category: "Furniture, Fixtures & Bulky Scrap", products: ["Old Furniture", "Office Furniture", "Shop Counters", "Display Racks", "Storage Racks", "Commercial Kitchen Equipment", "Shop / Restaurant Fixtures"] },
+  { category: "Other Scrap", products: ["Mixed / Unsorted Scrap", "Other / Not Listed"] }
+];
+
 function Form() {
   const [error, setError] = useState("");
+  const [productQuery, setProductQuery] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState("");
+  const [productMenuOpen, setProductMenuOpen] = useState(false);
+  const [activeProductIndex, setActiveProductIndex] = useState(0);
+  const allProducts = ENQUIRY_PRODUCT_GROUPS.flatMap(group => group.products);
+  const filteredGroups = ENQUIRY_PRODUCT_GROUPS.map(group => ({
+    ...group,
+    products: group.products.filter(product => product.toLowerCase().includes(productQuery.trim().toLowerCase()))
+  })).filter(group => group.products.length);
+  const filteredProducts = filteredGroups.flatMap(group => group.products);
+
+  function chooseProduct(product) {
+    setSelectedProduct(product);
+    setProductQuery(product);
+    setProductMenuOpen(false);
+    setActiveProductIndex(0);
+  }
   function send(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    if (!d.Name.trim() || !d.Address.trim() || !/^(\+?91)?[6-9]\d{9}$/.test(d.Phone.replace(/[\s-]/g, "")))
+    if (!d.Name.trim() || !d.Address.trim() || !/^(+?91)?[6-9]\d{9}$/.test(d.Phone.replace(/[\s-]/g, "")))
       return setError("Enter your name, a valid mobile number and the pickup address.");
+    if (!selectedProduct || !allProducts.includes(selectedProduct))
+      return setError("Please search for and select a product from the list.");
     setError("");
     location.href = wa("Pickup enquiry\n" + Object.entries(d).map(x => x.join(": ")).join("\n"));
+  }
+  function handleProductKeyDown(e) {
+    if (e.key === "Escape") { setProductMenuOpen(false); return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); setProductMenuOpen(true); setActiveProductIndex(i => Math.min(i + 1, filteredProducts.length - 1)); return; }
+    if (e.key === "ArrowUp") { e.preventDefault(); setActiveProductIndex(i => Math.max(i - 1, 0)); return; }
+    if (e.key === "Enter" && productMenuOpen && filteredProducts.length) { e.preventDefault(); chooseProduct(filteredProducts[Math.max(0, Math.min(activeProductIndex, filteredProducts.length - 1))]); }
   }
   return html`<section id="contact">
     <div className="pickup-nature-layer" aria-hidden="true">
@@ -554,9 +592,20 @@ function Form() {
       <i className="pickup-falling-leaf fall-a"></i><i className="pickup-falling-leaf fall-b"></i><i className="pickup-falling-leaf fall-c"></i><i className="pickup-falling-leaf fall-d"></i><i className="pickup-falling-leaf fall-e"></i><i className="pickup-falling-leaf fall-f"></i>
     </div>
     <h2>Get Free Pickup</h2><form onSubmit=${send} noValidate>
-    <input name="Name" placeholder="Your name" aria-label="Your name" />
-    <input name="Phone" type="tel" placeholder="Phone number" aria-label="Phone number" />
-    <select name="Category" aria-label="Scrap category">${items.map(i => html`<option key=${i}>${i}</option>`)}</select>
+    <input name="Name" placeholder="Your name" aria-label="Your name" autoComplete="name" required />
+    <input name="Phone" type="tel" inputMode="tel" placeholder="Phone number" aria-label="Phone number" autoComplete="tel" required />
+    <div className="enquiry-product-field">
+      <label htmlFor="enquiry-product-search">Select Product</label>
+      <input id="enquiry-product-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded=${productMenuOpen} aria-controls="enquiry-product-options" aria-label="Search and select a scrap product" placeholder="Search products (e.g. copper, AC, laptop)..." value=${productQuery} onFocus=${()=>setProductMenuOpen(true)} onChange=${e=>{setProductQuery(e.target.value);setSelectedProduct("");setProductMenuOpen(true);setActiveProductIndex(0);}} onKeyDown=${handleProductKeyDown} autoComplete="off" />
+      <input type="hidden" name="Category" value=${selectedProduct} />
+      ${productMenuOpen?html`<div className="enquiry-product-options" id="enquiry-product-options" role="listbox" aria-label="Available scrap products">
+        ${filteredGroups.length?filteredGroups.map(group=>html`<div className="enquiry-product-group" key=${group.category}>
+          <div className="enquiry-product-group-title">${group.category}</div>
+          ${group.products.map(product=>html`<button type="button" role="option" aria-selected=${selectedProduct===product} className="enquiry-product-option" key=${product} onMouseDown=${e=>e.preventDefault()} onClick=${()=>chooseProduct(product)}>${product}</button>`)}
+        </div>`):html`<p className="enquiry-product-empty">No matching products. Try another search or choose “Other / Not Listed”.</p>`}
+      </div>`:null}
+      ${selectedProduct?html`<small className="enquiry-product-selected">Selected: ${selectedProduct}</small>`:null}
+    </div>
     <input name="Quantity" placeholder="Approximate quantity" aria-label="Approximate quantity" />
     <textarea name="Address" placeholder="Pickup address" aria-label="Pickup address"></textarea>
     <textarea name="Message" placeholder="Additional message" aria-label="Additional message"></textarea>
