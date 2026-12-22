@@ -2041,3 +2041,43 @@ section[id]{
   .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
   .hero-eyebrow{font-size:.68rem;letter-spacing:.04em}
 }
+
+
+/* Scrap catalogue category filters and direct contact actions */
+#rates .rates-category-filters{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:9px;
+  max-width:1120px;margin:18px auto 22px;
+}
+#rates .rates-category-filters button{
+  border:1px solid rgba(197,244,90,.42);border-radius:999px;
+  padding:9px 15px;background:rgba(255,255,255,.08);color:#fff;
+  font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease;
+}
+#rates .rates-category-filters button:hover,
+#rates .rates-category-filters button:focus-visible{
+  border-color:#C5F45A;background:rgba(197,244,90,.14);transform:translateY(-1px);outline:none;
+}
+#rates .rates-category-filters button.is-active{
+  border-color:#C5F45A;background:#C5F45A;color:#063F2E;
+}
+#rates .rates-contact-actions{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:25px auto 0;
+}
+#rates .rates-contact-actions a{
+  min-height:46px;display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 21px;border-radius:999px;text-decoration:none;font:inherit;font-weight:850;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+#rates .rates-call-button{background:#fff;color:#063F2E;border:1px solid rgba(255,255,255,.65)}
+#rates .rates-whatsapp-button{background:#C5F45A;color:#063F2E;border:1px solid #C5F45A}
+#rates .rates-contact-actions a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.16)}
+@media(max-width:680px){
+  #rates .rates-category-filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 9px;margin-left:0;margin-right:0;scrollbar-width:thin}
+  #rates .rates-category-filters button{flex:0 0 auto;white-space:nowrap}
+  #rates .rates-contact-actions{flex-direction:column;align-items:stretch;max-width:420px}
+  #rates .rates-contact-actions a{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  #rates .rates-category-filters button,#rates .rates-contact-actions a{transition:none}
+}
