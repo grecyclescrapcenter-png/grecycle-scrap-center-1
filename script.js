@@ -810,7 +810,7 @@ function App() {
       </div>
       <div className="buy-products-grid">${featuredProducts.map((p, i) => html`
         <article className="buy-product-card" key=${p.name}>
-          <div className="product-image"><img src=${new URL(p.image, document.baseURI).href} alt=${p.alt} loading="lazy" decoding="async" /></div>
+          <div className="product-image"><img src=${new URL(p.image, document.baseURI).href} alt=${p.alt} width="80" height="80" loading="lazy" decoding="async" /></div>
           <div className="buy-product-copy"><h3>${p.name}</h3>${p.note ? html`<p>${p.note}</p>` : null}</div>
           <div className="buy-product-price"><strong>${p.price}</strong><small>${p.unit}</small></div>
         </article>`)}</div>
@@ -846,7 +846,7 @@ function App() {
         </article>`)}
     </div>
     <div className="how-visual">
-      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" />
+      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
@@ -867,7 +867,7 @@ function App() {
         </div>
       </div>
       <div className="about-image-wrap about-reveal">
-        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20Banner.png" alt="Grecycle Scrap Center team at the recycling facility" loading="lazy" />
+        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20Banner.png" alt="Grecycle Scrap Center team at the recycling facility" loading="lazy" decoding="async" />
         <span className="about-image-accent" aria-hidden="true"></span>
       </div>
     </section>
