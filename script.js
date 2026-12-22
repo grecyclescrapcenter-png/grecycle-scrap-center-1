@@ -824,13 +824,13 @@ function App() {
       </div>
       <p className="buy-categories">Selling one kind of scrap? See our pages for <a href="#rates">metal scrap</a>, <a href="#rates">old ACs and appliances</a>, <a href="#rates">e-waste</a>, <a href="#rates">office scrap</a>, <a href="#rates">raddi</a>, <a href="#rates">old furniture</a> and <a href="#contact">industrial and bulk scrap</a>.</p>
     </section>
-    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -928,13 +928,13 @@ function App() {
         </div>
       </div>
     </section>
-    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -996,13 +996,13 @@ function App() {
       </div>
     </section>
     <${FAQSection} />
-    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
@@ -1075,24 +1075,24 @@ function App() {
         <div className="grecycle-cta-bottom-line"><span>LESS WASTE. MORE VALUE.</span><span>♻ RESPONSIBLE RECYCLING STARTS HERE</span></div>
       </div>
     </section>
-    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
     <${Form} />
-    <div className="grecycle-marquee" role="region" aria-label="GRecycle Scrap Center">
+    <div className="grecycle-marquee" role="region" aria-label="Grecycle Scrap Center">
       <div className="grecycle-marquee-track" aria-hidden="true">
         <div className="grecycle-marquee-group">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
         <div className="grecycle-marquee-group" aria-hidden="true">
-          <span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span><span>GRecycle Scrap Center <b>•</b></span>
+          <span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span><span>Grecycle Scrap Center <b>•</b></span>
         </div>
       </div>
     </div>
