@@ -788,7 +788,7 @@ function App() {
         </div>
       </div>
       <div className="about-image-wrap about-reveal">
-        <img className="about-image" src="Group.png" alt="Scrap recycling team collecting and sorting recyclable metal at the Grecycle scrap center" loading="lazy" />
+        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20Banner.png" alt="Grecycle Scrap Center team at the recycling facility" loading="lazy" />
         <span className="about-image-accent" aria-hidden="true"></span>
       </div>
     </section>
