@@ -341,7 +341,7 @@ function AreaMap({location}) {
         window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
         const markers = window.L.featureGroup().addTo(map);
         if (hub) window.L.marker(hub).addTo(markers).bindPopup("<strong>Gre Cycle Scrap Center</strong><br>Shop / pickup hub");
-        if (selected && location) window.L.marker(selected).addTo(markers).bindPopup("<strong>" + location.name + "</strong><br><a href='" + areaUrl(location.slug) + "'>View pickup details ↗</a>").openPopup();
+        if (selected && location) window.L.marker(selected).addTo(markers).bindPopup("<strong>" + location.name + "</strong><br><span>Ask us to confirm pickup availability</span>").openPopup();
         if (hub && selected) map.fitBounds(markers.getBounds().pad(.25)); else if (hub || selected) map.setView(hub || selected,13);
         setTimeout(()=>{if(map)map.invalidateSize()},150);
       } catch (e) {
