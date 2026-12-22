@@ -2495,3 +2495,12 @@ section[id]{
   #home.hero::before,#home.hero .hero-eyebrow,#home.hero h1,#home.hero .hero-copy>p,#home.hero .hero-actions,#home.hero .hero-trust{animation:none!important}
   #home.hero .hero-call,#home.hero .hero-whatsapp{transition:none!important}
 }
+
+/* Hero background correction: remove the heavy green tint; retain a softly blurred photo. */
+#home.hero::before{
+  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-position:center 48%!important;
+  background-size:cover!important;
+  filter:blur(3px) brightness(.78)!important;
+  opacity:1!important;
+}
