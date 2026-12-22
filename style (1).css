@@ -2195,3 +2195,35 @@ section[id]{
   #contact .enquiry-product-options{max-height:48vh;border-radius:12px}
   #contact .enquiry-product-option{min-height:42px;padding:11px}
 }
+
+
+/* Preserve the complete Grecycle team/banner image at its natural proportions. */
+#about .about-image-wrap{
+  width:100%;
+  height:auto;
+  min-width:0;
+  aspect-ratio:auto;
+  overflow:visible;
+}
+#about .about-image{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:680px){
+  #about .about-image-wrap{
+    width:100%;
+    height:auto;
+    aspect-ratio:auto;
+    overflow:visible;
+  }
+  #about .about-image{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+}
