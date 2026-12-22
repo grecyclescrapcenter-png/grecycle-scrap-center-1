@@ -572,7 +572,7 @@ function Form() {
   function send(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    if (!d.Name.trim() || !d.Address.trim() || !/^(+?91)?[6-9]\d{9}$/.test(d.Phone.replace(/[\s-]/g, "")))
+    if (!d.Name.trim() || !d.Address.trim() || !/^(91)?[6-9]\d{9}$/.test(d.Phone.replace(/[+\s()-]/g, "")))
       return setError("Enter your name, a valid mobile number and the pickup address.");
     if (!selectedProduct || !allProducts.includes(selectedProduct))
       return setError("Please search for and select a product from the list.");
@@ -592,8 +592,8 @@ function Form() {
       <i className="pickup-falling-leaf fall-a"></i><i className="pickup-falling-leaf fall-b"></i><i className="pickup-falling-leaf fall-c"></i><i className="pickup-falling-leaf fall-d"></i><i className="pickup-falling-leaf fall-e"></i><i className="pickup-falling-leaf fall-f"></i>
     </div>
     <h2>Get Free Pickup</h2><form onSubmit=${send} noValidate>
-    <input name="Name" placeholder="Your name" aria-label="Your name" autoComplete="name" required />
-    <input name="Phone" type="tel" inputMode="tel" placeholder="Phone number" aria-label="Phone number" autoComplete="tel" required />
+    <label className="enquiry-form-label">Your Name<input name="Name" placeholder="Enter your name" aria-label="Your Name" autoComplete="name" required /></label>
+    <label className="enquiry-form-label">Phone Number<input name="Phone" type="tel" inputMode="tel" placeholder="Enter your phone number" aria-label="Phone Number" autoComplete="tel" required /></label>
     <div className="enquiry-product-field">
       <label htmlFor="enquiry-product-search">Select Product</label>
       <input id="enquiry-product-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded=${productMenuOpen} aria-controls="enquiry-product-options" aria-label="Search and select a scrap product" placeholder="Search products (e.g. copper, AC, laptop)..." value=${productQuery} onFocus=${()=>setProductMenuOpen(true)} onChange=${e=>{setProductQuery(e.target.value);setSelectedProduct("");setProductMenuOpen(true);setActiveProductIndex(0);}} onKeyDown=${handleProductKeyDown} autoComplete="off" />
@@ -601,7 +601,7 @@ function Form() {
       ${productMenuOpen?html`<div className="enquiry-product-options" id="enquiry-product-options" role="listbox" aria-label="Available scrap products">
         ${filteredGroups.length?filteredGroups.map(group=>html`<div className="enquiry-product-group" key=${group.category}>
           <div className="enquiry-product-group-title">${group.category}</div>
-          ${group.products.map(product=>html`<button type="button" role="option" aria-selected=${selectedProduct===product} className="enquiry-product-option" key=${product} onMouseDown=${e=>e.preventDefault()} onClick=${()=>chooseProduct(product)}>${product}</button>`)}
+          ${group.products.map(product=>html`<button type="button" role="option" aria-selected=${selectedProduct===product} className="enquiry-product-option" key=${product} onPointerDown=${e=>e.preventDefault()} onMouseDown=${e=>e.preventDefault()} onClick=${()=>chooseProduct(product)}>${product}</button>`)}
         </div>`):html`<p className="enquiry-product-empty">No matching products. Try another search or choose “Other / Not Listed”.</p>`}
       </div>`:null}
       ${selectedProduct?html`<small className="enquiry-product-selected">Selected: ${selectedProduct}</small>`:null}
