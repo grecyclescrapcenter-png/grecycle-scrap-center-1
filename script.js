@@ -5,267 +5,297 @@ const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
 const rates = [
   {
     "name": "Cloth",
+    "category": "Paper & Household",
     "price": "₹3",
     "unit": "per kg",
     "icon": "cloth"
   },
   {
     "name": "Newspaper",
+    "category": "Paper & Household",
     "price": "₹14",
     "unit": "per kg",
     "icon": "newspaper"
   },
   {
     "name": "Office Paper",
+    "category": "Paper & Household",
     "price": "₹12",
     "unit": "per kg",
     "icon": "paper"
   },
   {
     "name": "Books",
+    "category": "Paper & Household",
     "price": "₹12",
     "unit": "per kg",
     "icon": "book"
   },
   {
     "name": "Cardboard",
+    "category": "Paper & Household",
     "price": "₹10",
     "unit": "per kg",
     "icon": "cardboard"
   },
   {
     "name": "Iron",
+    "category": "Metal Scrap",
     "price": "₹26–30",
     "unit": "per kg",
     "icon": "iron"
   },
   {
     "name": "Plastic",
+    "category": "Metal Scrap",
     "price": "₹10",
     "unit": "per kg",
     "icon": "plastic"
   },
   {
     "name": "Glass",
+    "category": "Metal Scrap",
     "price": "₹0",
     "unit": "per kg",
     "icon": "glass"
   },
   {
     "name": "Steel",
+    "category": "Metal Scrap",
     "price": "₹45",
     "unit": "per kg",
     "icon": "steel"
   },
   {
     "name": "Aluminium",
+    "category": "Metal Scrap",
     "price": "₹140",
     "unit": "per kg",
     "icon": "aluminium"
   },
   {
     "name": "Brass",
+    "category": "Metal Scrap",
     "price": "₹500",
     "unit": "per kg",
     "icon": "brass"
   },
   {
     "name": "Copper",
-    "price": "₹800–1,000",
+    "category": "Metal Scrap",
+    "price": "Awaiting confirmation",
     "unit": "per kg",
     "icon": "copper"
   },
   {
     "name": "Window / Split AC (2 Ton)",
+    "category": "Air Conditioners",
     "price": "₹7,000",
     "unit": "per piece",
     "icon": "ac"
   },
   {
     "name": "Window / Split AC (1.5 Ton)",
+    "category": "Air Conditioners",
     "price": "₹5,000",
     "unit": "per piece",
     "icon": "ac"
   },
   {
     "name": "Inverter Window / Split AC (1.5 Ton)",
+    "category": "Air Conditioners",
     "price": "₹4,000",
     "unit": "per piece",
     "icon": "ac"
   },
   {
     "name": "Window / Split AC Indoor + Outdoor (1 Ton)",
+    "category": "Air Conditioners",
     "price": "₹3,000",
     "unit": "per piece",
     "icon": "ac"
   },
   {
     "name": "Inverter Window / Split AC (1 Ton)",
+    "category": "Air Conditioners",
     "price": "₹2,800",
     "unit": "per piece",
     "icon": "ac"
   },
   {
     "name": "Side-by-Side Fridge",
+    "category": "Refrigerators",
     "price": "₹2,000",
     "unit": "per piece",
     "icon": "fridge"
   },
   {
     "name": "Single Door Fridge",
+    "category": "Refrigerators",
     "price": "₹500–700",
     "unit": "per piece",
     "icon": "fridge"
   },
   {
     "name": "Double Door Fridge",
+    "category": "Refrigerators",
     "price": "₹800–1,000",
     "unit": "per piece",
     "icon": "fridge"
   },
   {
     "name": "Fully Automatic Washing Machine (Top Load)",
+    "category": "Washing Machines & Kitchen Appliances",
     "price": "₹500",
     "unit": "per piece",
     "icon": "washer"
   },
   {
     "name": "Fully Automatic Washing Machine (Front Load)",
+    "category": "Washing Machines & Kitchen Appliances",
     "price": "₹600",
     "unit": "per piece",
     "icon": "washer"
   },
   {
     "name": "Microwave",
+    "category": "Washing Machines & Kitchen Appliances",
     "price": "₹150–250",
     "unit": "per piece",
     "icon": "microwave"
   },
   {
     "name": "Metal Appliances Medium (Motor / Ceiling Fan)",
+    "category": "Metal & Plastic Appliances",
     "price": "₹35",
     "unit": "per kg",
     "icon": "fan"
   },
   {
     "name": "Plastic Appliances (Plastic Cooler, Vacuum Cleaner, Mixer, Induction Cooktop)",
+    "category": "Metal & Plastic Appliances",
     "price": "₹15",
     "unit": "per kg",
     "icon": "appliance"
   },
   {
     "name": "Iron Cooler with Motor",
+    "category": "Metal & Plastic Appliances",
     "price": "₹30",
     "unit": "per kg",
     "icon": "cooler"
   },
   {
     "name": "Metal Appliances Heavy (Stabiliser / Inverter)",
+    "category": "Metal & Plastic Appliances",
     "price": "₹50",
     "unit": "per kg",
     "icon": "inverter"
   },
   {
     "name": "Geyser",
+    "category": "Metal & Plastic Appliances",
     "price": "₹200",
     "unit": "per piece",
     "icon": "geyser"
   },
   {
     "name": "Gym Equipment",
+    "category": "Industrial & Fitness Equipment",
     "price": "₹25",
     "unit": "per kg",
     "icon": "gym"
   },
   {
     "name": "UPS",
+    "category": "Industrial & Fitness Equipment",
     "price": "₹180",
     "unit": "per piece",
     "icon": "ups"
   },
   {
     "name": "Battery (Used with Inverters)",
+    "category": "Electronics & E-Waste",
     "price": "₹90",
     "unit": "per kg",
     "icon": "battery"
   },
   {
     "name": "Laptop",
+    "category": "Electronics & E-Waste",
     "price": "₹550",
     "unit": "per piece",
     "icon": "laptop"
   },
   {
     "name": "Computer CPU",
+    "category": "Electronics & E-Waste",
     "price": "₹400",
     "unit": "per piece",
     "icon": "cpu"
   },
   {
     "name": "Printer / Scanner / Fax Machine / LCD TV / LED TV",
+    "category": "Electronics & E-Waste",
     "price": "₹20",
     "unit": "per kg",
     "icon": "electronics"
   },
   {
     "name": "CRT Monitor",
+    "category": "Electronics & E-Waste",
     "price": "₹150",
     "unit": "per piece",
     "icon": "monitor"
   },
   {
     "name": "CRT TV",
+    "category": "Electronics & E-Waste",
     "price": "₹100",
     "unit": "per piece",
     "icon": "crt"
   },
   {
     "name": "Tablet",
+    "category": "Electronics & E-Waste",
     "price": "₹40",
     "unit": "per piece",
     "icon": "tablet"
   },
   {
     "name": "Mobile",
+    "category": "Electronics & E-Waste",
     "price": "₹150–200",
     "unit": "per piece",
     "icon": "mobile"
   },
   {
     "name": "Tyre",
+    "category": "Electronics & E-Waste",
     "price": "₹5",
     "unit": "per kg",
     "icon": "tyre"
   },
   {
     "name": "E-Waste",
+    "category": "Electronics & E-Waste",
     "price": "₹20",
     "unit": "per kg",
     "icon": "ewaste"
   },
   {
     "name": "Wire & Cable Scrap",
+    "category": "Electronics & E-Waste",
     "price": "₹40",
     "unit": "per kg",
     "icon": "wire"
   },
   {
     "name": "Circuit Boards",
+    "category": "Electronics & E-Waste",
     "price": "₹35–100",
     "unit": "per kg",
     "icon": "circuit"
-  },
-  {
-    "name": "Mixed Plastic",
-    "price": "₹10",
-    "unit": "per kg",
-    "icon": "plastic"
-  },
-  {
-    "name": "Tin",
-    "price": "₹15",
-    "unit": "per kg",
-    "icon": "tin"
   }
 ];
 const items = ["Iron","Aluminium","Copper","Brass","Steel","Newspaper","Books","Cardboard","Plastic","E-Waste","Computers","Batteries","AC","Refrigerators","Wire and Cable"];
@@ -276,7 +306,7 @@ const featuredProducts = [
   {name:"Desktop CPU",note:"",price:"₹400",unit:"per piece",alt:"Desktop computer CPU scrap",image:"desktop_cpu.png"},
   {name:"Newspaper",note:"",price:"₹14",unit:"per kg",alt:"Stack of old newspapers for recycling",image:"newspaper_bundle.png"},
   {name:"Iron scrap",note:"Lokhand, MS",price:"₹26 to ₹30",unit:"per kg",alt:"Iron scrap metal pieces",image:"iron_scrap.png"},
-  {name:"Copper scrap",note:"Tamba",price:"₹800 to ₹1,000",unit:"per kg",alt:"Copper pipe and metal offcuts scrap",image:"copper_scrap.png"},
+  {name:"Copper scrap",note:"Tamba",price:"Awaiting confirmation",unit:"per kg",alt:"Copper pipe and metal offcuts scrap",image:"copper_scrap.png"},
   {name:"Battery scrap (inverter, UPS)",note:"",price:"₹90",unit:"per kg",alt:"Used inverter battery scrap",image:"battery_scrap.png"},
   {name:"Cardboard and cartons",note:"Puttha",price:"₹10",unit:"per kg",alt:"Flattened cardboard sheets and cartons for recycling",image:"cardboard_cartons.png"}
 ];
@@ -433,10 +463,11 @@ function RateIllustration({type}) {
 }
 function Rates() {
   const [q,setQ]=useState("");
+  const [category,setCategory]=useState("All");
   const [expanded,setExpanded]=useState(false);
   const [selected,setSelected]=useState(null);
   const [error,setError]=useState("");
-  const visible=rates.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const visible=rates.filter(p=>(category==="All"||p.category===category)&&p.name.toLowerCase().includes(q.trim().toLowerCase()));
   const displayed=expanded?visible:visible.slice(0,10);
   const close=()=>{setSelected(null);setError("");};
   useEffect(()=>{
@@ -471,6 +502,7 @@ function Rates() {
     React.createElement("label",{className:"rates-search-wrap"},
       React.createElement("span",{"aria-hidden":"true"},"⌕"),
       React.createElement("input",{type:"search","aria-label":"Search scrap products",placeholder:"Search scrap products...",value:q,onChange:e=>{setQ(e.target.value);setExpanded(false)}})),
+    React.createElement("nav",{className:"rates-category-filters","aria-label":"Filter scrap prices by category"},["All",...Array.from(new Set(rates.map(p=>p.category)))].map(c=>React.createElement("button",{type:"button",key:c,className:category===c?"is-active":"", "aria-pressed":category===c,onClick:()=>{setCategory(c);setExpanded(false);}},c))),
     React.createElement("div",{className:"rates-results-count","aria-live":"polite"},visible.length+" products"),
     React.createElement("div",{className:"rates-product-grid"},displayed.map(p=>React.createElement("article",{className:"rates-product-card",key:p.name},
       React.createElement("div",{className:"rates-product-art"},React.createElement(RateIllustration,{type:p.icon})),
@@ -481,7 +513,8 @@ function Rates() {
         "Get Best Price",React.createElement("span",{"aria-hidden":"true"},"↗"))))),
     visible.length>10&&!expanded?React.createElement("div",{className:"rates-view-more-wrap"},React.createElement("button",{type:"button",className:"rates-view-more-button",onClick:()=>setExpanded(true)},"View More Products")):null,
     visible.length===0?React.createElement("p",{className:"rates-empty"},"No products match your search. Try another item name."):null,
-    React.createElement("p",{className:"rates-disclaimer"},"Displayed rates are indicative buying rates and may vary with material quality, condition, quantity and market movement. Final pricing is confirmed after assessment."),
+    React.createElement("div",{className:"rates-contact-actions"},React.createElement("a",{href:"tel:+918855884582",className:"rates-call-button"},"Call for Pickup"),React.createElement("a",{href:"https://wa.me/918855884582?text=Hello%20Grecycle%2C%20I%20want%20to%20sell%20scrap",target:"_blank",rel:"noopener noreferrer",className:"rates-whatsapp-button"},"WhatsApp Enquiry ↗")),
+    React.createElement("p",{className:"rates-disclaimer"},"Displayed rates are indicative buying rates and may vary with material quality, condition, quantity and market movement. Final pricing is confirmed after assessment. Copper pricing will be displayed once confirmed."),
     selected?React.createElement("div",{className:"rate-modal-backdrop",onMouseDown:e=>{if(e.target===e.currentTarget)close();}},
       React.createElement("section",{className:"rate-inquiry-modal",role:"dialog","aria-modal":"true","aria-labelledby":"rate-modal-title"},
         React.createElement("button",{type:"button",className:"rate-modal-close","aria-label":"Close inquiry form",onClick:close},"×"),
