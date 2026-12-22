@@ -1117,7 +1117,7 @@ function App() {
           <a className="grecycle-footer-directions" href="https://www.google.com/maps/dir/?api=1&destination=Near+Pawaneshwar+Mandir,+Pimpri+Gaon,+Pimpri+Colony,+Pimpri-Chinchwad,+Pune,+Maharashtra+411017" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Get Directions</a>
         </div>
       </div>
-      <div className="grecycle-footer-bottom"><span>GRE CYCLE SCRAP CENTER © 2026. All Rights Reserved.</span><span>LESS WASTE. MORE VALUE. <b>♻</b></span></div>
+      <div className="grecycle-footer-bottom"><span>Copyright © 2026 GRecycle Scrap Center. All Rights Reserved.</span><span>LESS WASTE. MORE VALUE. <b>♻</b></span></div>
     </footer>
     <div className="float"><a className="btn lime" href=${"tel:" + PHONE}>Call</a><a className="btn" href=${wa("Hello Grecycle")}>WhatsApp</a></div></div>`;
 }
