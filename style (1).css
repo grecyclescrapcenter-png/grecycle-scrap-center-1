@@ -1929,6 +1929,15 @@ section[id]{
 
 /* Centered, full-bleed Grecycle hero — existing content and background retained */
 .hero{
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  border-radius:0!important;
+  clip-path:none!important;
+}
+
+.hero{
   width:100%;
   max-width:none;
   margin:0;
@@ -1988,8 +1997,8 @@ section[id]{
   text-align:center;
 }
 .hero-trust .trust-stars{transform-origin:center}
-.hero::before{
-  background:linear-gradient(90deg,rgba(5,39,29,.88),rgba(5,39,29,.78) 50%,rgba(5,39,29,.88))!important;
+.hero::after{
+  background:linear-gradient(90deg,rgba(5,39,29,.88),rgba(5,39,29,.80) 50%,rgba(5,39,29,.88))!important;
 }
 .hero-backdrop{
   background-size:cover!important;
