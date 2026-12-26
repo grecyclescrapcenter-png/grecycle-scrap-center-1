@@ -926,7 +926,7 @@ function App() {
         </article>`)}
     </div>
     <div className="how-visual">
-      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the GRecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" loading="lazy" decoding="async" />
+      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the GRecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" width="1536" height="1024" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
@@ -1047,7 +1047,7 @@ function App() {
         <div className="industrial-scene" data-industrial-scene>
           <div className="industrial-scene-glow" aria-hidden="true"></div>
           <div className="industrial-scene-frame industrial-scene-frame-contain">
-            <img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Green%20Excavator%20Sorting%20Scrap%20Metal.png" alt="Green excavator sorting scrap metal at an industrial recycling yard" loading="lazy" decoding="async"/>
+            <img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Green%20Excavator%20Sorting%20Scrap%20Metal.png" alt="Green excavator sorting scrap metal at an industrial recycling yard" width="1536" height="1024" loading="lazy" decoding="async"/>
           </div>
           <span className="industrial-leaf industrial-leaf-one" aria-hidden="true"></span>
           <span className="industrial-leaf industrial-leaf-two" aria-hidden="true"></span>
@@ -1131,7 +1131,7 @@ function App() {
             <span className="grecycle-cta-float-icon grecycle-cta-float-three" aria-hidden="true">♻</span>
             <span className="grecycle-cta-float-icon grecycle-cta-float-four" aria-hidden="true">✧</span>
             <div className="grecycle-cta-visual-glow"></div>
-            <img className="grecycle-truck-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png" alt="Gre Cycle eco scrap recycling truck" loading="lazy" decoding="async" />
+            <img className="grecycle-truck-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png" alt="Gre Cycle eco scrap recycling truck" width="1774" height="887" loading="lazy" decoding="async" />
             <div className="grecycle-cta-visual-caption"><span>♻</span><div><strong>Recycle Today</strong><small>Build a cleaner tomorrow</small></div></div>
           </div>
         </div>
