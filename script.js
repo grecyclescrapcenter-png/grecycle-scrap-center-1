@@ -348,7 +348,7 @@ const AREA_SHOP_ADDRESS = "Near Pawaneshwar Mandir, Pimpri Gaon, Pimpri Colony, 
 const AREA_SERVICES = ["Household scrap collection","Office scrap clearance","Commercial scrap collection","Industrial and bulk scrap collection","Iron and metal scrap","Aluminium scrap","Copper scrap","E-waste collection","Old computers and laptops","ACs and electronic appliances","Furniture and bulky scrap","Shop and restaurant scrap"];
 const AREA_MATERIALS = ["Iron and steel","Aluminium","Copper","Brass","Newspapers and books","Cardboard","Plastic","E-waste","Computers and laptops","Batteries","Wires and cables","ACs and refrigerators"];
 const areaUrl = slug => SITE_BASE + "areas/" + slug + "/";
-const areaWa = name => wa("Hello GRecycle Scrap Center, I would like to arrange a scrap pickup in " + name + ". Please confirm pickup availability and timing.");
+const areaWa = name => wa("Hello Grecycle Scrap Center, I would like to arrange a scrap pickup in " + name + ". Please confirm pickup availability and timing.");
 function loadLeafletAssets() {
   if (window.L) return Promise.resolve();
   if (window.__grecycleLeafletPromise) return window.__grecycleLeafletPromise;
@@ -387,13 +387,14 @@ function AreaMap({location}) {
         await loadLeafletAssets();
         if (cancelled) return;
         const hub = await geocode(AREA_SHOP_ADDRESS + ", Pune, India");
-        const selected = location ? await geocode(location.name + ", Pimpri-Chinchwad, Maharashtra, India") : null;
+        const selectedRegion = location && location.region === "Pune" ? "Pune" : "Pimpri-Chinchwad";
+        const selected = location ? await geocode(location.name + ", " + selectedRegion + ", Maharashtra, India") : null;
         if (cancelled) return;
         const fallback = [18.6298,73.7997];
         map = window.L.map(box,{scrollWheelZoom:false}).setView(hub || selected || fallback,12);
         window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
         const markers = window.L.featureGroup().addTo(map);
-        if (hub) window.L.marker(hub).addTo(markers).bindPopup("<strong>GRecycle Scrap Center</strong><br>Shop / pickup hub");
+        if (hub) window.L.marker(hub).addTo(markers).bindPopup("<strong>Grecycle Scrap Center</strong><br>Shop / pickup hub");
         if (selected && location) window.L.marker(selected).addTo(markers).bindPopup("<strong>" + location.name + "</strong><br><span>Ask us to confirm pickup availability</span>").openPopup();
         if (hub && selected) map.fitBounds(markers.getBounds().pad(.25)); else if (hub || selected) map.setView(hub || selected,13);
         setTimeout(()=>{if(map)map.invalidateSize()},150);
@@ -413,7 +414,7 @@ function AreaMap({location}) {
     } else initializeMap();
     return ()=>{cancelled=true;if(observer)observer.disconnect();if(map)map.remove()};
   },[location && location.slug]);
-  return html`<div className="area-map-frame"><div id="grecycle-areas-map" className="area-map-canvas" role="img" aria-label=${location ? "Map showing shop and " + location.name : "Map showing GRecycle Scrap Center shop"}></div><div className="area-map-caption"><span className="area-map-dot"></span>${location ? "Shop hub and " + location.name : "GRecycle Scrap Center pickup hub"}</div></div>`;
+  return html`<div className="area-map-frame"><div id="grecycle-areas-map" className="area-map-canvas" role="img" aria-label=${location ? "Map showing shop and " + location.name : "Map showing Grecycle Scrap Center shop"}></div><div className="area-map-caption"><span className="area-map-dot"></span>${location ? "Shop hub and " + location.name : "Grecycle Scrap Center pickup hub"}</div></div>`;
 }
 function AreasSection() {
   const [selected,setSelected]=useState(null);
@@ -428,7 +429,7 @@ function AreasSection() {
     const fields=["Full Name","Phone Number","Selected City / Area","Scrap Material","Approximate Quantity","Pickup Address","Additional Message"];
     const keys=["name","phone","city","material","quantity","address","message"];
     const lines=fields.map((label,i)=>label+": "+(data.get(keys[i])||"Not provided"));
-    const message="Hello GRecycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\n");
+    const message="Hello Grecycle Scrap Center, I would like to arrange a scrap pickup.\\n\\n"+lines.join("\n");
     window.open(wa(message),"_blank","noopener,noreferrer");
   };
   const groupLinks=items=>items.map(item=>html`<button type="button" className="areas-location-button" key=${item.slug} onClick=${()=>openEnquiry(item)} onMouseEnter=${()=>setSelected(item)} onFocus=${()=>setSelected(item)}>${item.name}<span aria-hidden="true">↗</span></button>`);
@@ -438,20 +439,20 @@ function AreasSection() {
     <div className="areas-feature-grid"><div className="areas-map-column"><${AreaMap} location=${selected}/><p className="areas-map-help">Select a locality to preview its map location, or tap a location below to open its pickup enquiry.</p></div>
     <div className="areas-info-column">
       <article className="areas-info-card"><span className="areas-info-icon">⌂</span><div><h3>Visit Our Shop</h3><p>${AREA_SHOP_ADDRESS}</p><small>Operating hours: 8:00 AM – 10:00 PM.</small><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Near+Pawaneshwar+Mandir+Pimpri+Gaon+Pimpri+Colony+Pune">Get Google Maps directions ↗</a></div></article>
-      <article className="areas-info-card areas-outside-card"><span className="areas-info-icon">＋</span><div><h3>Outside Our Regular Pickup Area?</h3><p>Have a large quantity of scrap or a commercial / industrial lot? Share your location and item details. Our team will confirm whether collection can be arranged.</p><a href=${wa("Hello GRecycle Scrap Center, I am outside your regular pickup areas and have bulk scrap. Can you check collection availability?")}>Ask about bulk pickup ↗</a></div></article>
-      <div className="areas-quick-contact"><a href="tel:+918855884582">☎ Call +91 88558 84582</a><a target="_blank" rel="noopener noreferrer" href=${wa("Hello GRecycle Scrap Center, I want to check scrap pickup availability.")}>WhatsApp Us ↗</a></div>
+      <article className="areas-info-card areas-outside-card"><span className="areas-info-icon">＋</span><div><h3>Outside Our Regular Pickup Area?</h3><p>Have a large quantity of scrap or a commercial / industrial lot? Share your location and item details. Our team will confirm whether collection can be arranged.</p><a href=${wa("Hello Grecycle Scrap Center, I am outside your regular pickup areas and have bulk scrap. Can you check collection availability?")}>Ask about bulk pickup ↗</a></div></article>
+      <div className="areas-quick-contact"><a href="tel:+918855884582">☎ Call +91 88558 84582</a><a target="_blank" rel="noopener noreferrer" href=${wa("Hello Grecycle Scrap Center, I want to check scrap pickup availability.")}>WhatsApp Us ↗</a></div>
     </div></div>
     <div className="areas-directory"><div className="areas-directory-heading"><div><span>FIND YOUR LOCALITY</span><h3>Choose your area</h3></div><p>Tap any location to view collection details, accepted materials and contact options.</p></div>
       <div className="areas-groups"><section className="areas-group"><h4><span>01</span> Pune</h4><div className="areas-location-links">${groupLinks(pune)}</div></section><section className="areas-group"><h4><span>02</span> PCMC</h4><div className="areas-location-links">${groupLinks(pcmc)}</div></section></div>
     </div>
-    ${enquiryArea?html`<div className="pickup-modal-backdrop" role="presentation" onClick=${closeEnquiry}><section className="pickup-modal" role="dialog" aria-modal="true" aria-labelledby="pickup-modal-title" onClick=${e=>e.stopPropagation()}><button type="button" className="pickup-modal-close" aria-label="Close pickup enquiry form" onClick=${closeEnquiry}>×</button><div className="pickup-modal-kicker">GRE CYCLE SCRAP CENTER • PICKUP REQUEST</div><h3 id="pickup-modal-title">Book Your Scrap Pickup</h3><p className="pickup-modal-intro">Share your details and we’ll receive your enquiry directly on WhatsApp.</p><form className="pickup-enquiry-form" onSubmit=${submitEnquiry}><label>Full Name<input name="name" type="text" placeholder="Enter your full name" required/></label><label>Phone Number<input name="phone" type="tel" inputMode="tel" pattern="[0-9+() -]{7,18}" placeholder="Enter your phone number" required/></label><label>Selected City / Area<input name="city" type="text" value=${enquiryArea} readOnly required/></label><label>Scrap Material<select name="material" required defaultValue=""><option value="" disabled>Select scrap material</option><option>Iron / Metal</option><option>Aluminium</option><option>Copper</option><option>Newspaper / Paper</option><option>Cardboard</option><option>Old Computers / Laptops</option><option>E-waste</option><option>AC / Appliances</option><option>Furniture</option><option>Mixed / Industrial Scrap</option><option>Other</option></select></label><label>Approximate Quantity<input name="quantity" type="text" placeholder="e.g. 50 kg, 2 bags, bulk lot" required/></label><label className="pickup-form-full">Pickup Address<textarea name="address" rows="2" placeholder="Enter complete pickup address" required></textarea></label><label className="pickup-form-full">Additional Message<textarea name="message" rows="2" placeholder="Any additional details (optional)"></textarea></label><button className="pickup-submit-whatsapp" type="submit">Submit on WhatsApp <span>↗</span></button></form></section></div>`:null}
+    ${enquiryArea?html`<div className="pickup-modal-backdrop" role="presentation" onClick=${closeEnquiry}><section className="pickup-modal" role="dialog" aria-modal="true" aria-labelledby="pickup-modal-title" onClick=${e=>e.stopPropagation()}><button type="button" className="pickup-modal-close" aria-label="Close pickup enquiry form" onClick=${closeEnquiry}>×</button><div className="pickup-modal-kicker">Grecycle Scrap Center • PICKUP REQUEST</div><h3 id="pickup-modal-title">Book Your Scrap Pickup</h3><p className="pickup-modal-intro">Share your details and we’ll receive your enquiry directly on WhatsApp.</p><form className="pickup-enquiry-form" onSubmit=${submitEnquiry}><label>Full Name<input name="name" type="text" placeholder="Enter your full name" required/></label><label>Phone Number<input name="phone" type="tel" inputMode="tel" pattern="[0-9+() -]{7,18}" placeholder="Enter your phone number" required/></label><label>Selected City / Area<input name="city" type="text" value=${enquiryArea} readOnly required/></label><label>Scrap Material<select name="material" required defaultValue=""><option value="" disabled>Select scrap material</option><option>Iron / Metal</option><option>Aluminium</option><option>Copper</option><option>Newspaper / Paper</option><option>Cardboard</option><option>Old Computers / Laptops</option><option>E-waste</option><option>AC / Appliances</option><option>Furniture</option><option>Mixed / Industrial Scrap</option><option>Other</option></select></label><label>Approximate Quantity<input name="quantity" type="text" placeholder="e.g. 50 kg, 2 bags, bulk lot" required/></label><label className="pickup-form-full">Pickup Address<textarea name="address" rows="2" placeholder="Enter complete pickup address" required></textarea></label><label className="pickup-form-full">Additional Message<textarea name="message" rows="2" placeholder="Any additional details (optional)"></textarea></label><button className="pickup-submit-whatsapp" type="submit">Submit on WhatsApp <span>↗</span></button></form></section></div>`:null}
     </div></section>`;
 }
 function AreaDetail({area}) {
   const nearby=AREA_LOCATIONS.filter(x=>x.slug!==area.slug&&x.region===area.region&&AREA_PAGE_SLUGS.has(x.slug)).slice(0,6);
   useEffect(()=>{
-    document.title="Scrap Pickup Enquiries in "+area.name+" | GRecycle Scrap Center";
-    const meta=document.querySelector('meta[name="description"]'); if(meta)meta.content="Ask GRecycle Scrap Center about scrap pickup availability in "+area.name+". Share your exact address, scrap type and quantity for a collection check.";
+    document.title="Scrap Pickup Enquiries in "+area.name+" | Grecycle Scrap Center";
+    const meta=document.querySelector('meta[name="description"]'); if(meta)meta.content="Ask Grecycle Scrap Center about scrap pickup availability in "+area.name+". Share your exact address, scrap type and quantity for a collection check.";
     const canonical=document.querySelector('link[rel="canonical"]'); if(canonical)canonical.href=window.location.origin+window.location.pathname;
     let robots=document.querySelector('meta[name="robots"]');
     if(!robots){robots=document.createElement("meta");robots.name="robots";document.head.appendChild(robots);}
@@ -459,13 +460,13 @@ function AreaDetail({area}) {
     window.scrollTo(0,0);
   },[area.slug]);
   return html`<main className="area-detail-page">
-    <div className="area-detail-top"><a href=${SITE_BASE+"#areas"}>← Back to Areas We Cover</a><a href=${SITE_BASE}>GRecycle Scrap Center</a></div>
-    <section className="area-detail-hero"><div className="areas-kicker"><span></span> GRE CYCLE SCRAP CENTER • ${area.region}</div><h1>Scrap Pickup in ${area.name}</h1><p>Looking to sell scrap in ${area.name}? GRecycle Scrap Center helps households, offices, shops and businesses arrange convenient scrap collection. Share your items, approximate quantity and exact address so our team can confirm pickup availability and timing.</p><div className="area-detail-actions"><a className="area-call-button" href="tel:+918855884582">☎ Call Now</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp Pickup ↗</a></div><small>Pickup is confirmed individually based on your exact address, scrap type and quantity.</small></section>
+    <div className="area-detail-top"><a href=${SITE_BASE+"#areas"}>← Back to Areas We Cover</a><a href=${SITE_BASE}>Grecycle Scrap Center</a></div>
+    <section className="area-detail-hero"><div className="areas-kicker"><span></span> Grecycle Scrap Center • ${area.region}</div><h1>Scrap Pickup in ${area.name}</h1><p>Looking to sell scrap in ${area.name}? Grecycle Scrap Center helps households, offices, shops and businesses arrange convenient scrap collection. Share your items, approximate quantity and exact address so our team can confirm pickup availability and timing.</p><div className="area-detail-actions"><a className="area-call-button" href="tel:+918855884582">☎ Call Now</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp Pickup ↗</a></div><small>Pickup is confirmed individually based on your exact address, scrap type and quantity.</small></section>
     <div className="area-detail-grid"><section className="area-detail-content">
       <article className="area-detail-card"><span className="areas-kicker">COLLECTION SERVICES</span><h2>Scrap collection services in ${area.name}</h2><p>We handle pickup enquiries for residential, workplace and bulk scrap in ${area.name}. Contact us with photos or an item list to help our team understand the collection.</p><div className="area-service-list">${AREA_SERVICES.map(s=>html`<span key=${s}><b>✓</b>${s}</span>`)}</div></article>
       <article className="area-detail-card"><span className="areas-kicker">MATERIALS WE COLLECT</span><h2>Accepted scrap materials</h2><div className="area-material-tags">${AREA_MATERIALS.map(s=>html`<span key=${s}>${s}</span>`)}</div><p className="area-detail-note">Final acceptance depends on material, condition, quantity and pickup assessment. Please confirm unusual or specialised items with our team.</p></article>
       <article className="area-detail-card"><span className="areas-kicker">PICKUP INFORMATION</span><h2>Home, office and bulk pickup</h2><div className="area-pickup-types"><div><b>⌂ Home pickup</b><p>Household metal, paper, appliances and other recyclable scrap.</p></div><div><b>▦ Office &amp; commercial</b><p>Office clear-outs, shop fixtures, computers, cables and business scrap.</p></div><div><b>⚙ Industrial &amp; bulk</b><p>Factories, workshops, warehouses and larger scrap lots. Contact us for an availability check.</p></div></div></article>
-      <article className="area-detail-card"><span className="areas-kicker">LOCATION MAP</span><h2>Find ${area.name}</h2><${AreaMap} location=${area}/><a className="area-directions-link" target="_blank" rel="noopener noreferrer" href=${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(area.name+", Pimpri-Chinchwad, Maharashtra")}>Open ${area.name} in Google Maps ↗</a></article>
+      <article className="area-detail-card"><span className="areas-kicker">LOCATION MAP</span><h2>Find ${area.name}</h2><${AreaMap} location=${area}/><a className="area-directions-link" target="_blank" rel="noopener noreferrer" href=${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(area.name+", "+(area.region==="Pune"?"Pune":"Pimpri-Chinchwad")+", Maharashtra")}>Open ${area.name} in Google Maps ↗</a></article>
     </section><aside className="area-detail-sidebar"><article className="area-detail-card area-sidebar-contact"><h2>Book a scrap pickup</h2><p>Tell us what you want to sell and where the scrap is located.</p><a className="area-call-button" href="tel:+918855884582">Call +91 88558 84582</a><a className="area-wa-button" target="_blank" rel="noopener noreferrer" href=${areaWa(area.name)}>WhatsApp about ${area.name}</a><hr/><b>Shop address</b><p>${AREA_SHOP_ADDRESS}</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Near+Pawaneshwar+Mandir+Pimpri+Gaon+Pimpri+Colony+Pune">Shop directions ↗</a></article>
       <article className="area-detail-card"><h3>Questions about pickup in ${area.name}</h3><details><summary>Do you collect scrap from homes in ${area.name}?</summary><p>We accept home pickup enquiries in ${area.name}. Share your exact address and scrap details so the team can confirm availability.</p></details><details><summary>Do you collect office and commercial scrap?</summary><p>Contact us with the type and approximate quantity of scrap. We will check collection requirements and confirm.</p></details><details><summary>Can you collect industrial or bulk scrap?</summary><p>For larger lots, send an item list or photos on WhatsApp. Collection outside regular routes is assessed individually.</p></details><details><summary>How do I book a pickup?</summary><p>Call or WhatsApp +91 88558 84582 with your name, location and scrap details.</p></details></article></aside></div>
     <section className="area-nearby"><div><span className="areas-kicker">EXPLORE MORE</span><h2>Other areas we cover</h2></div><div>${nearby.map(x=>html`<a key=${x.slug} href=${areaUrl(x.slug)}>${x.name} ↗</a>`)}</div><a href=${SITE_BASE+"#areas"}>Back to all service areas</a></section>
@@ -481,7 +482,7 @@ const faqs = [
   ["Do you collect old computers, laptops and electronic waste?","Yes, we accept enquiries for old computers, laptops and various electronic scrap materials. Contact us to confirm the items accepted."],
   ["Do you offer bulk scrap collection in Bhosari MIDC and industrial areas?","We accept industrial and bulk scrap collection enquiries in Bhosari MIDC and nearby industrial areas. Contact our team to discuss your requirements."],
   ["How can I sell scrap from my home or apartment in Pune?","Simply contact us through WhatsApp or phone and share your scrap details and address. Our team will help you check pickup availability."],
-  ["How can I contact GRecycle Scrap Center?","Call us at +91 88558 84582 or contact us through WhatsApp to enquire about scrap collection services in Pune and Pimpri-Chinchwad."]
+  ["How can I contact Grecycle Scrap Center?","Call us at +91 88558 84582 or contact us through WhatsApp to enquire about scrap collection services in Pune and Pimpri-Chinchwad."]
 ];
 
 
@@ -553,7 +554,7 @@ function Rates() {
       return;
     }
     setError("");
-    const message=["Hello GRE CYCLE SCRAP CENTER,","","I want to sell the following scrap:","",
+    const message=["Hello Grecycle Scrap Center,","","I want to sell the following scrap:","",
       "Product: "+selected.name,"Rate: "+selected.price+"/"+selected.unit.replace("per ",""),
       "Quantity: "+d.quantity,"Name: "+d.name,"Mobile: "+d.mobile,"Pickup Address: "+d.address,
       "Additional Message: "+(d.message||"Not provided"),"",
@@ -563,7 +564,7 @@ function Rates() {
   };
   return React.createElement("section",{id:"rates",className:"rates-catalogue"},
     React.createElement("div",{className:"rates-catalogue-heading"},
-      React.createElement("span",{className:"rates-eyebrow"},"GRE CYCLE SCRAP CENTER • SCRAP BUYING RATES"),
+      React.createElement("span",{className:"rates-eyebrow"},"Grecycle Scrap Center • SCRAP BUYING RATES"),
       React.createElement("h2",null,"Scrap Rates in Pune & Products"),
       React.createElement("p",null,"Explore our scrap buying rates and request your best pickup price directly on WhatsApp.")),
     React.createElement("label",{className:"rates-search-wrap"},
@@ -585,7 +586,7 @@ function Rates() {
     selected?React.createElement("div",{className:"rate-modal-backdrop",onMouseDown:e=>{if(e.target===e.currentTarget)close();}},
       React.createElement("section",{className:"rate-inquiry-modal",role:"dialog","aria-modal":"true","aria-labelledby":"rate-modal-title"},
         React.createElement("button",{type:"button",className:"rate-modal-close","aria-label":"Close inquiry form",onClick:close},"×"),
-        React.createElement("span",{className:"rates-eyebrow"},"GRE CYCLE SCRAP CENTER • PRODUCT ENQUIRY"),
+        React.createElement("span",{className:"rates-eyebrow"},"Grecycle Scrap Center • PRODUCT ENQUIRY"),
         React.createElement("h3",{id:"rate-modal-title"},"Get Your Best Scrap Price"),
         React.createElement("div",{className:"rate-selected-product"},
           React.createElement("div",{className:"rate-modal-art"},React.createElement(RateIllustration,{type:selected.icon})),
@@ -695,7 +696,7 @@ function FAQSection() {
   return html`<section id="faq" aria-labelledby="faq-title">
     <div className="faq-inner">
       <div className="faq-heading">
-        <span className="faq-eyebrow">GRE CYCLE SCRAP CENTER</span>
+        <span className="faq-eyebrow">Grecycle Scrap Center</span>
         <h2 id="faq-title">Scrap Pickup in Pune: Frequently Asked Questions</h2>
         <p>Everything you need to know about scrap collection in Pune and Pimpri-Chinchwad.</p>
       </div>
@@ -850,7 +851,7 @@ function App() {
   if(currentArea)return html`<${AreaDetail} area=${currentArea} />`;
   return html`<div>
     <header className="site-header">
-      <a className="site-brand" href="#home" aria-label="GRecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="GRecycle Scrap Center" width="190" height="58" loading="eager" decoding="sync" fetchpriority="high" /></a>
+      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center" width="190" height="58" loading="eager" decoding="sync" fetchpriority="high" /></a>
       <button className="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="grecycle-main-nav"><span></span><span></span><span></span></button>
       <nav id="grecycle-main-nav" className="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
@@ -866,12 +867,12 @@ function App() {
       <div id="google_translate_element" className="google-translate-hidden" aria-hidden="true"></div>
       <a className="nav-call" href=${"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
     </header>
-    <section id="home" className="hero" aria-label="GRecycle Scrap Center introduction">
+    <section id="home" className="hero" aria-label="Grecycle Scrap Center introduction">
       <div className="hero-backdrop" aria-hidden="true"></div><div className="hero-ambient" aria-hidden="true"></div><div className="hero-particles" aria-hidden="true"></div>
       <div className="hero-copy">
         <div className="hero-eyebrow"><span className="status-dot"></span> FREE DOORSTEP SCRAP PICKUP</div>
         <h1><span className="hero-word">Scrap</span> <span className="hero-word hero-word-trusted">Dealer</span> <span className="hero-word">in</span> <span className="hero-word">Pune</span> <span className="hero-word">&amp;</span> <span className="hero-word">Pimpri-Chinchwad</span></h1>
-        <p>Sell iron, copper, aluminium, steel, paper, plastic, appliances and e-waste to GRecycle Scrap Center. We review household, office and business scrap pickup requests across Pune; availability is confirmed for your exact address, material and quantity.</p>
+        <p>Sell iron, copper, aluminium, steel, paper, plastic, appliances and e-waste to Grecycle Scrap Center. We review household, office and business scrap pickup requests across Pune; availability is confirmed for your exact address, material and quantity.</p>
         <div className="hero-actions">
           <a className="hero-call" href=${"tel:" + PHONE}>Call for Free Pickup <span className="hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"/></svg></span></a>
           <a className="hero-whatsapp" href="https://wa.me/918855884582?text=Hello%20Grecycle%2C%20I%20want%20to%20sell%20scrap">WhatsApp Us <span className="hero-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.52 3.48A11.83 11.83 0 0012.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.31-1.65a11.9 11.9 0 005.67 1.44h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 00-3.47-8.43zM12.1 21.77a9.9 9.9 0 01-5.05-1.39l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 01-1.52-5.23c0-5.47 4.45-9.92 9.93-9.92a9.86 9.86 0 017.02 2.91 9.86 9.86 0 012.9 7.02c0 5.48-4.45 9.93-9.93 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg></span></a>
@@ -926,7 +927,7 @@ function App() {
         </article>`)}
     </div>
     <div className="how-visual">
-      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the GRecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" width="1536" height="1024" loading="lazy" decoding="async" />
+      <img src="How%20It%20Works_%20Scrap%20Recycling%20Guide.png" alt="How the Grecycle scrap collection process works: contact us, share scrap details, schedule pickup and get paid" width="1536" height="1024" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
@@ -934,7 +935,7 @@ function App() {
       <div className="about-copy about-reveal">
         <span className="about-eyebrow"><i aria-hidden="true"></i> ABOUT GRE CYCLE</span>
         <h2 id="about-title">Scrap Collection &amp; Recycling in Pune</h2>
-        <p>At GRecycle, we believe scrap is not waste but an opportunity to build a cleaner and more sustainable future. We are a trusted scrap collection and recycling service helping households, offices, commercial spaces and industries sell unwanted scrap conveniently. Whether you are looking for a scrap dealer near you or a scrap shop in Pune, our Pimpri Gaon team makes the process simple, from old ACs, refrigerators and computers to iron, aluminium, copper, paper and cardboard. We offer convenient doorstep pickup, transparent weighing and fair pricing, with pickup availability confirmed before scheduling. Our goal is to make scrap selling a smooth, transparent and rewarding experience for everyone.</p>
+        <p>At Grecycle, we believe scrap is not waste but an opportunity to build a cleaner and more sustainable future. We are a trusted scrap collection and recycling service helping households, offices, commercial spaces and industries sell unwanted scrap conveniently. Whether you are looking for a scrap dealer near you or a scrap shop in Pune, our Pimpri Gaon team makes the process simple, from old ACs, refrigerators and computers to iron, aluminium, copper, paper and cardboard. We offer convenient doorstep pickup, transparent weighing and fair pricing, with pickup availability confirmed before scheduling. Our goal is to make scrap selling a smooth, transparent and rewarding experience for everyone.</p>
         <div className="about-highlights" aria-label="Grecycle service highlights">
           <div className="about-highlight" key="0"><span aria-hidden="true">✓</span>A Wide Range of Scrap Materials</div><div className="about-highlight" key="1"><span aria-hidden="true">✓</span>Free Doorstep Scrap Pickup</div><div className="about-highlight" key="2"><span aria-hidden="true">✓</span>Transparent Weighing</div><div className="about-highlight" key="3"><span aria-hidden="true">✓</span>Fair and Competitive Scrap Rates</div><div className="about-highlight" key="4"><span aria-hidden="true">✓</span>Fast Cash or UPI Payments</div><div className="about-highlight" key="5"><span aria-hidden="true">✓</span>Residential, Commercial and Industrial Collection</div>
         </div>
@@ -944,7 +945,7 @@ function App() {
         </div>
       </div>
       <div className="about-image-wrap about-reveal">
-        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20photo.png" alt="GRecycle Scrap Center team photograph" width="1398" height="1122" loading="lazy" decoding="async" />
+        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20photo.png" alt="Grecycle Scrap Center team photograph" width="1398" height="1122" loading="lazy" decoding="async" />
         <span className="about-image-accent" aria-hidden="true"></span>
       </div>
     </section>
@@ -975,7 +976,7 @@ function App() {
             </article>
             <article className="review-card review-small review-reveal">
               <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p>Very good experience with GRecycle Scrap Center. Quick response, smooth pickup and cooperative staff.</p>
+              <p>Very good experience with Grecycle Scrap Center. Quick response, smooth pickup and cooperative staff.</p>
               <div className="review-customer"><span className="review-avatar avatar-peach">A</span><strong>Aftab</strong></div>
             </article>
             <article className="review-card review-small review-reveal">
@@ -1180,7 +1181,7 @@ function App() {
       <div className="grecycle-contact-shell">
         <div className="grecycle-contact-info">
           
-          <a className="grecycle-footer-logo" href="#home" aria-label="GRecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="GRecycle Scrap Center official logo" width="290" height="140" loading="lazy" decoding="async" /></a><h2>GRecycle <em>Scrap Center</em></h2>
+          <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center official logo" width="290" height="140" loading="lazy" decoding="async" /></a><h2>Grecycle <em>Scrap Center</em></h2>
           <p className="grecycle-footer-description">Your trusted scrap collection and recycling partner in Pimpri-Chinchwad and Pune. We provide convenient scrap pickup services for homes, offices, shops and industries.</p>
           <div className="grecycle-footer-detail"><span aria-hidden="true">☎</span><div><small>CALL US</small><a href="tel:+918855884582">+91 88558 84582</a></div></div>
           <div className="grecycle-footer-detail"><span aria-hidden="true">✉</span><div><small>EMAIL US</small><a href="mailto:grecyclescrapcenter@gmail.com">grecyclescrapcenter@gmail.com</a></div></div>
@@ -1190,14 +1191,14 @@ function App() {
             <a className="grecycle-footer-whatsapp" href="https://wa.me/918855884582" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> WhatsApp Us <b aria-hidden="true">↗</b></a>
             <a className="grecycle-footer-profile" href="https://share.google/NzBskHmkRhqEyQV64" target="_blank" rel="noopener noreferrer">View Our Google Business Profile <b aria-hidden="true">↗</b></a>
           </div>
-          <div className="grecycle-footer-social" aria-label="Follow GRecycle Scrap Center on social media">
+          <div className="grecycle-footer-social" aria-label="Follow Grecycle Scrap Center on social media">
             <span className="grecycle-footer-social-label">FOLLOW US</span>
             <div className="grecycle-footer-social-links">
-              <a className="grecycle-social-link grecycle-social-instagram" href="https://www.instagram.com/grecycle_scrap_center?bqrl=MTNpMHNua2w0cDlzOQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Follow GRecycle Scrap Center on Instagram" title="Instagram">
+              <a className="grecycle-social-link grecycle-social-instagram" href="https://www.instagram.com/grecycle_scrap_center?bqrl=MTNpMHNua2w0cDlzOQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Follow Grecycle Scrap Center on Instagram" title="Instagram">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg>
                 <span>Instagram</span>
               </a>
-              <a className="grecycle-social-link grecycle-social-facebook" href="https://www.facebook.com/share/1GynUDAnNH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit GRecycle Scrap Center on Facebook" title="Facebook">
+              <a className="grecycle-social-link grecycle-social-facebook" href="https://www.facebook.com/share/1GynUDAnNH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit Grecycle Scrap Center on Facebook" title="Facebook">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg>
                 <span>Facebook</span>
               </a>
@@ -1206,11 +1207,11 @@ function App() {
         </div>
         <div className="grecycle-footer-map-column">
           <div className="grecycle-footer-map-heading"><div><span>FIND OUR LOCATION</span><h3>Visit Our Scrap Center</h3></div><span className="grecycle-footer-map-pin" aria-hidden="true">⌖</span></div>
-          <div className="grecycle-footer-map-frame"><iframe title="GRE CYCLE SCRAP CENTER business location near Pawaneshwar Mandir, Pimpri Gaon" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Near+Pawaneshwar+Mandir,+Pimpri+Gaon,+Pimpri+Colony,+Pimpri-Chinchwad,+Pune,+Maharashtra+411017&output=embed" allowFullScreen></iframe></div>
+          <div className="grecycle-footer-map-frame"><iframe title="Grecycle Scrap Center business location near Pawaneshwar Mandir, Pimpri Gaon" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Near+Pawaneshwar+Mandir,+Pimpri+Gaon,+Pimpri+Colony,+Pimpri-Chinchwad,+Pune,+Maharashtra+411017&output=embed" allowFullScreen></iframe></div>
           <a className="grecycle-footer-directions" href="https://www.google.com/maps/dir/?api=1&destination=Near+Pawaneshwar+Mandir,+Pimpri+Gaon,+Pimpri+Colony,+Pimpri-Chinchwad,+Pune,+Maharashtra+411017" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Get Directions</a>
         </div>
       </div>
-      <div className="grecycle-footer-bottom"><span>Copyright © 2026 GRecycle Scrap Center. All Rights Reserved.</span><span>LESS WASTE. MORE VALUE. <b>♻</b></span></div>
+      <div className="grecycle-footer-bottom"><span>Copyright © 2026 Grecycle Scrap Center. All Rights Reserved.</span><span>LESS WASTE. MORE VALUE. <b>♻</b></span></div>
     </footer>
     <div className="float"><a className="btn lime" href=${"tel:" + PHONE}>Call</a><a className="btn" href=${wa("Hello Grecycle")}>WhatsApp</a></div></div>`;
 }
