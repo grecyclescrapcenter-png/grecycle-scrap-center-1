@@ -77,7 +77,7 @@ const rates = [
   {
     "name": "Glass",
     "category": "Metal Scrap",
-    "price": "₹0",
+    "price": "₹2",
     "unit": "per kg",
     "icon": "glass"
   },
