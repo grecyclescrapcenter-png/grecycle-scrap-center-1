@@ -579,7 +579,7 @@ const ENQUIRY_PRODUCT_GROUPS = [
 function Form() {
   const [error, setError] = useState("");
   const [productQuery, setProductQuery] = useState("");
-  const [selectedProduct, setSelectedProduct] = useState("");
+  const [selectedProducts, setSelectedProducts] = useState([]);
   const [productMenuOpen, setProductMenuOpen] = useState(false);
   const [activeProductIndex, setActiveProductIndex] = useState(0);
   const allProducts = ENQUIRY_PRODUCT_GROUPS.flatMap(group => group.products);
@@ -589,27 +589,35 @@ function Form() {
   })).filter(group => group.products.length);
   const filteredProducts = filteredGroups.flatMap(group => group.products);
 
-  function chooseProduct(product) {
-    setSelectedProduct(product);
-    setProductQuery(product);
-    setProductMenuOpen(false);
+  function toggleProduct(product) {
+    if (!allProducts.includes(product)) return;
+    setSelectedProducts(current => current.includes(product)
+      ? current.filter(item => item !== product)
+      : [...current, product]);
+    setError("");
+    setProductQuery("");
+    setProductMenuOpen(true);
     setActiveProductIndex(0);
+  }
+  function removeProduct(product) {
+    setSelectedProducts(current => current.filter(item => item !== product));
   }
   function send(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    if (!d.Name.trim() || !d.Address.trim() || !/^(91)?[6-9]\d{9}$/.test(d.Phone.replace(/[+\s()-]/g, "")))
+    if (!d.Name.trim() || !d.Address.trim() || !/^(91)?[6-9]\\d{9}$/.test(d.Phone.replace(/[+\\s()-]/g, "")))
       return setError("Enter your name, a valid mobile number and the pickup address.");
-    if (!selectedProduct || !allProducts.includes(selectedProduct))
-      return setError("Please search for and select a product from the list.");
+    if (!selectedProducts.length || selectedProducts.some(product => !allProducts.includes(product)))
+      return setError("Please select at least one product from the list.");
     setError("");
-    location.href = wa("Pickup enquiry\n" + Object.entries(d).map(x => x.join(": ")).join("\n"));
+    d.Products = selectedProducts.join(", ");
+    location.href = wa("Pickup enquiry\\n" + Object.entries(d).map(x => x.join(": ")).join("\\n"));
   }
   function handleProductKeyDown(e) {
     if (e.key === "Escape") { setProductMenuOpen(false); return; }
     if (e.key === "ArrowDown") { e.preventDefault(); setProductMenuOpen(true); setActiveProductIndex(i => Math.min(i + 1, filteredProducts.length - 1)); return; }
     if (e.key === "ArrowUp") { e.preventDefault(); setActiveProductIndex(i => Math.max(i - 1, 0)); return; }
-    if (e.key === "Enter" && productMenuOpen && filteredProducts.length) { e.preventDefault(); chooseProduct(filteredProducts[Math.max(0, Math.min(activeProductIndex, filteredProducts.length - 1))]); }
+    if (e.key === "Enter" && productMenuOpen && filteredProducts.length) { e.preventDefault(); toggleProduct(filteredProducts[Math.max(0, Math.min(activeProductIndex, filteredProducts.length - 1))]); }
   }
   return html`<section id="contact">
     <div className="pickup-nature-layer" aria-hidden="true">
@@ -621,21 +629,25 @@ function Form() {
     <label className="enquiry-form-label">Your Name<input name="Name" placeholder="Enter your name" aria-label="Your Name" autoComplete="name" required /></label>
     <label className="enquiry-form-label">Phone Number<input name="Phone" type="tel" inputMode="tel" placeholder="Enter your phone number" aria-label="Phone Number" autoComplete="tel" required /></label>
     <div className="enquiry-product-field">
-      <label htmlFor="enquiry-product-search">Select Product</label>
-      <input id="enquiry-product-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded=${productMenuOpen} aria-controls="enquiry-product-options" aria-label="Search and select a scrap product" placeholder="Search products (e.g. copper, AC, laptop)..." value=${productQuery} onFocus=${()=>setProductMenuOpen(true)} onBlur=${()=>window.setTimeout(()=>setProductMenuOpen(false),120)} onChange=${e=>{setProductQuery(e.target.value);setSelectedProduct("");setProductMenuOpen(true);setActiveProductIndex(0);}} onKeyDown=${handleProductKeyDown} autoComplete="off" />
-      <input type="hidden" name="Category" value=${selectedProduct} />
-      ${productMenuOpen?html`<div className="enquiry-product-options" id="enquiry-product-options" role="listbox" aria-label="Available scrap products">
+      <label htmlFor="enquiry-product-search">Select Products <span className="enquiry-product-hint">(choose one or more)</span></label>
+      <input id="enquiry-product-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded=${productMenuOpen} aria-controls="enquiry-product-options" aria-label="Search and select multiple scrap products" placeholder="Search products (e.g. copper, AC, laptop)..." value=${productQuery} onFocus=${()=>setProductMenuOpen(true)} onBlur=${()=>window.setTimeout(()=>setProductMenuOpen(false),160)} onChange=${e=>{setProductQuery(e.target.value);setProductMenuOpen(true);setActiveProductIndex(0);}} onKeyDown=${handleProductKeyDown} autoComplete="off" />
+      ${selectedProducts.length?html`<div className="enquiry-selected-products" aria-label="Selected products">
+        <div className="enquiry-selected-products-heading"><span>${selectedProducts.length} selected</span><button type="button" onClick=${()=>setSelectedProducts([])}>Clear all</button></div>
+        <div className="enquiry-selected-product-chips">${selectedProducts.map(product=>html`<span className="enquiry-selected-product-chip" key=${product}>${product}<button type="button" aria-label=${"Remove "+product} onClick=${()=>removeProduct(product)}>×</button></span>`)}</div>
+      </div>`:null}
+      ${selectedProducts.map(product=>html`<input type="hidden" name="Products" value=${product} key=${product} />`)}
+      ${productMenuOpen?html`<div className="enquiry-product-options" id="enquiry-product-options" role="listbox" aria-multiselectable="true" aria-label="Available scrap products">
         ${filteredGroups.length?filteredGroups.map(group=>html`<div className="enquiry-product-group" key=${group.category}>
           <div className="enquiry-product-group-title">${group.category}</div>
-          ${group.products.map(product=>html`<button type="button" role="option" aria-selected=${selectedProduct===product} className="enquiry-product-option" key=${product} onPointerDown=${e=>e.preventDefault()} onMouseDown=${e=>e.preventDefault()} onClick=${()=>chooseProduct(product)}>${product}</button>`)}
+          ${group.products.map(product=>html`<button type="button" role="option" aria-selected=${selectedProducts.includes(product)} className="enquiry-product-option" key=${product} onPointerDown=${e=>e.preventDefault()} onMouseDown=${e=>e.preventDefault()} onClick=${()=>toggleProduct(product)}><span className="enquiry-product-checkbox" aria-hidden="true">${selectedProducts.includes(product)?"✓":""}</span>${product}</button>`)}
         </div>`):html`<p className="enquiry-product-empty">No matching products. Try another search or choose “Other / Not Listed”.</p>`}
       </div>`:null}
-      ${selectedProduct?html`<small className="enquiry-product-selected">Selected: ${selectedProduct}</small>`:null}
     </div>
     <input name="Quantity" placeholder="Approximate quantity" aria-label="Approximate quantity" />
     <textarea name="Address" placeholder="Pickup address" aria-label="Pickup address"></textarea>
     <textarea name="Message" placeholder="Additional message" aria-label="Additional message"></textarea>
     <button className="btn">Send on WhatsApp</button><p role="alert">${error}</p></form></section>`;
+}
 }
 
 function FAQSection() {
