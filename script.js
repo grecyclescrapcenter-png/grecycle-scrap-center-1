@@ -605,7 +605,7 @@ function Form() {
   function send(e) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    if (!d.Name.trim() || !d.Address.trim() || !/^(91)?[6-9]\\d{9}$/.test(d.Phone.replace(/[+\\s()-]/g, "")))
+    if (!d.Name.trim() || !d.Address.trim() || !/^(91)?[6-9]\d{9}$/.test(d.Phone.replace(/[+\s()-]/g, "")))
       return setError("Enter your name, a valid mobile number and the pickup address.");
     if (!selectedProducts.length || selectedProducts.some(product => !allProducts.includes(product)))
       return setError("Please select at least one product from the list.");
