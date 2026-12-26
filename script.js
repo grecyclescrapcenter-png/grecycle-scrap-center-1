@@ -648,7 +648,6 @@ function Form() {
     <textarea name="Message" placeholder="Additional message" aria-label="Additional message"></textarea>
     <button className="btn">Send on WhatsApp</button><p role="alert">${error}</p></form></section>`;
 }
-}
 
 function FAQSection() {
   const [openIndex, setOpenIndex] = useState(-1);
