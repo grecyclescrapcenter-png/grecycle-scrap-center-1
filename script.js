@@ -1138,6 +1138,19 @@ function App() {
             <a className="grecycle-footer-whatsapp" href="https://wa.me/918855884582" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> WhatsApp Us <b aria-hidden="true">↗</b></a>
             <a className="grecycle-footer-profile" href="https://share.google/NzBskHmkRhqEyQV64" target="_blank" rel="noopener noreferrer">View Our Google Business Profile <b aria-hidden="true">↗</b></a>
           </div>
+          <div className="grecycle-footer-social" aria-label="Follow GRecycle Scrap Center on social media">
+            <span className="grecycle-footer-social-label">FOLLOW US</span>
+            <div className="grecycle-footer-social-links">
+              <a className="grecycle-social-link grecycle-social-instagram" href="https://www.instagram.com/grecycle_scrap_center?bqrl=MTNpMHNua2w0cDlzOQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Follow GRecycle Scrap Center on Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a className="grecycle-social-link grecycle-social-facebook" href="https://www.facebook.com/share/1GynUDAnNH/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit GRecycle Scrap Center on Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg>
+                <span>Facebook</span>
+              </a>
+            </div>
+          </div>
         </div>
         <div className="grecycle-footer-map-column">
           <div className="grecycle-footer-map-heading"><div><span>FIND OUR LOCATION</span><h3>Visit Our Scrap Center</h3></div><span className="grecycle-footer-map-pin" aria-hidden="true">⌖</span></div>
