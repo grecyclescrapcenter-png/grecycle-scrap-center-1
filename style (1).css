@@ -2859,3 +2859,17 @@ body{top:0!important}
 .grecycle-social-link:hover,.grecycle-social-link:focus-visible{transform:translateY(-3px);background:rgba(200,244,90,.13);border-color:#c8f45a;box-shadow:0 8px 20px rgba(0,0,0,.16);outline:none}
 .grecycle-social-link:focus-visible{outline:2px solid #c8f45a;outline-offset:3px}
 @media(max-width:760px){.grecycle-footer-social-links{gap:9px}.grecycle-social-link{min-height:44px}}
+
+/* Multi-product selector in the final pickup enquiry form */
+#contact .enquiry-product-hint{color:#66806d;font-size:.78em;font-weight:600}
+#contact .enquiry-selected-products{margin:9px 0 10px;padding:10px 11px;border:1px solid #d5e4d7;border-radius:12px;background:#f6faf4}
+#contact .enquiry-selected-products-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;color:#286143;font-size:.78rem;font-weight:850}
+#contact .enquiry-selected-products-heading button{padding:3px 7px;border:0;background:transparent;color:#527c3b;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+#contact .enquiry-selected-product-chips{display:flex;flex-wrap:wrap;gap:7px}
+#contact .enquiry-selected-product-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 8px 6px 10px;border:1px solid #cfe1c8;border-radius:999px;background:#eaf4e5;color:#174d37;font-size:.78rem;font-weight:750;overflow-wrap:anywhere}
+#contact .enquiry-selected-product-chip button{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;padding:0;border:0;border-radius:50%;background:#d5e8ca;color:#174d37;font-size:1rem;line-height:1;cursor:pointer}
+#contact .enquiry-selected-product-chip button:hover{background:#c8f45a}
+#contact .enquiry-product-option{display:flex;align-items:center;gap:10px}
+#contact .enquiry-product-checkbox{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:0 0 19px;border:1.5px solid #9bb49f;border-radius:5px;background:#fff;color:#174d37;font-size:.8rem;font-weight:950}
+#contact .enquiry-product-option[aria-selected="true"]{background:#edf6e9;color:#174d37;font-weight:800}
+#contact .enquiry-product-option[aria-selected="true"] .enquiry-product-checkbox{border-color:#77a83e;background:#c8f45a}
