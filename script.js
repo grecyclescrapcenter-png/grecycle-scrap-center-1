@@ -812,7 +812,7 @@ function App() {
       </nav>
       <div className="site-language-switch" role="group" aria-label="Choose website language"><span className="language-switch-icon" aria-hidden="true">文</span><div className="language-toggle"><span className="language-toggle-thumb" aria-hidden="true"></span><button type="button" className="language-option is-active" data-language="en" aria-pressed="true" onClick=${changeSiteLanguage}>EN</button><button type="button" className="language-option" data-language="hi" aria-pressed="false" onClick=${changeSiteLanguage}>हिंदी</button></div></div>
       <div id="google_translate_element" className="google-translate-hidden" aria-hidden="true"></div>
-      <a className="nav-call" href={"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
+      <a className="nav-call" href=${"tel:" + PHONE}>Call Now <span aria-hidden="true">☎</span></a>
     </header>
     <section id="home" className="hero" aria-label="GRecycle Scrap Center introduction">
       <div className="hero-backdrop" aria-hidden="true"></div><div className="hero-ambient" aria-hidden="true"></div><div className="hero-particles" aria-hidden="true"></div>
