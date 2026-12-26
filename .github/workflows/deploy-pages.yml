@@ -30,6 +30,41 @@ jobs:
           source: .
           destination: ./_site
 
+      - name: Validate sitemap and robots.txt before deployment
+        shell: bash
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          sitemap = Path("./_site/sitemap.xml")
+          robots = Path("./_site/robots.txt")
+          if not sitemap.is_file() or sitemap.stat().st_size == 0:
+              raise SystemExit("ERROR: _site/sitemap.xml is missing or empty")
+          if not robots.is_file():
+              raise SystemExit("ERROR: _site/robots.txt is missing")
+
+          root = ET.parse(sitemap).getroot()
+          ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          if root.tag != ns + "urlset":
+              raise SystemExit("ERROR: sitemap root must be the standard urlset namespace")
+
+          locations = [node.text.strip() for node in root.findall(f"{ns}url/{ns}loc") if node.text]
+          if not locations:
+              raise SystemExit("ERROR: sitemap contains no <loc> URLs")
+          for value in locations:
+              parsed = urlparse(value)
+              if parsed.scheme != "https" or parsed.netloc != "grecyclescrapcenter.com":
+                  raise SystemExit(f"ERROR: non-canonical sitemap URL: {value}")
+
+          robot_text = robots.read_text(encoding="utf-8")
+          if "Sitemap: https://grecyclescrapcenter.com/sitemap.xml" not in robot_text:
+              raise SystemExit("ERROR: robots.txt does not declare the canonical sitemap URL")
+
+          print(f"Validated sitemap: {len(locations)} canonical .com URL(s)")
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
