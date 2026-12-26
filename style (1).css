@@ -2849,3 +2849,13 @@ body{top:0!important}
 @media(prefers-reduced-motion:reduce){
   .areas-info-card,.areas-quick-contact a,.areas-location-links button{transition:none!important}
 }
+
+/* Footer social media links */
+.grecycle-footer-social{margin-top:22px}
+.grecycle-footer-social-label{display:block;margin-bottom:11px;color:#c8f45a;font-size:.7rem;font-weight:900;letter-spacing:.16em}
+.grecycle-footer-social-links{display:flex;flex-wrap:wrap;gap:10px}
+.grecycle-social-link{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 14px;border:1px solid rgba(200,244,90,.42);border-radius:999px;background:rgba(255,255,255,.045);color:#fff;text-decoration:none;font-size:.8rem;font-weight:800;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.grecycle-social-link svg{width:19px;height:19px;display:block;flex:0 0 19px}
+.grecycle-social-link:hover,.grecycle-social-link:focus-visible{transform:translateY(-3px);background:rgba(200,244,90,.13);border-color:#c8f45a;box-shadow:0 8px 20px rgba(0,0,0,.16);outline:none}
+.grecycle-social-link:focus-visible{outline:2px solid #c8f45a;outline-offset:3px}
+@media(max-width:760px){.grecycle-footer-social-links{gap:9px}.grecycle-social-link{min-height:44px}}
