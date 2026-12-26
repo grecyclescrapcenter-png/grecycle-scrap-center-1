@@ -4,6 +4,13 @@ const PHONE = "+918855884582";
 const wa = (m) => "https://wa.me/918855884582?text=" + encodeURIComponent(m);
 function changeSiteLanguage(event){
   const language=event.currentTarget.dataset.language;
+  if (!window.google?.translate?.TranslateElement && !document.querySelector('script[data-grecycle-translate]')) {
+    const translateScript = document.createElement("script");
+    translateScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    translateScript.async = true;
+    translateScript.dataset.grecycleTranslate = "true";
+    document.head.appendChild(translateScript);
+  }
   const switcher=event.currentTarget.closest(".site-language-switch");
   if(switcher){
     switcher.querySelectorAll(".language-option").forEach(button=>{
@@ -342,19 +349,43 @@ const AREA_SERVICES = ["Household scrap collection","Office scrap clearance","Co
 const AREA_MATERIALS = ["Iron and steel","Aluminium","Copper","Brass","Newspapers and books","Cardboard","Plastic","E-waste","Computers and laptops","Batteries","Wires and cables","ACs and refrigerators"];
 const areaUrl = slug => SITE_BASE + "areas/" + slug + "/";
 const areaWa = name => wa("Hello GRecycle Scrap Center, I would like to arrange a scrap pickup in " + name + ". Please confirm pickup availability and timing.");
+function loadLeafletAssets() {
+  if (window.L) return Promise.resolve();
+  if (window.__grecycleLeafletPromise) return window.__grecycleLeafletPromise;
+  window.__grecycleLeafletPromise = new Promise((resolve, reject) => {
+    if (!document.querySelector('link[data-grecycle-leaflet]')) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      css.dataset.grecycleLeaflet = "true";
+      document.head.appendChild(css);
+    }
+    const script = document.createElement("script");
+    script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Map library could not be loaded"));
+    document.head.appendChild(script);
+  });
+  return window.__grecycleLeafletPromise;
+}
 function AreaMap({location}) {
   useEffect(() => {
-    let map, cancelled = false;
+    let map, cancelled = false, started = false;
     const box = document.getElementById("grecycle-areas-map");
-    if (!box || !window.L) return;
+    if (!box) return;
     const geocode = async query => {
       const response = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(query), {headers:{"Accept":"application/json"}});
       if (!response.ok) throw new Error("Map lookup unavailable");
       const rows = await response.json();
       return rows[0] ? [Number(rows[0].lat),Number(rows[0].lon)] : null;
     };
-    (async () => {
+    const initializeMap = async () => {
+      if (started || cancelled) return;
+      started = true;
       try {
+        await loadLeafletAssets();
+        if (cancelled) return;
         const hub = await geocode(AREA_SHOP_ADDRESS + ", Pune, India");
         const selected = location ? await geocode(location.name + ", Pimpri-Chinchwad, Maharashtra, India") : null;
         if (cancelled) return;
@@ -369,8 +400,18 @@ function AreaMap({location}) {
       } catch (e) {
         if (!cancelled) box.innerHTML='<div class="area-map-fallback">The interactive map is temporarily unavailable. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((location?location.name+", ":"")+AREA_SHOP_ADDRESS)+'">Open in Google Maps ↗</a></div>';
       }
-    })();
-    return ()=>{cancelled=true;if(map)map.remove()};
+    };
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          initializeMap();
+        }
+      }, {rootMargin:"250px 0px"});
+      observer.observe(box);
+    } else initializeMap();
+    return ()=>{cancelled=true;if(observer)observer.disconnect();if(map)map.remove()};
   },[location && location.slug]);
   return html`<div className="area-map-frame"><div id="grecycle-areas-map" className="area-map-canvas" role="img" aria-label=${location ? "Map showing shop and " + location.name : "Map showing GRecycle Scrap Center shop"}></div><div className="area-map-caption"><span className="area-map-dot"></span>${location ? "Shop hub and " + location.name : "GRecycle Scrap Center pickup hub"}</div></div>`;
 }
@@ -1181,7 +1222,3 @@ window.googleTranslateElementInit=function(){
   mount.dataset.ready="true";
   new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi",autoDisplay:false},"google_translate_element");
 };
-const translateScript=document.createElement("script");
-translateScript.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-translateScript.async=true;
-document.head.appendChild(translateScript);
