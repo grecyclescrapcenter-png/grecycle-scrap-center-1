@@ -954,7 +954,7 @@ function App() {
         <div className="reviews-heading-row">
           <h2 id="reviews-title">Reviews &amp; feedback</h2>
         </div>
-        <p className="reviews-disclaimer">For current business details and customer feedback, visit our Google search listing.</p>
+        <p className="reviews-disclaimer">Search for Grecycle Scrap Center on Google to check current business details and any available customer feedback.</p>
         <div className="reviews-cta-wrap">
           <a className="reviews-google-button" href="https://www.google.com/search?q=Grecycle+Scrap+Center+Pune+reviews" target="_blank" rel="noopener noreferrer">
             <span className="google-g" aria-hidden="true">G</span><strong>Find Grecycle on Google</strong><span className="reviews-external" aria-hidden="true">↗</span>
