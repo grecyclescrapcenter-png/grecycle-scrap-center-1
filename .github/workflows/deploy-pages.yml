@@ -132,7 +132,7 @@ jobs:
               if value not in homepage:
                   raise SystemExit(f"ERROR: missing or incorrect homepage SEO value: {value}")
 
-          match = re.search(r'<script type="application/ld\+json">([\\s\\S]*?)</script>', homepage)
+          match = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', homepage)
           if not match:
               raise SystemExit("ERROR: homepage JSON-LD is missing")
           try:
