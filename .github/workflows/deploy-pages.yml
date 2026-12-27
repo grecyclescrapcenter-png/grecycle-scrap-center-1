@@ -112,6 +112,49 @@ jobs:
           print(f"Validated sitemap: {len(locations)} canonical .com URL(s)")
           PY
 
+      - name: Validate homepage SEO metadata and JavaScript
+        shell: bash
+        run: |
+          node --check script.js
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          homepage = Path("./_site/index.html").read_text(encoding="utf-8")
+          required = [
+              '<link rel="canonical" href="https://grecyclescrapcenter.com/">',
+              '<meta name="robots" content="index,follow',
+              '<meta property="og:image" content="https://grecyclescrapcenter.com/hero.jpg">',
+              '<meta name="twitter:image" content="https://grecyclescrapcenter.com/hero.jpg">',
+          ]
+          for value in required:
+              if value not in homepage:
+                  raise SystemExit(f"ERROR: missing or incorrect homepage SEO value: {value}")
+
+          match = re.search(r'<script type="application/ld\+json">([\\s\\S]*?)</script>', homepage)
+          if not match:
+              raise SystemExit("ERROR: homepage JSON-LD is missing")
+          try:
+              data = json.loads(match.group(1))
+          except json.JSONDecodeError as error:
+              raise SystemExit(f"ERROR: homepage JSON-LD is invalid: {error}")
+
+          graph = data.get("@graph", [data])
+          for node in graph:
+              for field in ("image", "logo"):
+                  value = node.get(field)
+                  if value and (not isinstance(value, str) or not value.startswith("https://grecyclescrapcenter.com/")):
+                      raise SystemExit(f"ERROR: JSON-LD {field} must use the canonical .com URL")
+
+          script = Path("./_site/script.js").read_text(encoding="utf-8")
+          if "Sample testimonials" in script or '4.9 <span className="review-stars"' in script:
+              raise SystemExit("ERROR: unverified sample reviews or rating found in homepage script")
+          if "Find Grecycle on Google" not in script:
+              raise SystemExit("ERROR: neutral Google search CTA is missing")
+          print("Validated homepage canonical, robots, absolute social/schema images, review claims and JavaScript syntax.")
+          PY
+
       - name: Validate static locality pages
         shell: bash
         run: |
@@ -137,6 +180,14 @@ jobs:
                   raise SystemExit(f"ERROR: review robots directive on {slug}; do not index thin pages")
               if 'area-page.css' not in html:
                   raise SystemExit(f"ERROR: missing static locality stylesheet on {slug}")
+              if 'name="viewport"' not in html or 'width=device-width' not in html:
+                  raise SystemExit(f"ERROR: missing mobile viewport on {slug}")
+              if 'href="tel:+918855884582"' not in html:
+                  raise SystemExit(f"ERROR: missing business call link on {slug}")
+              if 'href="https://wa.me/918855884582' not in html:
+                  raise SystemExit(f"ERROR: missing WhatsApp enquiry link on {slug}")
+              if '<meta name="description"' not in html:
+                  raise SystemExit(f"ERROR: missing meta description on {slug}")
               if any(token in html.lower() for token in ('<script', 'script.js', 'react@', 'react-dom@', 'htm@')):
                   raise SystemExit(f"ERROR: client app script found on static locality page {slug}")
           sitemap = Path("./_site/sitemap.xml").read_text(encoding="utf-8")
