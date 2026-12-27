@@ -851,7 +851,7 @@ function App() {
   if(currentArea)return html`<${AreaDetail} area=${currentArea} />`;
   return html`<div>
     <header className="site-header">
-      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center" width="190" height="58" loading="eager" decoding="sync" fetchpriority="high" /></a>
+      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center" width="190" height="58" loading="eager" decoding="async" fetchpriority="low" /></a>
       <button className="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="grecycle-main-nav"><span></span><span></span><span></span></button>
       <nav id="grecycle-main-nav" className="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
