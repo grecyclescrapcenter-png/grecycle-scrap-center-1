@@ -70,7 +70,6 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
 
           slugs = [
               "akurdi", "aundh", "baner", "bhosari-midc", "bhosari",
@@ -91,7 +90,7 @@ jobs:
                   raise SystemExit(f"ERROR: review robots directive on {slug}; do not index thin pages")
               if 'area-page.css' not in html:
                   raise SystemExit(f"ERROR: missing static locality stylesheet on {slug}")
-              if re.search(r'<script\\b|script\\.js|react@|react-dom@|htm@', html, re.I):
+              if any(token in html.lower() for token in ('<script', 'script.js', 'react@', 'react-dom@', 'htm@')):
                   raise SystemExit(f"ERROR: client app script found on static locality page {slug}")
           sitemap = Path("./_site/sitemap.xml").read_text(encoding="utf-8")
           if "/areas/" in sitemap:
