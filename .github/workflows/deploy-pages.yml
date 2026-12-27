@@ -65,6 +65,39 @@ jobs:
           print(f"Validated sitemap: {len(locations)} canonical .com URL(s)")
           PY
 
+      - name: Validate static locality pages
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          slugs = [
+              "akurdi", "aundh", "baner", "bhosari-midc", "bhosari",
+              "chikhali", "chinchwad", "hinjewadi", "kalewadi", "moshi",
+              "nigdi", "pimple-gurav", "pimple-nilakh", "pimple-saudagar",
+              "pimpri-colony", "pimpri-gaon", "punawale", "rahatani",
+              "ravet", "tathawade", "thergaon", "wakad"
+          ]
+          for slug in slugs:
+              page = Path("./_site/areas") / slug / "index.html"
+              if not page.is_file():
+                  raise SystemExit(f"ERROR: missing locality page: {page}")
+              html = page.read_text(encoding="utf-8")
+              canonical = f"https://grecyclescrapcenter.com/areas/{slug}/"
+              if f'<link rel="canonical" href="{canonical}">' not in html:
+                  raise SystemExit(f"ERROR: incorrect canonical on {slug}")
+              if '<meta name="robots" content="noindex,follow">' not in html:
+                  raise SystemExit(f"ERROR: review robots directive on {slug}; do not index thin pages")
+              if 'area-page.css' not in html:
+                  raise SystemExit(f"ERROR: missing static locality stylesheet on {slug}")
+              if any(token in html.lower() for token in ('<script', 'script.js', 'react@', 'react-dom@', 'htm@')):
+                  raise SystemExit(f"ERROR: client app script found on static locality page {slug}")
+          sitemap = Path("./_site/sitemap.xml").read_text(encoding="utf-8")
+          if "/areas/" in sitemap:
+              raise SystemExit("ERROR: noindex locality pages must not be included in sitemap")
+          print(f"Validated {len(slugs)} static, noindex locality pages.")
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

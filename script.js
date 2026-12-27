@@ -84,7 +84,7 @@ const rates = [
   {
     "name": "Glass",
     "category": "Metal Scrap",
-    "price": "₹2",
+    "price": "₹0",
     "unit": "per kg",
     "icon": "glass"
   },
@@ -1104,7 +1104,7 @@ function App() {
           <div className="grecycle-cta-copy">
             <span className="grecycle-cta-eyebrow"><i></i> QUICK • RELIABLE • RESPONSIBLE</span>
             <h2 id="grecycle-cta-title">Have Scrap to Sell? <em>Turn Your Scrap Into Value!</em></h2>
-            <p>From everyday household scrap to large-scale commercial and industrial waste, Gre Cycle makes recycling easier than ever. We offer hassle-free scrap collection, reliable service and responsible recycling solutions to help you keep your surroundings clean while getting value from your unwanted materials.</p>
+            <p>From everyday household scrap to large-scale commercial and industrial waste, Grecycle makes recycling easier than ever. We offer hassle-free scrap collection, reliable service and responsible recycling solutions to help you keep your surroundings clean while getting value from your unwanted materials.</p>
             <div className="grecycle-cta-trust">
               <span><b aria-hidden="true">✓</b> Quick &amp; Convenient Collection</span>
               <span><b aria-hidden="true">✓</b> Professional Scrap Handling</span>
@@ -1124,7 +1124,7 @@ function App() {
               </a>
             </div>
           </div>
-          <div className="grecycle-cta-visual" aria-label="Gre Cycle eco scrap recycling truck illustration">
+          <div className="grecycle-cta-visual" aria-label="Grecycle eco scrap recycling truck illustration">
             <div className="grecycle-cta-orbit grecycle-cta-orbit-one"></div>
             <div className="grecycle-cta-orbit grecycle-cta-orbit-two"></div>
             <span className="grecycle-cta-float-icon grecycle-cta-float-one" aria-hidden="true">♻</span>
@@ -1132,7 +1132,7 @@ function App() {
             <span className="grecycle-cta-float-icon grecycle-cta-float-three" aria-hidden="true">♻</span>
             <span className="grecycle-cta-float-icon grecycle-cta-float-four" aria-hidden="true">✧</span>
             <div className="grecycle-cta-visual-glow"></div>
-            <img className="grecycle-truck-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png" alt="Gre Cycle eco scrap recycling truck" width="1774" height="887" loading="lazy" decoding="async" />
+            <img className="grecycle-truck-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png" alt="Grecycle eco scrap recycling truck" width="1774" height="887" loading="lazy" decoding="async" />
             <div className="grecycle-cta-visual-caption"><span>♻</span><div><strong>Recycle Today</strong><small>Build a cleaner tomorrow</small></div></div>
           </div>
         </div>
