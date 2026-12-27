@@ -30,6 +30,53 @@ jobs:
           source: .
           destination: ./_site
 
+      - name: Generate optimized WebP image assets
+        shell: bash
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          from urllib.parse import quote
+
+          root = Path("./_site")
+          replacements = {}
+          candidates = list(root.rglob("*.png")) + list(root.rglob("*.jpg")) + list(root.rglob("*.jpeg"))
+          for source in candidates:
+              if source.stat().st_size < 30_000:
+                  continue
+              target = source.with_suffix(".webp")
+              try:
+                  with Image.open(source) as original:
+                      image = ImageOps.exif_transpose(original)
+                      if image.width > 1800 or image.height > 1800:
+                          image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+                      if image.mode not in ("RGB", "RGBA"):
+                          image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+                      image.save(target, "WEBP", quality=82, method=6)
+                  if target.stat().st_size < source.stat().st_size * 0.95:
+                      replacements[source.name] = target.name
+                  else:
+                      target.unlink(missing_ok=True)
+              except Exception as error:
+                  if target.exists():
+                      target.unlink()
+                  print(f"Skipping {source}: {error}")
+
+          for page in list(root.rglob("*.html")) + list(root.rglob("*.css")) + list(root.rglob("*.js")):
+              try:
+                  content = page.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              updated = content
+              for old, new in replacements.items():
+                  updated = updated.replace(quote(old), quote(new)).replace(old, new)
+              if updated != content:
+                  page.write_text(updated, encoding="utf-8")
+
+          print(f"Generated {len(replacements)} optimized WebP image assets.")
+          PY
+
       - name: Validate sitemap and robots.txt before deployment
         shell: bash
         run: |
