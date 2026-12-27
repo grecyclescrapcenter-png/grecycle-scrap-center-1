@@ -196,7 +196,7 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   position:absolute;
   inset:0;
   z-index:0;
-  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg");
+  background-image:url("/hero.jpg");
   background-size:cover;
   background-position:center center;
   background-repeat:no-repeat;
@@ -230,7 +230,7 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   display:block!important;
   flex:none!important;
   box-sizing:border-box!important;
-  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-image:url("/hero.jpg")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
@@ -264,7 +264,7 @@ header{border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 28px rgba(0
   inset:-4%!important;
   z-index:0!important;
   display:block!important;
-  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-image:url("/hero.jpg")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
@@ -2106,7 +2106,7 @@ section[id]{
   position:absolute!important;
   z-index:0!important;
   inset:-6px!important;
-  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-image:url("/hero.jpg")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
@@ -2296,7 +2296,7 @@ section[id]{
   background:
     linear-gradient(180deg,rgba(11,33,24,.70) 0%,rgba(11,33,24,.76) 46%,rgba(11,33,24,.92) 100%),
     linear-gradient(90deg,rgba(11,33,24,.52),rgba(11,33,24,.24) 50%,rgba(11,33,24,.52)),
-    url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg") center 48%/cover no-repeat!important;
+    url("/hero.jpg") center 48%/cover no-repeat!important;
   filter:blur(2px)!important;
   transform:scale(1.035)!important;
   animation:grecycleHeroSlowZoom 28s ease-in-out infinite alternate!important;
@@ -2495,7 +2495,7 @@ section[id]{
 
 /* Hero background correction: remove the heavy green tint; retain a softly blurred photo. */
 #home.hero::before{
-  background-image:url("https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/hero.jpg")!important;
+  background-image:url("/hero.jpg")!important;
   background-position:center 48%!important;
   background-size:cover!important;
   filter:blur(3px) brightness(.78)!important;

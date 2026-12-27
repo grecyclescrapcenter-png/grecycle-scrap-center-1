@@ -851,7 +851,7 @@ function App() {
   if(currentArea)return html`<${AreaDetail} area=${currentArea} />`;
   return html`<div>
     <header className="site-header">
-      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center" width="190" height="58" loading="eager" decoding="async" fetchpriority="low" /></a>
+      <a className="site-brand" href="#home" aria-label="Grecycle Scrap Center home"><img src="/Logo2.png" alt="Grecycle Scrap Center" width="190" height="58" loading="eager" decoding="async" fetchpriority="low" /></a>
       <button className="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="grecycle-main-nav"><span></span><span></span><span></span></button>
       <nav id="grecycle-main-nav" className="main-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
@@ -945,7 +945,7 @@ function App() {
         </div>
       </div>
       <div className="about-image-wrap about-reveal">
-        <img className="about-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Grecycle%20Scrap%20Center%20Team%20photo.png" alt="Grecycle Scrap Center team photograph" width="1398" height="1122" loading="lazy" decoding="async" />
+        <img className="about-image" src="/Grecycle%20Scrap%20Center%20Team%20photo.png" alt="Grecycle Scrap Center team photograph" width="1398" height="1122" loading="lazy" decoding="async" />
         <span className="about-image-accent" aria-hidden="true"></span>
       </div>
     </section>
@@ -1048,7 +1048,7 @@ function App() {
         <div className="industrial-scene" data-industrial-scene>
           <div className="industrial-scene-glow" aria-hidden="true"></div>
           <div className="industrial-scene-frame industrial-scene-frame-contain">
-            <img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Green%20Excavator%20Sorting%20Scrap%20Metal.png" alt="Green excavator sorting scrap metal at an industrial recycling yard" width="1536" height="1024" loading="lazy" decoding="async"/>
+            <img src="/Green%20Excavator%20Sorting%20Scrap%20Metal.png" alt="Green excavator sorting scrap metal at an industrial recycling yard" width="1536" height="1024" loading="lazy" decoding="async"/>
           </div>
           <span className="industrial-leaf industrial-leaf-one" aria-hidden="true"></span>
           <span className="industrial-leaf industrial-leaf-two" aria-hidden="true"></span>
@@ -1132,7 +1132,7 @@ function App() {
             <span className="grecycle-cta-float-icon grecycle-cta-float-three" aria-hidden="true">♻</span>
             <span className="grecycle-cta-float-icon grecycle-cta-float-four" aria-hidden="true">✧</span>
             <div className="grecycle-cta-visual-glow"></div>
-            <img className="grecycle-truck-image" src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Eco%20Scrap%20Recycling%20Truck.png" alt="Grecycle eco scrap recycling truck" width="1774" height="887" loading="lazy" decoding="async" />
+            <img className="grecycle-truck-image" src="/Eco%20Scrap%20Recycling%20Truck.png" alt="Grecycle eco scrap recycling truck" width="1774" height="887" loading="lazy" decoding="async" />
             <div className="grecycle-cta-visual-caption"><span>♻</span><div><strong>Recycle Today</strong><small>Build a cleaner tomorrow</small></div></div>
           </div>
         </div>
@@ -1181,7 +1181,7 @@ function App() {
       <div className="grecycle-contact-shell">
         <div className="grecycle-contact-info">
           
-          <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="https://raw.githubusercontent.com/grecyclescrapcenter-png/grecycle-scrap-center-1/main/Logo2.png" alt="Grecycle Scrap Center official logo" width="290" height="140" loading="lazy" decoding="async" /></a><h2>Grecycle <em>Scrap Center</em></h2>
+          <a className="grecycle-footer-logo" href="#home" aria-label="Grecycle Scrap Center home"><img src="/Logo2.png" alt="Grecycle Scrap Center official logo" width="290" height="140" loading="lazy" decoding="async" /></a><h2>Grecycle <em>Scrap Center</em></h2>
           <p className="grecycle-footer-description">Your trusted scrap collection and recycling partner in Pimpri-Chinchwad and Pune. We provide convenient scrap pickup services for homes, offices, shops and industries.</p>
           <div className="grecycle-footer-detail"><span aria-hidden="true">☎</span><div><small>CALL US</small><a href="tel:+918855884582">+91 88558 84582</a></div></div>
           <div className="grecycle-footer-detail"><span aria-hidden="true">✉</span><div><small>EMAIL US</small><a href="mailto:grecyclescrapcenter@gmail.com">grecyclescrapcenter@gmail.com</a></div></div>
