@@ -152,6 +152,21 @@ jobs:
               raise SystemExit("ERROR: LocalBusiness schema must retain the verified Pimpri postal code")
 
           script = Path("./_site/script.js").read_text(encoding="utf-8")
+          area_match = re.search(r"const AREA_LOCATIONS = (\\[[^\\n]*\\]);", script)
+          if not area_match:
+              raise SystemExit("ERROR: homepage locality button data is missing")
+          expected_areas = [
+              "Hinjewadi", "Wakad", "Baner", "Aundh", "Balewadi", "Pashan",
+              "Pimpri", "Chinchwad", "Bhosari", "Akurdi", "Nigdi", "Moshi",
+              "Kharadi", "Hadapsar", "Viman Nagar", "Wagholi", "Mundhwa",
+              "Yerwada", "Shivajinagar", "Kothrud", "Deccan", "Swargate",
+              "Camp", "Karve Nagar", "Bopodi", "Pune", "Old Sangvi",
+              "New Sangvi", "Sant Tukaram Nagar"
+          ]
+          actual_areas = [item.get("name") for item in json.loads(area_match.group(1))]
+          if actual_areas != expected_areas:
+              raise SystemExit("ERROR: homepage pickup locality buttons must match the 29 approved localities")
+
           if "Sample testimonials" in script or '4.9 <span className="review-stars"' in script:
               raise SystemExit("ERROR: unverified sample reviews or rating found in homepage script")
           if "Find Grecycle on Google" not in script:
