@@ -152,7 +152,7 @@ jobs:
               raise SystemExit("ERROR: LocalBusiness schema must retain the verified Pimpri postal code")
 
           script = Path("./_site/script.js").read_text(encoding="utf-8")
-          area_match = re.search(r"const AREA_LOCATIONS = (\\[[^\\n]*\\]);", script)
+          area_match = re.search(r"const AREA_LOCATIONS = (\[[^\n]*\]);", script)
           if not area_match:
               raise SystemExit("ERROR: homepage locality button data is missing")
           expected_areas = [
