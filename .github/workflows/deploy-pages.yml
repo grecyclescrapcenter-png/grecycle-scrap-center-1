@@ -109,7 +109,32 @@ jobs:
           if "Sitemap: https://grecyclescrapcenter.com/sitemap.xml" not in robot_text:
               raise SystemExit("ERROR: robots.txt does not declare the canonical sitemap URL")
 
-          print(f"Validated sitemap: {len(locations)} canonical .com URL(s)")
+          # Keep the repository's requested apex-domain marker consistent.
+          # GitHub Pages custom Actions still requires the domain in Settings > Pages.
+          cname = Path("./CNAME")
+          if not cname.is_file() or cname.read_text(encoding="utf-8").strip() != "grecyclescrapcenter.com":
+              raise SystemExit("ERROR: root CNAME must contain only grecyclescrapcenter.com")
+
+          # Prevent old-domain, www-host, and project-subdirectory URLs from
+          # reappearing in production text assets or metadata.
+          forbidden_hosts = (
+              "grecyclescrapcenter.in",
+              "www.grecyclescrapcenter.com",
+              "grecyclescrapcenter-png.github.io/grecycle-scrap-center-1",
+          )
+          text_suffixes = {".html", ".xml", ".txt", ".css", ".js", ".json"}
+          for path in Path("./_site").rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in text_suffixes:
+                  continue
+              try:
+                  published_text = path.read_text(encoding="utf-8").lower()
+              except UnicodeDecodeError:
+                  continue
+              for forbidden in forbidden_hosts:
+                  if forbidden in published_text:
+                      raise SystemExit(f"ERROR: non-canonical production URL found in {path}: {forbidden}")
+
+          print(f"Validated sitemap: {len(locations)} canonical .com URL(s), root CNAME, and production URL consistency.")
           PY
 
       - name: Validate homepage SEO metadata and JavaScript
