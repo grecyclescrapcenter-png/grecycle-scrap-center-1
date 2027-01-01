@@ -196,7 +196,10 @@ jobs:
               raise SystemExit("ERROR: unverified sample reviews or rating found in homepage script")
           if "Find Grecycle on Google" not in script:
               raise SystemExit("ERROR: neutral Google search CTA is missing")
-          print("Validated homepage canonical, robots, absolute social/schema images, review claims and JavaScript syntax.")
+          glass_rate = re.search(r'"name": "Glass",\\s*"category": "Glass Scrap",\\s*"price": "₹2",\\s*"unit": "per kg"', script)
+          if not glass_rate:
+              raise SystemExit("ERROR: Glass scrap rate must remain ₹2 per kg in the approved rates data")
+          print("Validated homepage canonical, robots, absolute social/schema images, review claims, Glass rate and JavaScript syntax.")
           PY
 
       - name: Validate static locality pages
