@@ -82,6 +82,7 @@ jobs:
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as ET
+          from datetime import date, datetime
           from pathlib import Path
           from urllib.parse import urlparse
 
@@ -97,13 +98,32 @@ jobs:
           if root.tag != ns + "urlset":
               raise SystemExit("ERROR: sitemap root must be the standard urlset namespace")
 
+          url_nodes = root.findall(f"{ns}url")
           locations = [node.text.strip() for node in root.findall(f"{ns}url/{ns}loc") if node.text]
           if not locations:
               raise SystemExit("ERROR: sitemap contains no <loc> URLs")
+          if len(locations) != len(set(locations)):
+              raise SystemExit("ERROR: sitemap contains duplicate canonical URLs")
+
           for value in locations:
               parsed = urlparse(value)
               if parsed.scheme != "https" or parsed.netloc != "grecyclescrapcenter.com":
                   raise SystemExit(f"ERROR: non-canonical sitemap URL: {value}")
+
+          for node in url_nodes:
+              lastmod = node.find(f"{ns}lastmod")
+              if lastmod is None or not lastmod.text:
+                  continue
+              value = lastmod.text.strip()
+              try:
+                  modified_date = (
+                      datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+                      if "T" in value else date.fromisoformat(value)
+                  )
+              except ValueError:
+                  raise SystemExit(f"ERROR: invalid sitemap lastmod date: {value}")
+              if modified_date > date.today():
+                  raise SystemExit(f"ERROR: sitemap lastmod is in the future: {value}")
 
           robot_text = robots.read_text(encoding="utf-8")
           if "Sitemap: https://grecyclescrapcenter.com/sitemap.xml" not in robot_text:
